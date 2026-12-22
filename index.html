@@ -6,11 +6,13 @@
   <title>My Students’ Playground</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f0f4ff;
       --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #2563eb;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --secondary: #0ea5e9;
+      --accent: #f59e0b;
       --border: #e2e8f0;
     }
 
@@ -20,100 +22,224 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 24px 24px;
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.5;
     }
 
     main {
-      max-width: 680px;
-      margin: 3.5rem auto;
-      padding: 0 1.25rem;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 4rem;
     }
 
-    header {
-      margin-bottom: 2rem;
+    /* Playful Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+      color: #ffffff;
+      padding: 2.25rem 2rem;
+      border-radius: 20px;
+      box-shadow: 0 12px 24px -6px rgba(79, 70, 229, 0.25);
+      margin-bottom: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
     }
 
     h1 {
-      margin: 0 0 0.35rem;
-      font-size: 2rem;
+      margin: 0 0 0.5rem;
+      font-size: 2.15rem;
+      font-weight: 800;
       letter-spacing: -0.02em;
     }
 
-    .subtitle {
+    .hero p {
       margin: 0;
-      color: var(--muted);
-      font-size: 1rem;
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 520px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
     }
 
     h2 {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin: 0 0 0.75rem;
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
     }
 
-    .link-list {
+    .lesson-count {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: #e0e7ff;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    /* Interactive Lesson Cards */
+    .card-grid {
       list-style: none;
       padding: 0;
       margin: 0;
       display: grid;
-      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
     }
 
-    .link-list a {
+    .card {
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      padding: 1rem 1.25rem;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
       text-decoration: none;
-      font-weight: 500;
-      transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+      color: inherit;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  border-color 0.2s ease,
+                  box-shadow 0.2s ease;
     }
 
-    .link-list a:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+      box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.12);
     }
 
-    .link-list a::after {
-      content: "→";
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+
+    .icon-fractions {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .icon-geometry {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      background: #f1f5f9;
       color: var(--muted);
-      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
-    .link-list a:hover::after {
-      color: var(--accent);
+    .card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card p {
+      margin: 0 0 1.25rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .card:hover .cta span {
+      transform: translateX(4px);
+    }
+
+    .cta span {
+      display: inline-block;
+      transition: transform 0.2s ease;
     }
   </style>
 </head>
 <body>
   <main>
-    <header>
+    <header class="hero">
+      <div class="hero-badge">Interactive Learning Hub</div>
       <h1>My Students’ Playground</h1>
-      <p class="subtitle">Interactive lessons and presentations</p>
+      <p>Explore visual lessons, interactive slides, and hands-on math concepts at your own pace.</p>
     </header>
 
     <section aria-labelledby="maths-heading">
-      <h2 id="maths-heading">Maths</h2>
-      <ul class="link-list">
+      <div class="section-header">
+        <h2 id="maths-heading">Maths Presentations</h2>
+        <span class="lesson-count">2 Modules</span>
+      </div>
+
+      <ul class="card-grid">
         <li>
-          <a href="maths/decimals_and_fractions_presentation.html">
-            Decimals and Fractions Presentation
+          <a class="card" href="maths/decimals_and_fractions_presentation.html">
+            <div>
+              <div class="card-top">
+                <div class="icon-box icon-fractions" aria-hidden="true">½</div>
+                <span class="tag">Numbers</span>
+              </div>
+              <h3>Decimals and Fractions Presentation</h3>
+              <p>See how parts of a whole connect, convert, and compare visually.</p>
+            </div>
+            <div class="cta">Start Lesson <span aria-hidden="true">→</span></div>
           </a>
         </li>
+
         <li>
-          <a href="maths/basic_geometry_presentation.html">
-            Basic Geometry Presentation!
+          <a class="card" href="maths/basic_geometry_presentation.html">
+            <div>
+              <div class="card-top">
+                <div class="icon-box icon-geometry" aria-hidden="true">△</div>
+                <span class="tag">Shapes &amp; Space</span>
+              </div>
+              <h3>Basic Geometry Presentation!</h3>
+              <p>Discover angles, lines, symmetry, and everyday 2D shapes.</p>
+            </div>
+            <div class="cta">Start Lesson <span aria-hidden="true">→</span></div>
           </a>
         </li>
       </ul>
