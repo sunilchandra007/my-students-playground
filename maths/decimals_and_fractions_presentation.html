@@ -306,6 +306,52 @@
       color: #fff;
     }
 
+    .conv-header-8,
+    .conv-row-8 {
+      display: grid;
+      grid-template-columns: 190px 36px 150px 36px 260px 36px 1fr;
+      align-items: center;
+      text-align: center;
+    }
+    .conv-header-8 {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      padding: 0 20px 4px;
+    }
+    .conv-row-8 {
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px 20px;
+      font-size: 24px;
+      font-weight: 700;
+      box-shadow: 0 6px 14px rgba(30, 41, 59, 0.05);
+    }
+    .conv-dec-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.1;
+    }
+    .conv-tag {
+      margin-top: 3px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1.5px solid var(--blue-border);
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+    .conv-eq {
+      color: var(--ink-muted);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 24px;
+    }
+
     /* Twin Flashcards */
     .twin-card {
       background: #fff;
@@ -502,6 +548,158 @@
       padding: 4px 10px;
       right: 16px;
       bottom: 16px;
+    }
+
+    /* Interactive Virtual Lab (Slide 12 & 13) */
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .lab-layout > * { min-width: 0; }
+    .lab-slider-group {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 9px;
+    }
+    .lab-slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .lab-slider-val {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 20px;
+      color: #fff;
+      padding: 1px 10px;
+      border-radius: 999px;
+      min-width: 40px;
+      text-align: center;
+    }
+    .lab-range {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      accent-color: var(--blue);
+    }
+    .lab-range-purple {
+      accent-color: var(--purple);
+    }
+    .lab-presets {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .lab-preset-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 11px;
+      border: 2px solid #bfdbfe;
+      background: #fff;
+      color: var(--blue);
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.12s ease, color 0.12s ease;
+    }
+    .lab-preset-btn:hover {
+      background: var(--blue-soft);
+      transform: translateY(-1px);
+    }
+    .lab-preset-btn.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .lab-readouts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .lab-stat {
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 13px;
+      padding: 7px 10px;
+      text-align: center;
+    }
+    .lab-stat-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    .lab-stat-val {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .lab-badge {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 800;
+      text-align: center;
+      border: 2px solid;
+    }
+    .lab-insight {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      border: 2px solid var(--amber-border);
+      color: #92400e;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lab-obs-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 17px;
+      font-weight: 700;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #cbd5e1;
+    }
+    .lab-obs-table th {
+      background: #1e293b;
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      padding: 9px 8px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .lab-obs-table td {
+      padding: 10px 8px;
+      text-align: center;
+      border-top: 1.5px solid #e2e8f0;
+      color: var(--ink);
+    }
+    .lab-obs-table tr.lab-total-row td {
+      background: var(--green-soft);
+      color: #065f46;
+      font-weight: 800;
+      border-top: 2.5px solid var(--green-bright);
     }
 
     /* Hero Floating Animation */
@@ -1067,51 +1265,79 @@
       <section>
         <div class="slide-kicker k-green">🔁 Conversion Skill #2</div>
         <h2 class="slide-title">Decimal → Fraction (3 Simple Steps!)</h2>
-        <p class="slide-sub">Count the digits after the dot — that tells you how many <strong>zeros</strong> go on the bottom!</p>
+        <p class="slide-sub" style="margin-bottom: 14px;">Count the digits after the dot — that tells you how many <strong>zeros</strong> go on the bottom!</p>
 
-        <div class="grid-3" style="margin-bottom: 16px;">
-          <div class="card card-blue" style="text-align: center; padding: 14px 16px;">
+        <div class="grid-3" style="margin-bottom: 14px;">
+          <div class="card card-blue" style="text-align: center; padding: 13px 16px;">
             <span class="step-num" style="background: var(--blue); margin: 0 auto 6px;">1</span>
-            <h3 style="font-size: 21px; color: var(--blue);">Count Places</h3>
-            <p style="font-size: 17px;">1 digit → <strong>10</strong><br>2 digits → <strong>100</strong><br>3 digits → <strong>1000</strong></p>
+            <h3 style="font-size: 21px; color: var(--blue); margin-bottom: 6px;">Count Places</h3>
+            <p style="font-size: 16px; line-height: 1.55; margin: 0;">
+              1 digit → <strong class="hl-blue">10</strong> &nbsp;•&nbsp; 2 digits → <strong class="hl-blue">100</strong><br>
+              3 digits → <strong class="hl-blue">1000</strong>
+            </p>
           </div>
 
-          <div class="card card-purple" style="text-align: center; padding: 14px 16px;">
+          <div class="card card-purple" style="text-align: center; padding: 13px 16px;">
             <span class="step-num" style="background: var(--purple); margin: 0 auto 6px;">2</span>
-            <h3 style="font-size: 21px; color: var(--purple);">Write as Fraction</h3>
-            <p style="font-size: 17px;">Drop the dot &amp; put the number <strong>on top</strong> of 10, 100, or 1000.</p>
+            <h3 style="font-size: 21px; color: var(--purple); margin-bottom: 6px;">Write as Fraction</h3>
+            <p style="font-size: 16px; line-height: 1.45; margin: 0;">Keep any whole number in front. Put decimal digits <strong>over 10, 100, or 1000</strong>.</p>
           </div>
 
-          <div class="card card-green" style="text-align: center; padding: 14px 16px;">
+          <div class="card card-green" style="text-align: center; padding: 13px 16px;">
             <span class="step-num" style="background: var(--green); margin: 0 auto 6px;">3</span>
-            <h3 style="font-size: 21px; color: var(--green);">Simplify!</h3>
-            <p style="font-size: 17px;">Divide top &amp; bottom by the same number until smallest.</p>
+            <h3 style="font-size: 21px; color: var(--green); margin-bottom: 6px;">Simplify!</h3>
+            <p style="font-size: 16px; line-height: 1.45; margin: 0;">Divide top <strong>and</strong> bottom by the same number until smallest.</p>
           </div>
         </div>
 
+        <div class="conv-header-8">
+          <span>Decimal</span>
+          <span></span>
+          <span>Base-10 Fraction</span>
+          <span></span>
+          <span>Divide Top &amp; Bottom</span>
+          <span></span>
+          <span>Simplest Form</span>
+        </div>
+
         <div style="display: flex; flex-direction: column; gap: 10px;">
-          <div class="step-row" style="justify-content: space-around; font-size: 26px;">
-            <span style="font-family: Fredoka, sans-serif; color: var(--blue);">0.6</span>
-            <span>→</span>
-            <span class="frac frac-md hl-purple"><span class="num">6</span><span class="den">10</span></span>
-            <span style="font-size: 18px; color: var(--amber);">÷2 top &amp; bottom →</span>
-            <span class="frac frac-md hl-green"><span class="num">3</span><span class="den">5</span></span>
+          <div class="conv-row-8">
+            <div class="conv-dec-cell">
+              <span style="font-family: Fredoka, sans-serif; font-size: 28px; color: var(--blue);">0.6</span>
+              <span class="conv-tag">1 digit → 10</span>
+            </div>
+            <span class="conv-eq">=</span>
+            <div><span class="frac frac-md hl-purple"><span class="num">6</span><span class="den">10</span></span></div>
+            <span class="conv-eq">=</span>
+            <div><span class="frac frac-sm hl-amber"><span class="num">6 ÷ 2</span><span class="den">10 ÷ 2</span></span></div>
+            <span class="conv-eq">=</span>
+            <div><span class="frac frac-md hl-green"><span class="num">3</span><span class="den">5</span></span></div>
           </div>
 
-          <div class="step-row fragment fade-up" style="justify-content: space-around; font-size: 26px;">
-            <span style="font-family: Fredoka, sans-serif; color: var(--blue);">0.25</span>
-            <span>→</span>
-            <span class="frac frac-md hl-purple"><span class="num">25</span><span class="den">100</span></span>
-            <span style="font-size: 18px; color: var(--amber);">÷25 top &amp; bottom →</span>
-            <span class="frac frac-md hl-green"><span class="num">1</span><span class="den">4</span></span>
+          <div class="conv-row-8 fragment fade-up">
+            <div class="conv-dec-cell">
+              <span style="font-family: Fredoka, sans-serif; font-size: 28px; color: var(--blue);">0.25</span>
+              <span class="conv-tag">2 digits → 100</span>
+            </div>
+            <span class="conv-eq">=</span>
+            <div><span class="frac frac-md hl-purple"><span class="num">25</span><span class="den">100</span></span></div>
+            <span class="conv-eq">=</span>
+            <div><span class="frac frac-sm hl-amber"><span class="num">25 ÷ 25</span><span class="den">100 ÷ 25</span></span></div>
+            <span class="conv-eq">=</span>
+            <div><span class="frac frac-md hl-green"><span class="num">1</span><span class="den">4</span></span></div>
           </div>
 
-          <div class="step-row fragment fade-up" style="justify-content: space-around; font-size: 26px;">
-            <span style="font-family: Fredoka, sans-serif; color: var(--blue);">1.5</span>
-            <span>→</span>
-            <span style="display: inline-flex; align-items: center; color: var(--purple);">1<span class="frac frac-md"><span class="num">5</span><span class="den">10</span></span></span>
-            <span style="font-size: 18px; color: var(--amber);">÷5 fraction part →</span>
-            <span style="display: inline-flex; align-items: center; color: var(--green); font-family: Fredoka, sans-serif;">1<span class="frac frac-md"><span class="num">1</span><span class="den">2</span></span></span>
+          <div class="conv-row-8 fragment fade-up">
+            <div class="conv-dec-cell">
+              <span style="font-family: Fredoka, sans-serif; font-size: 28px; color: var(--blue);">1.5</span>
+              <span class="conv-tag">whole 1 + 1 digit → 10</span>
+            </div>
+            <span class="conv-eq">=</span>
+            <div style="display: inline-flex; justify-content: center; align-items: center; color: var(--purple); font-family: Fredoka, sans-serif; font-size: 26px;">1<span class="frac frac-md"><span class="num">5</span><span class="den">10</span></span></div>
+            <span class="conv-eq">=</span>
+            <div style="display: inline-flex; justify-content: center; align-items: center; color: var(--amber); font-family: Fredoka, sans-serif; font-size: 24px;">1<span class="frac frac-sm"><span class="num">5 ÷ 5</span><span class="den">10 ÷ 5</span></span></div>
+            <span class="conv-eq">=</span>
+            <div style="display: inline-flex; justify-content: center; align-items: center; color: var(--green); font-family: Fredoka, sans-serif; font-size: 26px;">1<span class="frac frac-md"><span class="num">1</span><span class="den">2</span></span></div>
           </div>
         </div>
       </section>
@@ -1281,6 +1507,214 @@
       </section>
 
       <!-- SLIDE 12: Quiz Round 1 (Q1 & Q2) -->
+      <!-- SLIDE 12: Interactive Virtual Lab -->
+      <section>
+        <div class="slide-kicker k-purple" style="margin-bottom: 5px;">🧪 Interactive Virtual Lab</div>
+        <h2 class="slide-title" style="font-size: 36px; margin-bottom: 4px;">Fraction ↔ Decimal Explorer</h2>
+        <p class="slide-sub" style="font-size: 18px; margin-bottom: 11px;">
+          <strong>Discovery Goal:</strong> Slide the parts &amp; total — can you find two <em>different</em> fractions with the <strong>same decimal</strong>?
+        </p>
+
+        <div class="lab-layout">
+          <!-- Left: Live Inline SVG Canvas -->
+          <div class="card" style="padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between;">
+            <svg id="lab-svg" viewBox="0 0 560 286" preserveAspectRatio="xMidYMid meet" width="100%" height="286" role="img" aria-label="Interactive fraction pie, hundredths grid, and decimal number line">
+              <defs>
+                <clipPath id="lab-pie-clip">
+                  <circle cx="136" cy="96" r="76"/>
+                </clipPath>
+              </defs>
+              <!-- Pie Group -->
+              <g id="lab-pie-group"></g>
+              <text x="136" y="194" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="600" fill="#475569">Fraction Circle</text>
+
+              <!-- 100-Square Grid Group -->
+              <g id="lab-grid-group"></g>
+              <rect x="318" y="20" width="152" height="152" rx="4" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+              <text x="394" y="194" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="600" fill="#475569">100-Square Grid</text>
+
+              <!-- Number Line Group -->
+              <g id="lab-nline-group"></g>
+            </svg>
+            <div id="lab-insight" class="lab-insight">Move a slider or tap a preset to explore!</div>
+          </div>
+
+          <!-- Right: Controls, Presets & Live Readouts -->
+          <div class="card card-blue" style="padding: 13px 15px; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div class="lab-slider-group"
+                   onpointerdown="event.stopPropagation()"
+                   onmousedown="event.stopPropagation()"
+                   ontouchstart="event.stopPropagation()">
+                <div class="lab-slider-head">
+                  <span>Numerator (Parts Shaded)</span>
+                  <span id="lab-num-lbl" class="lab-slider-val" style="background: var(--blue);">3</span>
+                </div>
+                <input id="lab-num" class="lab-range" type="range" min="0" max="4" step="1" value="3"
+                       aria-label="Numerator"
+                       onpointerdown="event.stopPropagation()"
+                       onmousedown="event.stopPropagation()"
+                       ontouchstart="event.stopPropagation()">
+              </div>
+
+              <div class="lab-slider-group"
+                   onpointerdown="event.stopPropagation()"
+                   onmousedown="event.stopPropagation()"
+                   ontouchstart="event.stopPropagation()">
+                <div class="lab-slider-head">
+                  <span>Denominator (Equal Parts)</span>
+                  <span id="lab-den-lbl" class="lab-slider-val" style="background: var(--purple);">4</span>
+                </div>
+                <input id="lab-den-idx" class="lab-range lab-range-purple" type="range" min="0" max="7" step="1" value="2"
+                       aria-label="Denominator"
+                       onpointerdown="event.stopPropagation()"
+                       onmousedown="event.stopPropagation()"
+                       ontouchstart="event.stopPropagation()">
+              </div>
+
+              <div style="font-size: 12px; font-weight: 800; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px;">
+                Quick Presets
+              </div>
+              <div class="lab-presets"
+                   onpointerdown="event.stopPropagation()"
+                   onmousedown="event.stopPropagation()"
+                   ontouchstart="event.stopPropagation()">
+                <button type="button" class="lab-preset-btn" data-num="1" data-den="2">1/2</button>
+                <button type="button" class="lab-preset-btn" data-num="1" data-den="4">1/4</button>
+                <button type="button" class="lab-preset-btn" data-num="3" data-den="5">3/5</button>
+                <button type="button" class="lab-preset-btn" data-num="1" data-den="3">1/3</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="lab-readouts">
+                <div class="lab-stat">
+                  <div class="lab-stat-lbl">Fraction</div>
+                  <div id="lab-out-frac" class="lab-stat-val hl-blue">3/4</div>
+                </div>
+                <div class="lab-stat">
+                  <div class="lab-stat-lbl">Simplest Form</div>
+                  <div id="lab-out-simp" class="lab-stat-val hl-purple">3/4</div>
+                </div>
+                <div class="lab-stat">
+                  <div class="lab-stat-lbl">Decimal</div>
+                  <div id="lab-out-dec" class="lab-stat-val hl-green">0.75</div>
+                </div>
+                <div class="lab-stat">
+                  <div class="lab-stat-lbl">Out of 100</div>
+                  <div id="lab-out-pct" class="lab-stat-val hl-amber">75 / 100</div>
+                </div>
+              </div>
+              <div id="lab-badge" class="lab-badge" style="background: var(--green-soft); border-color: var(--green-bright); color: #065f46;">
+                More than Half (&gt; 0.5)
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: Hands-On Offline Companion Lab -->
+      <section>
+        <div class="slide-kicker k-amber" style="margin-bottom: 5px;">✂️ Hands-On Classroom Lab</div>
+        <h2 class="slide-title" style="font-size: 36px; margin-bottom: 4px;">Build Your Own 10×10 Decimal Art!</h2>
+        <p class="slide-sub" style="font-size: 18px; margin-bottom: 14px;">Try this paper experiment with graph paper and 3 colored pencils — then record your discoveries!</p>
+
+        <div class="grid-2" style="align-items: stretch;">
+          <!-- Left: Instructions + Sample Art SVG -->
+          <div class="card card-amber" style="padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <h3 style="font-size: 22px; color: var(--amber); margin-bottom: 10px;">📋 Steps (About 10 Minutes)</h3>
+              <div class="step-row" style="font-size: 16px; padding: 9px 12px; margin-bottom: 8px;">
+                <span class="step-num" style="background: var(--blue); width: 28px; height: 28px; font-size: 15px;">1</span>
+                <span>Outline a <strong>10 × 10 grid</strong> (100 tiny boxes) on graph paper.</span>
+              </div>
+              <div class="step-row" style="font-size: 16px; padding: 9px 12px; margin-bottom: 8px;">
+                <span class="step-num" style="background: var(--coral); width: 28px; height: 28px; font-size: 15px;">2</span>
+                <span>Color a cool pattern using <strong>Red, Blue &amp; Yellow</strong> pencils.</span>
+              </div>
+              <div class="step-row" style="font-size: 16px; padding: 9px 12px; margin-bottom: 8px;">
+                <span class="step-num" style="background: var(--purple); width: 28px; height: 28px; font-size: 15px;">3</span>
+                <span>Count each color’s boxes and write it as a <strong>fraction / 100</strong>.</span>
+              </div>
+              <div class="step-row" style="font-size: 16px; padding: 9px 12px; margin-bottom: 0;">
+                <span class="step-num" style="background: var(--green); width: 28px; height: 28px; font-size: 15px;">4</span>
+                <span>Simplify &amp; convert to a decimal — check total = <strong>1.00</strong>!</span>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 14px; background: #fff; border: 2px solid var(--amber-border); border-radius: 14px; padding: 10px 14px; margin-top: 12px;">
+              <svg id="lab-sample-art" viewBox="0 0 110 110" width="96" height="96" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sample 10 by 10 colored decimal art grid"></svg>
+              <div style="font-size: 15px; font-weight: 700; color: var(--ink-soft); line-height: 1.4;">
+                <strong style="color: var(--ink);">Sample Idea:</strong><br>
+                <span class="hl-coral">25 Red</span> + <span class="hl-blue">35 Blue</span> + <span class="hl-amber">20 Yellow</span> + 20 White<br>
+                = <strong>0.25 + 0.35 + 0.20 + 0.20 = 1.00!</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Observation Recording Table -->
+          <div class="card card-green" style="padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <h3 style="font-size: 22px; color: var(--green); margin-bottom: 10px;">📝 Observation Table</h3>
+              <table class="lab-obs-table">
+                <thead>
+                  <tr>
+                    <th>Color</th>
+                    <th>Boxes</th>
+                    <th>Fraction</th>
+                    <th>Simplest</th>
+                    <th>Decimal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>🔴 Red</td>
+                    <td>25</td>
+                    <td>25/100</td>
+                    <td>1/4</td>
+                    <td>0.25</td>
+                  </tr>
+                  <tr>
+                    <td>🔵 Blue</td>
+                    <td>___</td>
+                    <td>___/100</td>
+                    <td>___</td>
+                    <td>0.___</td>
+                  </tr>
+                  <tr>
+                    <td>🟡 Yellow</td>
+                    <td>___</td>
+                    <td>___/100</td>
+                    <td>___</td>
+                    <td>0.___</td>
+                  </tr>
+                  <tr>
+                    <td>⬜ White</td>
+                    <td>___</td>
+                    <td>___/100</td>
+                    <td>___</td>
+                    <td>0.___</td>
+                  </tr>
+                  <tr class="lab-total-row">
+                    <td>TOTAL</td>
+                    <td>100</td>
+                    <td>100/100</td>
+                    <td>1</td>
+                    <td>1.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tip-bar" style="margin-top: 12px; font-size: 16px; padding: 10px 14px;">
+              <span style="font-size: 22px;">🔎</span>
+              <span><strong>Bonus Challenge:</strong> Swap grids with a partner — can they guess your decimals just by counting colors?</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 14: Quiz Round 1 (Q1 & Q2) -->
       <section>
         <div class="quiz-topbar">
           <div>
@@ -1328,6 +1762,7 @@
       </section>
 
       <!-- SLIDE 13: Quiz Round 2 (Q3 & Q4) -->
+      <!-- SLIDE 15: Quiz Round 2 (Q3 & Q4) -->
       <section>
         <div class="quiz-topbar">
           <div>
@@ -1375,6 +1810,7 @@
       </section>
 
       <!-- SLIDE 14: Quiz Round 3 — Word Problems (Q5 & Q6) -->
+      <!-- SLIDE 16: Quiz Round 3 — Word Problems (Q5 & Q6) -->
       <section>
         <div class="quiz-topbar">
           <div>
@@ -1422,6 +1858,7 @@
       </section>
 
       <!-- SLIDE 15: Summary & Champion Scoreboard -->
+      <!-- SLIDE 17: Summary & Champion Scoreboard -->
       <section data-transition="convex">
         <div style="text-align: center; margin-bottom: 14px;">
           <div class="slide-kicker k-amber">🏆 Mission Complete</div>
@@ -1437,6 +1874,7 @@
           </div>
           <p id="final-msg" style="font-size: 19px; font-weight: 700; color: var(--ink-soft); margin-bottom: 14px;">
             Go back to Slides 12–14 to test your knowledge and earn your badge!
+            Go back to Slides 14–16 to test your knowledge and earn your badge!
           </p>
           <button class="retry-btn" onclick="resetQuiz()">🔄 Reset &amp; Try Quiz Again</button>
         </div>
@@ -1494,6 +1932,262 @@
       }
     })();
 
+    // Build Slide 12 Interactive Virtual Lab: Fraction <-> Decimal Explorer
+    (function initFractionDecimalLab() {
+      const denOptions = [2, 3, 4, 5, 8, 10, 20, 25];
+      const numSlider = document.getElementById('lab-num');
+      const denSlider = document.getElementById('lab-den-idx');
+      const pieGroup = document.getElementById('lab-pie-group');
+      const gridGroup = document.getElementById('lab-grid-group');
+      const nlineGroup = document.getElementById('lab-nline-group');
+      if (!numSlider || !denSlider || !pieGroup || !gridGroup || !nlineGroup) return;
+
+      const ns = 'http://www.w3.org/2000/svg';
+      function el(tag, attrs, parent) {
+        const node = document.createElementNS(ns, tag);
+        for (const [k, v] of Object.entries(attrs || {})) {
+          node.setAttribute(k, String(v));
+        }
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+
+      function gcd(a, b) {
+        let x = Math.abs(a), y = Math.abs(b);
+        while (y !== 0) { const t = y; y = x % y; x = t; }
+        return x || 1;
+      }
+
+      function formatDecimal(num, den) {
+        if (den === 3 && num % 3 !== 0) {
+          return num === 1 ? '0.333…' : '0.666…';
+        }
+        const val = num / den;
+        return String(Number(val.toFixed(3)));
+      }
+
+      function renderLab() {
+        const den = denOptions[Number(denSlider.value)];
+        numSlider.max = String(den);
+        if (Number(numSlider.value) > den) {
+          numSlider.value = String(den);
+        }
+        const num = Number(numSlider.value);
+        const ratio = num / den;
+        const g = gcd(num, den);
+        const simpNum = num / g;
+        const simpDen = den / g;
+        const isRepeating = den === 3 && num % 3 !== 0;
+
+        // Clear groups
+        pieGroup.textContent = '';
+        gridGroup.textContent = '';
+        nlineGroup.textContent = '';
+
+        // 1) Exact Fraction Circle (cx=136, cy=96, r=76)
+        const cx = 136, cy = 96, r = 76;
+        el('circle', { cx, cy, r, fill: '#f1f5f9', stroke: '#1e293b', 'stroke-width': 2.5 }, pieGroup);
+        if (num === den) {
+          el('circle', { cx, cy, r: r - 1.2, fill: '#3b82f6' }, pieGroup);
+        } else if (num > 0) {
+          const angle = ratio * 2 * Math.PI;
+          const x2 = cx + r * Math.sin(angle);
+          const y2 = cy - r * Math.cos(angle);
+          const largeArc = angle > Math.PI ? 1 : 0;
+          const d = `M ${cx} ${cy} L ${cx} ${cy - r} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
+          el('path', { d, fill: '#3b82f6', 'clip-path': 'url(#lab-pie-clip)' }, pieGroup);
+        }
+        // Slice dividing lines
+        for (let i = 0; i < den; i++) {
+          const a = (i / den) * 2 * Math.PI;
+          const lx = cx + r * Math.sin(a);
+          const ly = cy - r * Math.cos(a);
+          el('line', {
+            x1: cx, y1: cy, x2: lx.toFixed(2), y2: ly.toFixed(2),
+            stroke: den <= 10 ? '#ffffff' : 'rgba(255,255,255,0.65)',
+            'stroke-width': den <= 10 ? 2 : 1.1
+          }, pieGroup);
+        }
+        el('circle', { cx, cy, r, fill: 'none', stroke: '#1e293b', 'stroke-width': 2.5 }, pieGroup);
+        el('circle', { cx, cy, r: 3.5, fill: '#1e293b' }, pieGroup);
+
+        // 2) Exact 10x10 Hundredths Grid (x=318, y=20, 152x152)
+        const gx = 318, gy = 20, cell = 15.2;
+        const exactSquares = ratio * 100;
+        const fullSquares = Math.floor(exactSquares + 1e-9);
+        const partial = Math.max(0, exactSquares - fullSquares);
+        for (let idx = 0; idx < 100; idx++) {
+          const col = Math.floor(idx / 10);
+          const row = idx % 10;
+          const rx = gx + col * cell;
+          const ry = gy + row * cell;
+          const isFilled = idx < fullSquares;
+          el('rect', {
+            x: rx.toFixed(2), y: ry.toFixed(2),
+            width: cell.toFixed(2), height: cell.toFixed(2),
+            fill: isFilled ? '#7c3aed' : '#f8fafc',
+            stroke: isFilled ? '#ddd6fe' : '#cbd5e1',
+            'stroke-width': 0.8
+          }, gridGroup);
+          if (idx === fullSquares && partial > 0.005) {
+            el('rect', {
+              x: rx.toFixed(2), y: ry.toFixed(2),
+              width: cell.toFixed(2), height: (cell * partial).toFixed(2),
+              fill: '#f59e0b'
+            }, gridGroup);
+          }
+        }
+
+        // 3) Exact Decimal Number Line (x=44..516, y=248)
+        const nx1 = 44, nx2 = 516, ny = 248, span = nx2 - nx1;
+        el('line', { x1: nx1, y1: ny, x2: nx2, y2: ny, stroke: '#1e293b', 'stroke-width': 4.5, 'stroke-linecap': 'round' }, nlineGroup);
+        for (let t = 0; t <= 10; t++) {
+          const tx = nx1 + (t / 10) * span;
+          const isMajor = t === 0 || t === 5 || t === 10;
+          el('line', {
+            x1: tx.toFixed(1), y1: ny - (isMajor ? 9 : 6),
+            x2: tx.toFixed(1), y2: ny + (isMajor ? 9 : 6),
+            stroke: isMajor ? '#1e293b' : '#94a3b8',
+            'stroke-width': isMajor ? 2.8 : 1.8
+          }, nlineGroup);
+          if (isMajor) {
+            const lbl = t === 0 ? '0' : t === 5 ? '0.5' : '1';
+            const txt = el('text', {
+              x: tx.toFixed(1), y: ny + 28,
+              'text-anchor': 'middle',
+              'font-family': 'Fredoka, sans-serif',
+              'font-size': 16, 'font-weight': 700,
+              fill: t === 5 ? '#ef4444' : '#334155'
+            }, nlineGroup);
+            txt.textContent = lbl;
+          }
+        }
+        // Marker pin drawn ON TOP with white pill halo
+        const mx = nx1 + ratio * span;
+        const decStr = formatDecimal(num, den);
+        const pillW = decStr.length > 5 ? 74 : 58;
+        const clampedX = Math.max(nx1 + pillW / 2 - 4, Math.min(nx2 - pillW / 2 + 4, mx));
+        el('line', { x1: mx.toFixed(1), y1: ny - 20, x2: mx.toFixed(1), y2: ny, stroke: '#059669', 'stroke-width': 2.5, 'stroke-dasharray': '3 3' }, nlineGroup);
+        el('circle', { cx: mx.toFixed(1), cy: ny, r: 8, fill: '#10b981', stroke: '#ffffff', 'stroke-width': 2.5 }, nlineGroup);
+        el('rect', { x: (clampedX - pillW / 2).toFixed(1), y: ny - 42, width: pillW, height: 24, rx: 12, fill: '#ecfdf5', stroke: '#10b981', 'stroke-width': 2 }, nlineGroup);
+        const pTxt = el('text', {
+          x: clampedX.toFixed(1), y: ny - 25,
+          'text-anchor': 'middle',
+          'font-family': 'Fredoka, sans-serif',
+          'font-size': 15, 'font-weight': 700,
+          fill: '#065f46'
+        }, nlineGroup);
+        pTxt.textContent = decStr;
+
+        // Readouts & Labels
+        document.getElementById('lab-num-lbl').textContent = String(num);
+        document.getElementById('lab-den-lbl').textContent = String(den);
+        document.getElementById('lab-out-frac').textContent = `${num}/${den}`;
+        document.getElementById('lab-out-simp').textContent = num === 0 ? '0' : (simpDen === 1 ? '1' : `${simpNum}/${simpDen}`);
+        document.getElementById('lab-out-dec').textContent = decStr;
+        const pctLabel = isRepeating ? `≈ ${(ratio * 100).toFixed(1)} / 100` : `${Number((ratio * 100).toFixed(1))} / 100`;
+        document.getElementById('lab-out-pct').textContent = pctLabel;
+
+        // Dynamic Classification Badge
+        const badge = document.getElementById('lab-badge');
+        if (num === 0) {
+          badge.textContent = 'Zero — Nothing Shaded (= 0)';
+          badge.style.cssText = 'background:#f1f5f9;border-color:#94a3b8;color:#334155;';
+        } else if (num === den) {
+          badge.textContent = 'One Whole (= 1.0)!';
+          badge.style.cssText = 'background:#eff6ff;border-color:#3b82f6;color:#1d4ed8;';
+        } else if (isRepeating) {
+          badge.textContent = 'Repeating Decimal (goes on forever!)';
+          badge.style.cssText = 'background:#fffbeb;border-color:#f59e0b;color:#92400e;';
+        } else if (Math.abs(ratio - 0.5) < 1e-9) {
+          badge.textContent = 'Exact Half (= 0.5)!';
+          badge.style.cssText = 'background:#fef2f2;border-color:#ef4444;color:#991b1b;';
+        } else if (ratio < 0.5) {
+          badge.textContent = 'Less than Half (< 0.5)';
+          badge.style.cssText = 'background:#f5f3ff;border-color:#8b5cf6;color:#5b21b6;';
+        } else {
+          badge.textContent = 'More than Half (> 0.5)';
+          badge.style.cssText = 'background:#ecfdf5;border-color:#10b981;color:#065f46;';
+        }
+
+        // Dynamic Discovery Insight
+        const insight = document.getElementById('lab-insight');
+        if (isRepeating) {
+          insight.textContent = `🔁 Repeating! ${num} ÷ ${den} keeps going: ${decStr} (orange box = partial hundredth!)`;
+        } else if (num === 0) {
+          insight.textContent = `0 out of ${den} parts shaded means 0 — try sliding the Numerator right!`;
+        } else if (num === den) {
+          insight.textContent = `🎉 Every part is shaded! ${num}/${den} always equals 1 whole (1.0)!`;
+        } else if (g > 1) {
+          insight.textContent = `✨ Equivalent Twin! ${num}/${den} simplifies to ${simpNum}/${simpDen} — both equal ${decStr}!`;
+        } else if (partial > 0.005) {
+          insight.textContent = `💡 Half-square alert! ${num}/${den} = ${(ratio * 100).toFixed(1)} squares (orange = ${partial.toFixed(1)} of a box)!`;
+        } else {
+          insight.textContent = `✓ Exact match: ${num}/${den} = ${Math.round(ratio * 100)}/100 = ${decStr}! Can you make the same decimal another way?`;
+        }
+
+        // Update preset active button state
+        document.querySelectorAll('.lab-preset-btn').forEach(btn => {
+          const match = Number(btn.dataset.num) === num && Number(btn.dataset.den) === den;
+          btn.classList.toggle('active', match);
+        });
+      }
+
+      numSlider.addEventListener('input', renderLab);
+      denSlider.addEventListener('input', renderLab);
+      document.querySelectorAll('.lab-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetDen = Number(btn.dataset.den);
+          const targetNum = Number(btn.dataset.num);
+          const idx = denOptions.indexOf(targetDen);
+          if (idx >= 0) {
+            denSlider.value = String(idx);
+            numSlider.max = String(targetDen);
+            numSlider.value = String(targetNum);
+            renderLab();
+          }
+        });
+      });
+
+      // Immediate initial render on load
+      renderLab();
+    })();
+
+    // Build Slide 13 sample 10x10 decimal art SVG (25 Red + 35 Blue + 20 Yellow + 20 White)
+    (function buildSampleArt() {
+      const svg = document.getElementById('lab-sample-art');
+      if (!svg) return;
+      const ns = 'http://www.w3.org/2000/svg';
+      for (let row = 0; row < 10; row++) {
+        for (let col = 0; col < 10; col++) {
+          let fill = '#f8fafc';
+          if (row < 5 && col < 5) fill = '#ef4444';            // 25 Red
+          else if (row >= 5 && col < 7) fill = '#3b82f6';      // 35 Blue
+          else if (row < 4 && col >= 5) fill = '#fbbf24';      // 20 Yellow
+          const r = document.createElementNS(ns, 'rect');
+          r.setAttribute('x', (5 + col * 10).toFixed(1));
+          r.setAttribute('y', (5 + row * 10).toFixed(1));
+          r.setAttribute('width', '9.4');
+          r.setAttribute('height', '9.4');
+          r.setAttribute('rx', '1.4');
+          r.setAttribute('fill', fill);
+          r.setAttribute('stroke', '#e2e8f0');
+          r.setAttribute('stroke-width', '0.5');
+          svg.appendChild(r);
+        }
+      }
+      const frame = document.createElementNS(ns, 'rect');
+      frame.setAttribute('x', '4');
+      frame.setAttribute('y', '4');
+      frame.setAttribute('width', '102');
+      frame.setAttribute('height', '102');
+      frame.setAttribute('rx', '3');
+      frame.setAttribute('fill', 'none');
+      frame.setAttribute('stroke', '#1e293b');
+      frame.setAttribute('stroke-width', '2');
+      svg.appendChild(frame);
+    })();
+
     // Interactive Quiz State
     const totalQuestions = 6;
     const answered = {};
@@ -1513,6 +2207,7 @@
       if (answeredCount === 0) {
         finalEmoji.textContent = '🌟';
         finalMsg.textContent = 'Go back to Slides 12–14 to test your knowledge and earn your badge!';
+        finalMsg.textContent = 'Go back to Slides 14–16 to test your knowledge and earn your badge!';
       } else if (correctCount === 6) {
         finalEmoji.textContent = '🏆';
         finalMsg.textContent = 'PERFECT 6/6! You are a certified Decimals & Fractions Master!';
@@ -1565,6 +2260,7 @@
       }
       updateScoreUI();
       Reveal.slide(11);
+      Reveal.slide(13);
     }
 
     Reveal.initialize({
