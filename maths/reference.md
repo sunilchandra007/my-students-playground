@@ -14,6 +14,8 @@
 * [UK Maths Guidance](https://www.gov.uk/government/publications/teaching-mathematics-in-primary-schools)
 * [Firm School](https://download.fimsschools.com/ebooks/Singapore%20Math%204.pdf)
 * [Firm School revision](https://download.fimsschools.com/ebooks/CGP%20Edexcel%20GCSE%20Maths%20Revision%20Guide.pdf)
+* [California Go Math!, Grade 4](https://resources.finalsite.net/images/v1612812858/cvusdus/qrs6gjgzzzpvzy1vcfzc/4thGradeGOMathTextbook.pdf)
+* [Grade 4 Learner book](https://cdn.24.co.za/files/Cms/General/d/8589/5abebee022bd44ed92381a99b7b3e86a.pdf)
 
 ## Interactive / Activity-Based Learning
 
