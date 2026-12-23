@@ -12,6 +12,8 @@
 * [Harcourt Math Practice Workbook Grade 4](https://mshicks1.weebly.com/uploads/9/1/5/0/9150200/math_practice_book.pdf)
 * [SCERT Books](https://scert.cg.gov.in/pdf/textbook-EM-2024-25/textbook-em-2024-25.htm)
 * [UK Maths Guidance](https://www.gov.uk/government/publications/teaching-mathematics-in-primary-schools)
+* [Firm School](https://download.fimsschools.com/ebooks/Singapore%20Math%204.pdf)
+* [Firm School revision](https://download.fimsschools.com/ebooks/CGP%20Edexcel%20GCSE%20Maths%20Revision%20Guide.pdf)
 
 ## Interactive / Activity-Based Learning
 
