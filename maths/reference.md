@@ -9,6 +9,9 @@
   * [Singapore Math Book 4B (PDF)](https://aghandoura.com/SINGB00K/4b.pdf)
 * [Singapore Math 4 eBook (PDF)](https://download.fimsschools.com/ebooks/Singapore%20Math%204.pdf)
 * [Heyzine Flipbook](https://heyzine.com/flip-book/7fd93545cd.html)
+* [Harcourt Math Practice Workbook Grade 4](https://mshicks1.weebly.com/uploads/9/1/5/0/9150200/math_practice_book.pdf)
+* [SCERT Books](https://scert.cg.gov.in/pdf/textbook-EM-2024-25/textbook-em-2024-25.htm)
+* [UK Maths Guidance](https://www.gov.uk/government/publications/teaching-mathematics-in-primary-schools)
 
 ## Interactive / Activity-Based Learning
 
@@ -22,3 +25,5 @@
 * [Math Open Reference](https://www.mathopenref.com/)
 * [The Wessens Classroom Apps](https://thewessens.net/ClassroomApps/index.html)
 * [Toy Theater](https://toytheater.com)
+* [BBC Bytesize learning](https://www.bbc.co.uk/bitesize)
+* [IXL Maths practice](https://au.ixl.com/maths/year-4)
