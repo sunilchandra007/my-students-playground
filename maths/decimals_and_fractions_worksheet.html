@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decimals &amp; Fractions Practice Worksheet — 3 Levels (30 Questions)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #fffdf7;
+      --grid-line: rgba(217, 119, 6, 0.06);
+      --ink: #1e293b;
+      --ink-soft: #475569;
+      --ink-muted: #64748b;
+      --border: #cbd5e1;
+
+      --green: #059669;
+      --green-dark: #065f46;
+      --green-soft: #ecfdf5;
+      --green-border: #6ee7b7;
+
+      --blue: #2563eb;
+      --blue-dark: #1e3a8a;
+      --blue-soft: #eff6ff;
+      --blue-border: #93c5fd;
+
+      --purple: #7c3aed;
+      --purple-dark: #5b21b6;
+      --purple-soft: #f5f3ff;
+      --purple-border: #c4b5fd;
+
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --coral: #dc2626;
+      --shadow: 0 6px 18px rgba(30, 41, 59, 0.07), 0 1px 4px rgba(30, 41, 59, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      line-height: 1.4;
+      padding: 18px 14px 48px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Fredoka', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    .infographic {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* ---------- Collapsible Corner Controls (Interactive Only) ---------- */
+    .controls-widget {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .controls-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--ink);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 7px 13px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .controls-toggle:hover { background: #334155; transform: translateY(-1px); }
+    .controls-toggle[aria-expanded="true"] { background: var(--blue); }
+
+    .controls-panel {
+      width: 272px;
+      max-width: calc(100vw - 24px);
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .controls-panel.hidden { display: none; }
+
+    .cp-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .tab-group, .tool-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--ink-soft);
+      padding: 5.5px 9.5px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .btn:hover { background: #e2e8f0; color: var(--ink); }
+    .btn.active { background: var(--blue); border-color: var(--blue); color: #ffffff; }
+    .btn.btn-l1.active { background: var(--green); border-color: var(--green); }
+    .btn.btn-l3.active { background: var(--purple); border-color: var(--purple); }
+    .btn-primary { background: var(--ink); border-color: var(--ink); color: #ffffff; width: 100%; }
+    .btn-primary:hover { background: #334155; color: #ffffff; }
+    .btn-check { background: var(--green); border-color: var(--green); color: #ffffff; }
+    .btn-check:hover { background: #047857; color: #ffffff; }
+
+    /* ---------- Worksheet Masthead ---------- */
+    .masthead {
+      background: linear-gradient(135deg, #ffffff 0%, #fffbeb 52%, #ecfdf5 100%);
+      border: 2px solid #fde68a;
+      border-radius: 18px;
+      padding: 18px 22px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      background: #fef3c7;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .masthead h1 {
+      font-size: clamp(24px, 3.2vw, 32px);
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .masthead-sub {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-top: 3px;
+    }
+
+    .total-badge {
+      background: #ffffff;
+      border: 2px solid #fcd34d;
+      border-radius: 14px;
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 118px;
+    }
+    .total-badge span { display: block; }
+    .total-badge .tb-lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+    .total-badge .tb-val { font-family: 'Fredoka', sans-serif; font-size: 20px; color: var(--amber); }
+
+    .student-bar {
+      display: grid;
+      grid-template-columns: 2fr 1.1fr 1fr;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1.5px dashed #cbd5e1;
+    }
+
+    .stu-field {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+    .stu-line {
+      flex: 1;
+      border-bottom: 1.8px solid #64748b;
+      height: 16px;
+    }
+
+    /* ---------- Reference Cheat Strip ---------- */
+    .cheat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+    .cheat-strip.hidden { display: none; }
+    .cheat-item {
+      font-size: 11.5px;
+      line-height: 1.32;
+      color: var(--ink-soft);
+      padding-right: 6px;
+      border-right: 1px solid #e2e8f0;
+    }
+    .cheat-item:last-child { border-right: none; padding-right: 0; }
+    .cheat-item strong { color: var(--ink); display: block; font-size: 11.5px; margin-bottom: 1px; }
+
+    /* ---------- Level Banner & Grid ---------- */
+    .level-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .level-section.hidden { display: none; }
+
+    .level-banner {
+      border-radius: 16px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #ffffff;
+      box-shadow: var(--shadow);
+    }
+    .theme-green .level-banner { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
+    .theme-blue .level-banner { background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); }
+    .theme-purple .level-banner { background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%); }
+
+    .level-badge { display: flex; align-items: center; gap: 10px; }
+    .level-stars {
+      background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.42);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .level-banner h2 { font-size: 22px; color: #ffffff; }
+    .level-sub { font-size: 12.5px; font-weight: 600; opacity: 0.94; margin-top: 2px; }
+
+    .level-score-box {
+      background: rgba(255,255,255,0.96);
+      color: var(--ink);
+      border-radius: 11px;
+      padding: 5px 14px;
+      text-align: center;
+      min-width: 96px;
+      flex-shrink: 0;
+    }
+    .score-label { display: block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+    .score-line { font-family: 'Fredoka', sans-serif; font-size: 16px; color: var(--ink); }
+
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .q-pair { display: contents; }
+
+    /* ---------- Question Card ---------- */
+    .q-card {
+      background: #ffffff;
+      border: 1.8px solid #e2e8f0;
+      border-top: 4px solid var(--blue);
+      border-radius: 14px;
+      padding: 11px 13px 10px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .q-card.theme-green { border-top-color: var(--green); }
+    .q-card.theme-blue { border-top-color: var(--blue); }
+    .q-card.theme-purple { border-top-color: var(--purple); }
+    .q-card.is-correct { border-color: #10b981; background: #f0fdf4; }
+    .q-card.is-wrong { border-color: #ef4444; background: #fef2f2; }
+
+    .q-head { display: flex; align-items: center; gap: 7px; }
+    .q-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--ink);
+      padding: 2px 8px;
+      border-radius: 7px;
+    }
+    .theme-green .q-num { background: var(--green); }
+    .theme-blue .q-num { background: var(--blue); }
+    .theme-purple .q-num { background: var(--purple); }
+
+    .q-topic {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .q-peek-btn {
+      margin-left: auto;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 2px 7px;
+      cursor: pointer;
+    }
+    .q-peek-btn:hover { background: #e2e8f0; color: var(--ink); }
+
+    .q-prompt {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.32;
+    }
+
+    .q-diagram {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 0;
+    }
+    .q-diagram svg {
+      width: 100%;
+      max-width: 280px;
+      height: 118px;
+      display: block;
+    }
+
+    /* ---------- Response Controls ---------- */
+    .q-response { margin-top: auto; padding-top: 4px; }
+
+    .mcq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .mcq-opt {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+    .mcq-opt:hover { border-color: #64748b; background: #f1f5f9; }
+    .mcq-opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .opt-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.8px solid #64748b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .mcq-opt:has(input:checked) { border-color: var(--blue); background: #eff6ff; }
+    .mcq-opt:has(input:checked) .opt-circle { background: var(--blue); border-color: var(--blue); color: #ffffff; }
+
+    .blank-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 9px;
+      padding: 6px 10px;
+    }
+    .blank-field {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+    .blank-input {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--blue-dark);
+      border: none;
+      border-bottom: 2px solid #475569;
+      background: transparent;
+      text-align: center;
+      padding: 1px 3px;
+      outline: none;
+    }
+    .blank-input:focus { border-bottom-color: var(--blue); background: rgba(37,99,235,0.06); }
+    .unit-lbl { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+
+    /* ---------- Inline Solution Drawer ---------- */
+    .q-solution {
+      display: none;
+      font-size: 11.2px;
+      line-height: 1.32;
+      color: #064e3b;
+      background: #d1fae5;
+      border: 1px solid #6ee7b7;
+      border-radius: 8px;
+      padding: 5px 8px;
+      margin-top: 2px;
+    }
+    .q-solution.visible { display: block; }
+    .sol-sep { opacity: 0.6; margin: 0 2px; }
+
+    /* ---------- Answer Key Section ---------- */
+    .answer-key-section {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .answer-key-section.hidden { display: none; }
+    .ak-header { border-bottom: 2px dashed #cbd5e1; padding-bottom: 8px; }
+    .ak-header h2 { font-size: 22px; color: var(--ink); }
+    .ak-header p { font-size: 12.5px; color: var(--ink-soft); font-weight: 600; }
+    .ak-grid { display: flex; flex-direction: column; gap: 12px; }
+    .ak-block { border: 1.5px solid #e2e8f0; border-radius: 12px; overflow: hidden; break-inside: avoid; }
+    .ak-title {
+      font-size: 14.5px;
+      color: #ffffff;
+      padding: 6px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ak-block.theme-green .ak-title { background: var(--green); }
+    .ak-block.theme-blue .ak-title { background: var(--blue); }
+    .ak-block.theme-purple .ak-title { background: var(--purple); }
+    .ak-stars { font-size: 12px; opacity: 0.92; }
+
+    .ak-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .ak-table th, .ak-table td {
+      text-align: left;
+      padding: 4px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    .ak-table th {
+      background: #f8fafc;
+      font-weight: 800;
+      color: var(--ink-soft);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .ak-table tr:last-child td { border-bottom: none; }
+    .ak-q { font-weight: 800; width: 34px; white-space: nowrap; }
+    .ak-topic { font-weight: 700; color: var(--ink-muted); width: 108px; }
+    .ak-ans { font-weight: 800; color: var(--ink); width: 162px; }
+    .ak-exp { color: var(--ink-soft); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      padding-top: 4px;
+    }
+
+    /* ---------- Responsive (Screen Only) ---------- */
+    @media screen and (max-width: 760px) {
+      .questions-grid { grid-template-columns: 1fr; }
+      .cheat-strip { grid-template-columns: repeat(2, 1fr); }
+      .cheat-item:nth-child(2) { border-right: none; }
+      .student-bar { grid-template-columns: 1fr; }
+      .controls-widget { top: 8px; right: 8px; }
+    }
+
+    /* ---------- Print: Bulletproof 4-Page A4/Letter Packet ---------- */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+      html, body {
+        width: 100%;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print, .controls-widget, .q-peek-btn, .q-solution:not(.print-keep), .footer-note {
+        display: none !important;
+      }
+      .infographic {
+        display: block !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+      }
+
+      /* Masthead: table layout (zero flex/grid fragmentation) */
+      .masthead {
+        display: block !important;
+        padding: 5.5px 10px 4.5px !important;
+        border-radius: 8px !important;
+        box-shadow: none !important;
+        border-width: 1.3px !important;
+        margin-bottom: 5px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .masthead-top {
+        display: table !important;
+        width: 100% !important;
+        table-layout: fixed !important;
+        margin-bottom: 3px !important;
+      }
+      .masthead-top > div:first-child {
+        display: table-cell !important;
+        vertical-align: middle !important;
+      }
+      .masthead-top > .total-badge {
+        display: table-cell !important;
+        width: 78px !important;
+        vertical-align: middle !important;
+      }
+      .brand-eyebrow { font-size: 7px !important; padding: 1px 6px !important; margin-bottom: 1.5px !important; }
+      .masthead h1 { font-size: 15.5px !important; line-height: 1.08 !important; }
+      .masthead-sub { font-size: 8px !important; margin-top: 1px !important; }
+      .total-badge { padding: 2.5px 7px !important; min-width: 0 !important; border-width: 1.2px !important; border-radius: 6px !important; }
+      .total-badge .tb-lbl { font-size: 6.5px !important; }
+      .total-badge .tb-val { font-size: 11.5px !important; white-space: nowrap !important; }
+
+      .student-bar {
+        display: table !important;
+        width: 100% !important;
+        table-layout: fixed !important;
+        padding-top: 3px !important;
+        border-top: 1px dashed #cbd5e1 !important;
+        margin-bottom: 3px !important;
+      }
+      .stu-field {
+        display: table-cell !important;
+        font-size: 8.5px !important;
+        padding-right: 10px !important;
+        white-space: nowrap !important;
+      }
+      .stu-field:first-child { width: 48% !important; }
+      .stu-field:nth-child(2) { width: 28% !important; }
+      .stu-field:last-child { width: 24% !important; padding-right: 0 !important; }
+      .stu-line {
+        display: inline-block !important;
+        width: 78% !important;
+        height: 9px !important;
+        border-bottom: 1px solid #64748b !important;
+        margin-left: 4px !important;
+        vertical-align: baseline !important;
+      }
+      .stu-field:nth-child(2) .stu-line { width: 52% !important; }
+      .stu-field:last-child .stu-line { width: 74% !important; }
+
+      .cheat-strip {
+        display: table !important;
+        width: 100% !important;
+        table-layout: fixed !important;
+        padding: 3px 6px !important;
+        border-radius: 5px !important;
+        border-width: 1px !important;
+      }
+      .cheat-item {
+        display: table-cell !important;
+        width: 25% !important;
+        font-size: 7px !important;
+        line-height: 1.18 !important;
+        padding: 0 5px !important;
+        vertical-align: top !important;
+      }
+      .cheat-item:first-child { padding-left: 0 !important; }
+      .cheat-item:last-child { padding-right: 0 !important; border-right: none !important; }
+      .cheat-item strong { font-size: 7.4px !important; }
+
+      /* Level sections: pure block flow for guaranteed page breaks */
+      .level-section {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #level-2, #level-3, .answer-key-section {
+        page-break-before: always !important;
+        break-before: page !important;
+      }
+      .level-banner {
+        display: table !important;
+        width: 100% !important;
+        table-layout: fixed !important;
+        padding: 5.5px 11px !important;
+        border-radius: 8px !important;
+        box-shadow: none !important;
+        margin-bottom: 5px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .level-banner-left {
+        display: table-cell !important;
+        vertical-align: middle !important;
+      }
+      .level-badge { display: block !important; }
+      .level-stars { display: inline-block !important; font-size: 8.5px !important; padding: 1px 6px !important; vertical-align: middle !important; margin-right: 6px !important; }
+      .level-banner h2 { display: inline-block !important; font-size: 13.5px !important; vertical-align: middle !important; }
+      .level-sub { font-size: 8px !important; margin-top: 1px !important; }
+      .level-score-box {
+        display: table-cell !important;
+        width: 68px !important;
+        padding: 2px 7px !important;
+        border-radius: 6px !important;
+        vertical-align: middle !important;
+        text-align: center !important;
+      }
+      .score-label { font-size: 6.5px !important; }
+      .score-line { font-size: 11px !important; white-space: nowrap !important; }
+
+      /* Question rows: CSS table rows NEVER split mid-card in any browser! */
+      .questions-grid {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .q-pair {
+        display: table !important;
+        table-layout: fixed !important;
+        width: calc(100% + 10px) !important;
+        border-collapse: separate !important;
+        border-spacing: 5px 0 !important;
+        margin: 0 -5px 4.5px -5px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      #level-2 .q-pair, #level-3 .q-pair {
+        margin-bottom: 4px !important;
+      }
+      .q-card {
+        display: table-cell !important;
+        width: 50% !important;
+        vertical-align: top !important;
+        padding: 4px 7.5px 4px !important;
+        border-radius: 7px !important;
+        border-width: 1px !important;
+        border-top-width: 2.4px !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      #level-2 .q-card, #level-3 .q-card {
+        padding: 4px 7.5px 4px !important;
+      }
+      .q-head {
+        display: block !important;
+        margin-bottom: 2px !important;
+      }
+      .q-num { display: inline-block !important; font-size: 7.5px !important; padding: 1px 4.5px !important; border-radius: 3.5px !important; margin-right: 4px !important; }
+      .q-topic { display: inline-block !important; font-size: 6.8px !important; padding: 1px 4.5px !important; }
+      .q-prompt { font-size: 8.2px !important; line-height: 1.18 !important; margin-bottom: 2px !important; }
+      #level-2 .q-prompt, #level-3 .q-prompt { font-size: 8.3px !important; line-height: 1.18 !important; }
+      .q-diagram { display: block !important; text-align: center !important; padding: 0 !important; margin: 1px 0 2px !important; }
+      .q-diagram svg { display: inline-block !important; margin: 0 auto !important; }
+      #level-1 .q-diagram svg { height: 50px !important; max-width: 200px !important; }
+      #level-2 .q-diagram svg, #level-3 .q-diagram svg { height: 70px !important; max-width: 225px !important; }
+
+      .q-response { display: block !important; margin-top: 2px !important; padding-top: 1px !important; }
+      .mcq-grid { display: block !important; font-size: 0 !important; }
+      .mcq-opt {
+        display: inline-block !important;
+        width: 48.8% !important;
+        box-sizing: border-box !important;
+        padding: 2px 5px !important;
+        margin: 0 2.4% 2.5px 0 !important;
+        font-size: 7.8px !important;
+        line-height: 1.2 !important;
+        border-radius: 4px !important;
+        border-width: 1px !important;
+        background: #ffffff !important;
+        vertical-align: top !important;
+      }
+      .mcq-opt:nth-child(2n) { margin-right: 0 !important; }
+      #level-2 .mcq-opt, #level-3 .mcq-opt {
+        font-size: 8.1px !important;
+        padding: 2.5px 5.5px !important;
+        margin-bottom: 3px !important;
+      }
+      .opt-circle {
+        display: inline-block !important;
+        width: 12px !important;
+        height: 12px !important;
+        line-height: 10px !important;
+        text-align: center !important;
+        font-size: 6.8px !important;
+        border-width: 1px !important;
+        margin-right: 3.5px !important;
+        vertical-align: middle !important;
+      }
+      .blank-row {
+        display: block !important;
+        padding: 2.5px 6px !important;
+        border-radius: 4px !important;
+        background: #ffffff !important;
+        border-width: 1px !important;
+      }
+      .blank-field {
+        display: inline-block !important;
+        font-size: 8px !important;
+        margin-right: 8px !important;
+        white-space: nowrap !important;
+      }
+      .blank-field:last-child { margin-right: 0 !important; }
+      .blank-input { font-size: 8.2px !important; border-bottom-width: 1px !important; }
+      .unit-lbl { font-size: 7.8px !important; margin-left: 2px !important; }
+
+      #card-q2-7 .blank-field { margin-right: 4px !important; }
+      #card-q2-7 .blank-field:last-child { margin-right: 0 !important; }
+
+      /* Answer Key: pure block flow, fits easily on 1 page */
+      .answer-key-section {
+        display: block !important;
+        border: 1.3px solid #94a3b8 !important;
+        box-shadow: none !important;
+        padding: 10px 12px !important;
+        border-radius: 9px !important;
+      }
+      .ak-header { padding-bottom: 5px !important; margin-bottom: 8px !important; }
+      .ak-header h2 { font-size: 16px !important; }
+      .ak-header p { font-size: 8.8px !important; }
+      .ak-grid { display: block !important; }
+      .ak-block { display: block !important; margin-bottom: 8px !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+      .ak-block:last-child { margin-bottom: 0 !important; }
+      .ak-title { display: table !important; width: 100% !important; font-size: 10.8px !important; padding: 3.5px 9px !important; box-sizing: border-box !important; }
+      .ak-title-text { display: table-cell !important; text-align: left !important; vertical-align: middle !important; }
+      .ak-stars { display: table-cell !important; text-align: right !important; vertical-align: middle !important; font-size: 9.5px !important; white-space: nowrap !important; }
+      .ak-table { font-size: 8.2px !important; }
+      .ak-table th, .ak-table td { padding: 3.2px 6px !important; }
+      .ak-table th { font-size: 7.4px !important; }
+      .ak-topic { width: 98px !important; }
+      .ak-ans { width: 138px !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="infographic">
+
+    <!-- Collapsible Floating Controls Toggle (hidden on print) -->
+    <div class="controls-widget no-print" id="controls-widget">
+      <button type="button" class="controls-toggle" id="btn-controls-toggle" aria-expanded="false" aria-controls="controls-panel" title="Show worksheet controls">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="18" x2="20" y2="18"></line>
+        </svg>
+        <span id="controls-toggle-lbl">Controls</span>
+      </button>
+      <nav class="controls-panel hidden" id="controls-panel" aria-label="Worksheet controls">
+        <div>
+          <div class="cp-label">View Section</div>
+          <div class="tab-group">
+            <button type="button" class="btn active" data-filter="all">All (30)</button>
+            <button type="button" class="btn btn-l1" data-filter="level-1">L1</button>
+            <button type="button" class="btn" data-filter="level-2">L2</button>
+            <button type="button" class="btn btn-l3" data-filter="level-3">L3</button>
+            <button type="button" class="btn" data-filter="answer-key">Key</button>
+          </div>
+        </div>
+        <div>
+          <div class="cp-label">Tools</div>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-check" id="btn-check">Check Score</button>
+            <button type="button" class="btn" id="btn-toggle-ans">Show Answers</button>
+            <button type="button" class="btn" id="btn-cheat">Ref Strip</button>
+            <button type="button" class="btn" id="btn-reset">Reset</button>
+            <button type="button" class="btn btn-primary" id="btn-print" title="Print to A4 paper or choose 'Save as PDF'">Print / Save PDF (A4)</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Printable Worksheet Masthead -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <div>
+          <span class="brand-eyebrow">Practice Worksheet Packet · Grade 5</span>
+          <h1>Decimals &amp; Fractions Practice Worksheet</h1>
+          <p class="masthead-sub">3 progressive levels · 10 visual questions per level · Includes detachable Answer Key</p>
+        </div>
+        <div class="total-badge">
+          <span class="tb-lbl">Total Score</span>
+          <span class="tb-val"><span id="total-score">___</span> / 30</span>
+        </div>
+      </div>
+      <div class="student-bar">
+        <div class="stu-field">Name:<span class="stu-line"></span></div>
+        <div class="stu-field">Class / Grade:<span class="stu-line"></span></div>
+        <div class="stu-field">Date:<span class="stu-line"></span></div>
+      </div>
+      <div class="cheat-strip" id="cheat-strip">
+        <div class="cheat-item"><strong>Famous Twins</strong>1/2 = 0.5 · 1/4 = 0.25<br>3/4 = 0.75 · 1/5 = 0.2 · 1/8 = 0.125</div>
+        <div class="cheat-item"><strong>Fraction → Decimal</strong>Make bottom 10 or 100,<br>OR divide top ÷ bottom.</div>
+        <div class="cheat-item"><strong>Decimal → Fraction</strong>1 digit → /10 · 2 → /100<br>3 → /1000, then simplify!</div>
+        <div class="cheat-item"><strong>Compare &amp; Add</strong>Use helper zeros (0.6 = 0.60).<br>Always line up the dots!</div>
+      </div>
+    </header>
+
+    <!-- 3 Levels × 10 Questions -->
+    <section class="level-section theme-green" id="level-1" data-level="1">
+  <div class="level-banner">
+    <div class="level-banner-left">
+      <div class="level-badge">
+        <span class="level-stars">★☆☆</span>
+        <h2>Level 1: Explorer</h2>
+      </div>
+      <p class="level-sub">Warm-Up &amp; Foundations — Visual tenths, hundredths, fraction types, place value &amp; twins</p>
+    </div>
+    <div class="level-score-box">
+      <span class="score-label">Score</span>
+      <span class="score-line"><span class="live-lvl-score" id="score-l1">___</span> / 10</span>
+    </div>
+  </div>
+  <div class="questions-grid">
+  <div class="q-pair">
+    <article class="q-card theme-green" id="card-q1-1" data-level="1" data-qid="q1-1">
+  <header class="q-head">
+    <span class="q-num">L1·Q1</span>
+    <span class="q-topic">Tenths Bar</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-1" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Look at the shaded strip below. Which fraction AND decimal match it?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 100" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tenths bar with 7 of 10 equal parts shaded green"><rect x="20.0" y="30" width="22.0" height="42" fill="#10b981" stroke="#0f172a" stroke-width="1.6"/><rect x="42.0" y="30" width="22.0" height="42" fill="#10b981" stroke="#0f172a" stroke-width="1.6"/><rect x="64.0" y="30" width="22.0" height="42" fill="#10b981" stroke="#0f172a" stroke-width="1.6"/><rect x="86.0" y="30" width="22.0" height="42" fill="#10b981" stroke="#0f172a" stroke-width="1.6"/><rect x="108.0" y="30" width="22.0" height="42" fill="#10b981" stroke="#0f172a" stroke-width="1.6"/><rect x="130.0" y="30" width="22.0" height="42" fill="#10b981" stroke="#0f172a" stroke-width="1.6"/><rect x="152.0" y="30" width="22.0" height="42" fill="#10b981" stroke="#0f172a" stroke-width="1.6"/><rect x="174.0" y="30" width="22.0" height="42" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.6"/><rect x="196.0" y="30" width="22.0" height="42" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.6"/><rect x="218.0" y="30" width="22.0" height="42" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.6"/><rect x="20" y="30" width="220" height="42" fill="none" stroke="#0f172a" stroke-width="2.2" rx="3"/><path d="M20,24 L20,20 L174,20 L174,24" fill="none" stroke="#059669" stroke-width="1.8"/><text x="97" y="15" text-anchor="middle" font-family="Nunito, sans-serif" font-size="11" font-weight="800" fill="#059669">7 shaded</text><text x="130" y="90" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10.5" font-weight="700" fill="#475569">10 equal parts total</text></svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt"><input type="radio" name="q1-1" value="A" data-correct="A"><span class="opt-circle">A</span><span>7/10 = 0.7</span></label><label class="mcq-opt"><input type="radio" name="q1-1" value="B" data-correct="A"><span class="opt-circle">B</span><span>3/10 = 0.3</span></label><label class="mcq-opt"><input type="radio" name="q1-1" value="C" data-correct="A"><span class="opt-circle">C</span><span>7/100 = 0.07</span></label><label class="mcq-opt"><input type="radio" name="q1-1" value="D" data-correct="A"><span class="opt-circle">D</span><span>7/9 = 0.7</span></label></div></div>
+  <div class="q-solution" id="sol-q1-1"><strong>Ans:</strong> A) 7/10 = 0.7 <span class="sol-sep">—</span> 7 out of 10 equal parts are shaded → 7 tenths = 7/10 = 0.7.</div>
+</article>
+    <article class="q-card theme-green" id="card-q1-2" data-level="1" data-qid="q1-2">
+  <header class="q-head">
+    <span class="q-num">L1·Q2</span>
+    <span class="q-topic">Hundredths Grid</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-2" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Write the shaded part of the 100-square grid as a fraction AND a decimal.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 100" preserveAspectRatio="xMidYMid meet" role="img" aria-label="100-square grid with 34 squares shaded green"><rect x="42" y="8" width="82" height="82" fill="#f8fafc" rx="2"/><rect x="42.00" y="8.00" width="8.20" height="8.20" fill="#10b981"/><rect x="42.00" y="16.20" width="8.20" height="8.20" fill="#10b981"/><rect x="42.00" y="24.40" width="8.20" height="8.20" fill="#10b981"/><rect x="42.00" y="32.60" width="8.20" height="8.20" fill="#10b981"/><rect x="42.00" y="40.80" width="8.20" height="8.20" fill="#10b981"/><rect x="42.00" y="49.00" width="8.20" height="8.20" fill="#10b981"/><rect x="42.00" y="57.20" width="8.20" height="8.20" fill="#10b981"/><rect x="42.00" y="65.40" width="8.20" height="8.20" fill="#10b981"/><rect x="42.00" y="73.60" width="8.20" height="8.20" fill="#10b981"/><rect x="42.00" y="81.80" width="8.20" height="8.20" fill="#10b981"/><rect x="50.20" y="8.00" width="8.20" height="8.20" fill="#10b981"/><rect x="50.20" y="16.20" width="8.20" height="8.20" fill="#10b981"/><rect x="50.20" y="24.40" width="8.20" height="8.20" fill="#10b981"/><rect x="50.20" y="32.60" width="8.20" height="8.20" fill="#10b981"/><rect x="50.20" y="40.80" width="8.20" height="8.20" fill="#10b981"/><rect x="50.20" y="49.00" width="8.20" height="8.20" fill="#10b981"/><rect x="50.20" y="57.20" width="8.20" height="8.20" fill="#10b981"/><rect x="50.20" y="65.40" width="8.20" height="8.20" fill="#10b981"/><rect x="50.20" y="73.60" width="8.20" height="8.20" fill="#10b981"/><rect x="50.20" y="81.80" width="8.20" height="8.20" fill="#10b981"/><rect x="58.40" y="8.00" width="8.20" height="8.20" fill="#10b981"/><rect x="58.40" y="16.20" width="8.20" height="8.20" fill="#10b981"/><rect x="58.40" y="24.40" width="8.20" height="8.20" fill="#10b981"/><rect x="58.40" y="32.60" width="8.20" height="8.20" fill="#10b981"/><rect x="58.40" y="40.80" width="8.20" height="8.20" fill="#10b981"/><rect x="58.40" y="49.00" width="8.20" height="8.20" fill="#10b981"/><rect x="58.40" y="57.20" width="8.20" height="8.20" fill="#10b981"/><rect x="58.40" y="65.40" width="8.20" height="8.20" fill="#10b981"/><rect x="58.40" y="73.60" width="8.20" height="8.20" fill="#10b981"/><rect x="58.40" y="81.80" width="8.20" height="8.20" fill="#10b981"/><rect x="66.60" y="8.00" width="8.20" height="8.20" fill="#10b981"/><rect x="66.60" y="16.20" width="8.20" height="8.20" fill="#10b981"/><rect x="66.60" y="24.40" width="8.20" height="8.20" fill="#10b981"/><rect x="66.60" y="32.60" width="8.20" height="8.20" fill="#10b981"/><line x1="50.20" y1="8" x2="50.20" y2="90" stroke="#94a3b8" stroke-width="0.7"/><line x1="42" y1="16.20" x2="124" y2="16.20" stroke="#94a3b8" stroke-width="0.7"/><line x1="58.40" y1="8" x2="58.40" y2="90" stroke="#94a3b8" stroke-width="0.7"/><line x1="42" y1="24.40" x2="124" y2="24.40" stroke="#94a3b8" stroke-width="0.7"/><line x1="66.60" y1="8" x2="66.60" y2="90" stroke="#94a3b8" stroke-width="0.7"/><line x1="42" y1="32.60" x2="124" y2="32.60" stroke="#94a3b8" stroke-width="0.7"/><line x1="74.80" y1="8" x2="74.80" y2="90" stroke="#94a3b8" stroke-width="0.7"/><line x1="42" y1="40.80" x2="124" y2="40.80" stroke="#94a3b8" stroke-width="0.7"/><line x1="83.00" y1="8" x2="83.00" y2="90" stroke="#64748b" stroke-width="1.0"/><line x1="42" y1="49.00" x2="124" y2="49.00" stroke="#64748b" stroke-width="1.0"/><line x1="91.20" y1="8" x2="91.20" y2="90" stroke="#94a3b8" stroke-width="0.7"/><line x1="42" y1="57.20" x2="124" y2="57.20" stroke="#94a3b8" stroke-width="0.7"/><line x1="99.40" y1="8" x2="99.40" y2="90" stroke="#94a3b8" stroke-width="0.7"/><line x1="42" y1="65.40" x2="124" y2="65.40" stroke="#94a3b8" stroke-width="0.7"/><line x1="107.60" y1="8" x2="107.60" y2="90" stroke="#94a3b8" stroke-width="0.7"/><line x1="42" y1="73.60" x2="124" y2="73.60" stroke="#94a3b8" stroke-width="0.7"/><line x1="115.80" y1="8" x2="115.80" y2="90" stroke="#94a3b8" stroke-width="0.7"/><line x1="42" y1="81.80" x2="124" y2="81.80" stroke="#94a3b8" stroke-width="0.7"/><rect x="42" y="8" width="82" height="82" fill="none" stroke="#1e293b" stroke-width="1.8" rx="2"/><text x="142" y="34" font-family="Nunito, sans-serif" font-size="10.5" font-weight="800" fill="#059669">3 full columns</text><text x="142" y="48" font-family="Nunito, sans-serif" font-size="10" font-weight="700" fill="#475569">= 30 boxes</text><text x="142" y="68" font-family="Nunito, sans-serif" font-size="10.5" font-weight="800" fill="#059669">+ 4 extra boxes</text><text x="142" y="82" font-family="Nunito, sans-serif" font-size="10" font-weight="700" fill="#475569">out of 100 total</text></svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field"><span>Fraction:</span><input type="text" class="blank-input" style="width:64px;" data-expected="34/100" autocomplete="off"></label><label class="blank-field"><span>Decimal:</span><input type="text" class="blank-input" style="width:58px;" data-expected="0.34|.34" autocomplete="off"></label></div></div>
+  <div class="q-solution" id="sol-q1-2"><strong>Ans:</strong> 34/100 and 0.34 <span class="sol-sep">—</span> 3 full columns (30) + 4 extra boxes = 34 out of 100 = 34/100 = 0.34.</div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-green" id="card-q1-3" data-level="1" data-qid="q1-3">
+  <header class="q-head">
+    <span class="q-num">L1·Q3</span>
+    <span class="q-topic">Fraction Types</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-3" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">What type of fraction is 7/4 (top number larger than bottom number)?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 100" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Two quartered circles showing 7 fourths shaded"><circle cx="66" cy="46" r="32" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/><circle cx="66" cy="46" r="32" fill="#34d399" stroke="none"/><line x1="66" y1="46" x2="66.00" y2="14.00" stroke="#1e293b" stroke-width="1.35"/><line x1="66" y1="46" x2="98.00" y2="46.00" stroke="#1e293b" stroke-width="1.35"/><line x1="66" y1="46" x2="66.00" y2="78.00" stroke="#1e293b" stroke-width="1.35"/><line x1="66" y1="46" x2="34.00" y2="46.00" stroke="#1e293b" stroke-width="1.35"/><circle cx="66" cy="46" r="32" fill="none" stroke="#1e293b" stroke-width="1.8"/><circle cx="144" cy="46" r="32" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/><path d="M144.00,46.00 L144.00,14.00 A32.00,32.00 0 0,1 176.00,46.00 Z" fill="#34d399" stroke="none"/><path d="M144.00,46.00 L176.00,46.00 A32.00,32.00 0 0,1 144.00,78.00 Z" fill="#34d399" stroke="none"/><path d="M144.00,46.00 L144.00,78.00 A32.00,32.00 0 0,1 112.00,46.00 Z" fill="#34d399" stroke="none"/><line x1="144" y1="46" x2="144.00" y2="14.00" stroke="#1e293b" stroke-width="1.35"/><line x1="144" y1="46" x2="176.00" y2="46.00" stroke="#1e293b" stroke-width="1.35"/><line x1="144" y1="46" x2="144.00" y2="78.00" stroke="#1e293b" stroke-width="1.35"/><line x1="144" y1="46" x2="112.00" y2="46.00" stroke="#1e293b" stroke-width="1.35"/><circle cx="144" cy="46" r="32" fill="none" stroke="#1e293b" stroke-width="1.8"/><text x="66" y="92" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10" font-weight="800" fill="#065f46">4 quarters</text><text x="144" y="92" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10" font-weight="800" fill="#065f46">+ 3 quarters</text><text x="188" y="51" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#475569">=</text><g font-family="Fredoka, Nunito, sans-serif" font-weight="700" fill="#059669" text-anchor="middle"><text x="218" y="40.5" font-size="18">7</text><line x1="205.0" y1="45" x2="231.0" y2="45" stroke="#059669" stroke-width="2" stroke-linecap="round"/><text x="218" y="62.3" font-size="18">4</text></g></svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt"><input type="radio" name="q1-3" value="A" data-correct="B"><span class="opt-circle">A</span><span>Proper fraction</span></label><label class="mcq-opt"><input type="radio" name="q1-3" value="B" data-correct="B"><span class="opt-circle">B</span><span>Improper fraction</span></label><label class="mcq-opt"><input type="radio" name="q1-3" value="C" data-correct="B"><span class="opt-circle">C</span><span>Unit fraction</span></label><label class="mcq-opt"><input type="radio" name="q1-3" value="D" data-correct="B"><span class="opt-circle">D</span><span>Zero fraction</span></label></div></div>
+  <div class="q-solution" id="sol-q1-3"><strong>Ans:</strong> B) Improper fraction <span class="sol-sep">—</span> Because numerator 7 ≥ denominator 4 (it is more than 1 whole), 7/4 is improper.</div>
+</article>
+    <article class="q-card theme-green" id="card-q1-4" data-level="1" data-qid="q1-4">
+  <header class="q-head">
+    <span class="q-num">L1·Q4</span>
+    <span class="q-topic">Place Value</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-4" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">What is the place value of the highlighted digit <strong>6</strong> in 4.62?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 96" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Place value chart for 4.62 with 6 highlighted"><rect x="24" y="14" width="60" height="22" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/><rect x="108" y="14" width="62" height="22" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/><rect x="174" y="14" width="66" height="22" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/><text x="54" y="29" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10" font-weight="800" fill="#334155">Ones</text><text x="139" y="29" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10" font-weight="800" fill="#065f46">?</text><text x="207" y="29" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10" font-weight="800" fill="#334155">Hundredths</text><rect x="24" y="40" width="60" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><rect x="108" y="40" width="62" height="44" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2.4"/><rect x="174" y="40" width="66" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="54" y="71" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="28" font-weight="700" fill="#1e293b">4</text><circle cx="96" cy="72" r="4.5" fill="#dc2626"/><text x="139" y="71" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="28" font-weight="700" fill="#059669">6</text><text x="207" y="71" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="28" font-weight="700" fill="#1e293b">2</text></svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt"><input type="radio" name="q1-4" value="A" data-correct="C"><span class="opt-circle">A</span><span>Ones (6)</span></label><label class="mcq-opt"><input type="radio" name="q1-4" value="B" data-correct="C"><span class="opt-circle">B</span><span>Hundredths (0.06)</span></label><label class="mcq-opt"><input type="radio" name="q1-4" value="C" data-correct="C"><span class="opt-circle">C</span><span>Tenths (0.6)</span></label><label class="mcq-opt"><input type="radio" name="q1-4" value="D" data-correct="C"><span class="opt-circle">D</span><span>Tens (60)</span></label></div></div>
+  <div class="q-solution" id="sol-q1-4"><strong>Ans:</strong> C) Tenths (0.6) <span class="sol-sep">—</span> The first digit right after the decimal point is the tenths place: 6/10 = 0.6.</div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-green" id="card-q1-5" data-level="1" data-qid="q1-5">
+  <header class="q-head">
+    <span class="q-num">L1·Q5</span>
+    <span class="q-topic">Number Line</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-5" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">What decimal is marked by the green dot on the number line below?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 96" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Number line from 0 to 1 with marker at 0.3"><line x1="26" y1="58" x2="234" y2="58" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/><line x1="26.0" y1="47" x2="26.0" y2="69" stroke="#1e293b" stroke-width="2.2"/><line x1="46.8" y1="51" x2="46.8" y2="65" stroke="#1e293b" stroke-width="1.4"/><line x1="67.6" y1="51" x2="67.6" y2="65" stroke="#1e293b" stroke-width="1.4"/><line x1="88.4" y1="51" x2="88.4" y2="65" stroke="#1e293b" stroke-width="1.4"/><line x1="109.2" y1="51" x2="109.2" y2="65" stroke="#1e293b" stroke-width="1.4"/><line x1="130.0" y1="47" x2="130.0" y2="69" stroke="#1e293b" stroke-width="2.2"/><line x1="150.8" y1="51" x2="150.8" y2="65" stroke="#1e293b" stroke-width="1.4"/><line x1="171.6" y1="51" x2="171.6" y2="65" stroke="#1e293b" stroke-width="1.4"/><line x1="192.4" y1="51" x2="192.4" y2="65" stroke="#1e293b" stroke-width="1.4"/><line x1="213.2" y1="51" x2="213.2" y2="65" stroke="#1e293b" stroke-width="1.4"/><line x1="234.0" y1="47" x2="234.0" y2="69" stroke="#1e293b" stroke-width="2.2"/><text x="26" y="85" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#1e293b">0</text><text x="130.0" y="85" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12" font-weight="600" fill="#64748b">0.5</text><text x="234" y="85" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#1e293b">1</text><line x1="88.4" y1="30" x2="88.4" y2="47" stroke="#059669" stroke-width="2" stroke-dasharray="3 2"/><circle cx="88.4" cy="58" r="5.5" fill="#10b981" stroke="#ffffff" stroke-width="1.8"/><rect x="68.4" y="12" width="40" height="20" rx="10" fill="#059669"/><text x="88.4" y="26" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="#ffffff">?</text></svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field"><span>Decimal =</span><input type="text" class="blank-input" style="width:60px;" data-expected="0.3|.3" autocomplete="off"></label></div></div>
+  <div class="q-solution" id="sol-q1-5"><strong>Ans:</strong> 0.3 <span class="sol-sep">—</span> There are 10 equal jumps between 0 and 1, so each tick is 0.1. The dot is at tick 3 → 0.3.</div>
+</article>
+    <article class="q-card theme-green" id="card-q1-6" data-level="1" data-qid="q1-6">
+  <header class="q-head">
+    <span class="q-num">L1·Q6</span>
+    <span class="q-topic">Fraction Pie</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-6" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Which decimal matches the shaded fraction circle (3/4)?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 96" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Circle split into 4 equal slices with 3 shaded"><circle cx="92" cy="48" r="36" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/><path d="M92.00,48.00 L92.00,12.00 A36.00,36.00 0 0,1 128.00,48.00 Z" fill="#10b981" stroke="none"/><path d="M92.00,48.00 L128.00,48.00 A36.00,36.00 0 0,1 92.00,84.00 Z" fill="#10b981" stroke="none"/><path d="M92.00,48.00 L92.00,84.00 A36.00,36.00 0 0,1 56.00,48.00 Z" fill="#10b981" stroke="none"/><line x1="92" y1="48" x2="92.00" y2="12.00" stroke="#1e293b" stroke-width="1.35"/><line x1="92" y1="48" x2="128.00" y2="48.00" stroke="#1e293b" stroke-width="1.35"/><line x1="92" y1="48" x2="92.00" y2="84.00" stroke="#1e293b" stroke-width="1.35"/><line x1="92" y1="48" x2="56.00" y2="48.00" stroke="#1e293b" stroke-width="1.35"/><circle cx="92" cy="48" r="36" fill="none" stroke="#1e293b" stroke-width="1.8"/><text x="148" y="53" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#475569">=</text><g font-family="Fredoka, Nunito, sans-serif" font-weight="700" fill="#059669" text-anchor="middle"><text x="178" y="42.5" font-size="18">3</text><line x1="166.0" y1="47" x2="190.0" y2="47" stroke="#059669" stroke-width="2" stroke-linecap="round"/><text x="178" y="64.3" font-size="18">4</text></g><text x="205" y="53" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#475569">=</text><rect x="219" y="34" width="32" height="26" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" stroke-dasharray="3 2"/><text x="235" y="52" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="#059669">?</text></svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt"><input type="radio" name="q1-6" value="A" data-correct="D"><span class="opt-circle">A</span><span>0.25</span></label><label class="mcq-opt"><input type="radio" name="q1-6" value="B" data-correct="D"><span class="opt-circle">B</span><span>0.34</span></label><label class="mcq-opt"><input type="radio" name="q1-6" value="C" data-correct="D"><span class="opt-circle">C</span><span>0.5</span></label><label class="mcq-opt"><input type="radio" name="q1-6" value="D" data-correct="D"><span class="opt-circle">D</span><span>0.75</span></label></div></div>
+  <div class="q-solution" id="sol-q1-6"><strong>Ans:</strong> D) 0.75 <span class="sol-sep">—</span> 3 quarters = 75/100 = 0.75 (famous twin: 3/4 = 0.75).</div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-green" id="card-q1-7" data-level="1" data-qid="q1-7">
+  <header class="q-head">
+    <span class="q-num">L1·Q7</span>
+    <span class="q-topic">Famous Twins</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-7" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Fill in the decimal twins for one half (1/2) and one quarter (1/4).</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 96" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Twin flashcards asking for decimal equivalents of one half and one quarter"><rect x="18" y="16" width="106" height="64" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.8"/><g font-family="Fredoka, Nunito, sans-serif" font-weight="700" fill="#dc2626" text-anchor="middle"><text x="47" y="43.5" font-size="17">1</text><line x1="36.0" y1="48" x2="58.0" y2="48" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/><text x="47" y="64.3" font-size="17">2</text></g><text x="71" y="53" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#64748b">=</text><rect x="83" y="36" width="30" height="24" rx="5" fill="#ffffff" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/><text x="98" y="53" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#dc2626">?</text><rect x="136" y="16" width="106" height="64" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8"/><g font-family="Fredoka, Nunito, sans-serif" font-weight="700" fill="#059669" text-anchor="middle"><text x="165" y="43.5" font-size="17">1</text><line x1="154.0" y1="48" x2="176.0" y2="48" stroke="#059669" stroke-width="2" stroke-linecap="round"/><text x="165" y="64.3" font-size="17">4</text></g><text x="189" y="53" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#64748b">=</text><rect x="201" y="36" width="30" height="24" rx="5" fill="#ffffff" stroke="#059669" stroke-width="1.5" stroke-dasharray="3 2"/><text x="216" y="53" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#059669">?</text></svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field"><span>1/2 =</span><input type="text" class="blank-input" style="width:56px;" data-expected="0.5|0.50|.5" autocomplete="off"></label><label class="blank-field"><span>1/4 =</span><input type="text" class="blank-input" style="width:56px;" data-expected="0.25|.25" autocomplete="off"></label></div></div>
+  <div class="q-solution" id="sol-q1-7"><strong>Ans:</strong> 0.5 and 0.25 <span class="sol-sep">—</span> 1/2 = 5/10 = 0.5; 1/4 = 25/100 = 0.25.</div>
+</article>
+    <article class="q-card theme-green" id="card-q1-8" data-level="1" data-qid="q1-8">
+  <header class="q-head">
+    <span class="q-num">L1·Q8</span>
+    <span class="q-topic">Compare Decimals</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-8" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Which symbol correctly compares <strong>0.5</strong> and <strong>0.48</strong>?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 100" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Two equal bars comparing 0.50 and 0.48"><text x="20" y="21" font-family="Fredoka, sans-serif" font-size="12.5" font-weight="700" fill="#059669">0.5 (= 0.50)</text><rect x="20" y="26" width="190" height="22" rx="4" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.6"/><rect x="20" y="26" width="95" height="22" rx="3" fill="#10b981"/><line x1="115" y1="26" x2="115" y2="48" stroke="#1e293b" stroke-width="1.4" stroke-dasharray="2 2"/><text x="20" y="65" font-family="Fredoka, sans-serif" font-size="12.5" font-weight="700" fill="#2563eb">0.48</text><rect x="20" y="70" width="190" height="22" rx="4" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.6"/><rect x="20" y="70" width="91.2" height="22" rx="3" fill="#3b82f6"/><line x1="115" y1="22" x2="115" y2="96" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="2 2"/><circle cx="232" cy="58" r="16" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/><text x="232" y="64" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="17" font-weight="700" fill="#b45309">?</text></svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt"><input type="radio" name="q1-8" value="A" data-correct="B"><span class="opt-circle">A</span><span>&lt;</span></label><label class="mcq-opt"><input type="radio" name="q1-8" value="B" data-correct="B"><span class="opt-circle">B</span><span>&gt;</span></label><label class="mcq-opt"><input type="radio" name="q1-8" value="C" data-correct="B"><span class="opt-circle">C</span><span>=</span></label><label class="mcq-opt"><input type="radio" name="q1-8" value="D" data-correct="B"><span class="opt-circle">D</span><span>Cannot tell</span></label></div></div>
+  <div class="q-solution" id="sol-q1-8"><strong>Ans:</strong> B) &gt; <span class="sol-sep">—</span> Add a helper zero: 0.50 vs 0.48. 50 hundredths beats 48 hundredths, so 0.5 &gt; 0.48.</div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-green" id="card-q1-9" data-level="1" data-qid="q1-9">
+  <header class="q-head">
+    <span class="q-num">L1·Q9</span>
+    <span class="q-topic">Mixed Numbers</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-9" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Write the shaded chocolate bars as a mixed number AND a decimal.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 96" preserveAspectRatio="xMidYMid meet" role="img" aria-label="One whole bar plus one half bar shaded green"><rect x="24" y="24" width="102" height="44" rx="5" fill="#10b981" stroke="#064e3b" stroke-width="2"/><line x1="75" y1="24" x2="75" y2="68" stroke="#064e3b" stroke-width="1.4"/><text x="75" y="84" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10.5" font-weight="800" fill="#065f46">1 whole bar</text><text x="140" y="51" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#475569">+</text><rect x="154" y="24" width="84" height="44" rx="5" fill="#f1f5f9" stroke="#064e3b" stroke-width="2"/><rect x="154" y="24" width="42" height="44" rx="4" fill="#10b981" stroke="#064e3b" stroke-width="1.5"/><text x="196" y="84" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10.5" font-weight="800" fill="#065f46">1 of 2 halves</text></svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field"><span>Mixed:</span><input type="text" class="blank-input" style="width:62px;" data-expected="1 1/2|1½" autocomplete="off"></label><label class="blank-field"><span>Decimal:</span><input type="text" class="blank-input" style="width:56px;" data-expected="1.5|1.50" autocomplete="off"></label></div></div>
+  <div class="q-solution" id="sol-q1-9"><strong>Ans:</strong> 1 1/2 and 1.5 <span class="sol-sep">—</span> 1 whole bar plus 1/2 bar = 1 1/2. Since 1/2 = 0.5, the decimal is 1.5.</div>
+</article>
+    <article class="q-card theme-green" id="card-q1-10" data-level="1" data-qid="q1-10">
+  <header class="q-head">
+    <span class="q-num">L1·Q10</span>
+    <span class="q-topic">Decimal → Fraction</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-10" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Which fraction equals <strong>0.8</strong> in its simplest form?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 106" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Conversion diagram: 0.8 equals 8 tenths, dividing top and bottom by 2 to find simplest form"><rect x="14" y="34" width="58" height="38" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2"/><text x="43" y="60" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="21" font-weight="700" fill="#059669">0.8</text><text x="86" y="59" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#475569">=</text><rect x="100" y="28" width="52" height="50" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/><g font-family="Fredoka, Nunito, sans-serif" font-weight="700" fill="#334155" text-anchor="middle"><text x="126" y="48.5" font-size="16">8</text><line x1="114.0" y1="53" x2="138.0" y2="53" stroke="#334155" stroke-width="2" stroke-linecap="round"/><text x="126" y="68.4" font-size="16">10</text></g><g><path d="M146.0,27.0 Q172.0,15.0 198.0,27.0" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round"/><path d="M193.0,24.0 L198.0,27.0 L196.0,21.5" fill="none" stroke="#b45309" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="172.0" y="16.0" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10.5" font-weight="800" fill="#b45309">÷ 2</text><text x="172.0" y="58.5" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="17" font-weight="700" fill="#475569">=</text><path d="M146.0,79.0 Q172.0,91.0 198.0,79.0" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round"/><path d="M193.0,82.0 L198.0,79.0 L196.0,84.5" fill="none" stroke="#b45309" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="172.0" y="98.0" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10.5" font-weight="800" fill="#b45309">÷ 2</text></g><rect x="192" y="28" width="52" height="50" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 2"/><text x="218" y="60" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="22" font-weight="700" fill="#2563eb">?</text></svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt"><input type="radio" name="q1-10" value="A" data-correct="A"><span class="opt-circle">A</span><span>4/5</span></label><label class="mcq-opt"><input type="radio" name="q1-10" value="B" data-correct="A"><span class="opt-circle">B</span><span>1/8</span></label><label class="mcq-opt"><input type="radio" name="q1-10" value="C" data-correct="A"><span class="opt-circle">C</span><span>8/100</span></label><label class="mcq-opt"><input type="radio" name="q1-10" value="D" data-correct="A"><span class="opt-circle">D</span><span>2/5</span></label></div></div>
+  <div class="q-solution" id="sol-q1-10"><strong>Ans:</strong> A) 4/5 <span class="sol-sep">—</span> 0.8 = 8/10. Divide top and bottom by 2 → 4/5.</div>
+</article>
+  </div>
+  </div>
+</section>
+
+    <section class="level-section theme-blue" id="level-2" data-level="2">
+  <div class="level-banner">
+    <div class="level-banner-left">
+      <div class="level-badge">
+        <span class="level-stars">★★☆</span>
+        <h2>Level 2: Builder</h2>
+      </div>
+      <p class="level-sub">Conversions &amp; Operations — Base-10 bridge, simplify, compare, order, add &amp; subtract</p>
+    </div>
+    <div class="level-score-box">
+      <span class="score-label">Score</span>
+      <span class="score-line"><span class="live-lvl-score" id="score-l2">___</span> / 10</span>
+    </div>
+  </div>
+  <div class="questions-grid">
+  <div class="q-pair">
+    <article class="q-card theme-blue" id="card-q2-1" data-level="2" data-qid="q2-1">
+  <header class="q-head">
+    <span class="q-num">L2·Q1</span>
+    <span class="q-topic">Base-10 Bridge</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-1" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Convert <strong>3/5</strong> into tenths, then write it as a decimal.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 114" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Equivalent equation showing three fifths equals unknown tenths equals unknown decimal"><rect x="20" y="29" width="54" height="56" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><g font-family="Fredoka, Nunito, sans-serif" font-weight="700" fill="#1d4ed8" text-anchor="middle"><text x="47" y="52.5" font-size="18">3</text><line x1="35.0" y1="57" x2="59.0" y2="57" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/><text x="47" y="74.3" font-size="18">5</text></g><text x="90" y="63" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="19" font-weight="700" fill="#475569">=</text><rect x="106" y="29" width="54" height="56" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4 2"/><g font-family="Fredoka, Nunito, sans-serif" font-weight="700" fill="#6d28d9" text-anchor="middle"><text x="133" y="52.5" font-size="17">?</text><line x1="121.0" y1="57" x2="145.0" y2="57" stroke="#6d28d9" stroke-width="2" stroke-linecap="round"/><text x="133" y="73.3" font-size="17">10</text></g><text x="176" y="63" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="19" font-weight="700" fill="#475569">=</text><rect x="192" y="37" width="48" height="40" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2" stroke-dasharray="4 2"/><text x="216" y="63" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#059669">?</text></svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field"><span>Top of ?/10 =</span><input type="text" class="blank-input" style="width:42px;" data-expected="6" autocomplete="off"></label><label class="blank-field"><span>Decimal =</span><input type="text" class="blank-input" style="width:54px;" data-expected="0.6|0.60|.6" autocomplete="off"></label></div></div>
+  <div class="q-solution" id="sol-q2-1"><strong>Ans:</strong> 6/10 and 0.6 <span class="sol-sep">—</span> 3×2 = 6 and 5×2 = 10 → 6/10 = 0.6.</div>
+</article>
+    <article class="q-card theme-blue" id="card-q2-2" data-level="2" data-qid="q2-2">
+  <header class="q-head">
+    <span class="q-num">L2·Q2</span>
+    <span class="q-topic">Fraction → Decimal</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-2" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Convert <strong>7/25</strong> into hundredths, then write it as a decimal.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 114" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Equivalent equation showing 7 twenty-fifths equals unknown hundredths equals unknown decimal"><rect x="18" y="29" width="54" height="56" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><g font-family="Fredoka, Nunito, sans-serif" font-weight="700" fill="#1d4ed8" text-anchor="middle"><text x="45" y="52.5" font-size="17">7</text><line x1="33.0" y1="57" x2="57.0" y2="57" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/><text x="45" y="73.3" font-size="17">25</text></g><text x="88" y="63" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="19" font-weight="700" fill="#475569">=</text><rect x="104" y="29" width="58" height="56" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4 2"/><g font-family="Fredoka, Nunito, sans-serif" font-weight="700" fill="#6d28d9" text-anchor="middle"><text x="133" y="52.5" font-size="16">?</text><line x1="119.0" y1="57" x2="147.0" y2="57" stroke="#6d28d9" stroke-width="2" stroke-linecap="round"/><text x="133" y="72.4" font-size="16">100</text></g><text x="178" y="63" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="19" font-weight="700" fill="#475569">=</text><rect x="194" y="37" width="48" height="40" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2" stroke-dasharray="4 2"/><text x="218" y="63" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#059669">?</text></svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field"><span>7/25 =</span><input type="text" class="blank-input" style="width:58px;" data-expected="28/100" autocomplete="off"></label><label class="blank-field"><span>Decimal =</span><input type="text" class="blank-input" style="width:56px;" data-expected="0.28|.28" autocomplete="off"></label></div></div>
+  <div class="q-solution" id="sol-q2-2"><strong>Ans:</strong> 28/100 and 0.28 <span class="sol-sep">—</span> Multiply top &amp; bottom by 4: 7×4 = 28, 25×4 = 100 → 28/100 = 0.28.</div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-blue" id="card-q2-3" data-level="2" data-qid="q2-3">
+  <header class="q-head">
+    <span class="q-num">L2·Q3</span>
+    <span class="q-topic">Simplify Fraction</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-3" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">What is <strong>0.45</strong> written as a fraction in simplest form?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 114" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Equation showing 0.45 equals unknown fraction in simplest form"><rect x="34" y="31" width="76" height="50" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/><text x="72" y="63" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="22" font-weight="700" fill="#1d4ed8">0.45</text><text x="130" y="62" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="22" font-weight="700" fill="#475569">=</text><rect x="150" y="26" width="76" height="60" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2.2" stroke-dasharray="4 2"/><text x="188" y="63" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="24" font-weight="700" fill="#059669">?</text><text x="188" y="102" text-anchor="middle" font-family="Nunito, sans-serif" font-size="9.8" font-weight="700" fill="#64748b">simplest form</text></svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt"><input type="radio" name="q2-3" value="A" data-correct="D"><span class="opt-circle">A</span><span>4/5</span></label><label class="mcq-opt"><input type="radio" name="q2-3" value="B" data-correct="D"><span class="opt-circle">B</span><span>45/10</span></label><label class="mcq-opt"><input type="radio" name="q2-3" value="C" data-correct="D"><span class="opt-circle">C</span><span>9/10</span></label><label class="mcq-opt"><input type="radio" name="q2-3" value="D" data-correct="D"><span class="opt-circle">D</span><span>9/20</span></label></div></div>
+  <div class="q-solution" id="sol-q2-3"><strong>Ans:</strong> D) 9/20 <span class="sol-sep">—</span> 0.45 = 45/100. Divide top &amp; bottom by 5 → 9/20.</div>
+</article>
+    <article class="q-card theme-blue" id="card-q2-4" data-level="2" data-qid="q2-4">
+  <header class="q-head">
+    <span class="q-num">L2·Q4</span>
+    <span class="q-topic">Improper → Mixed</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-4" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Convert the improper fraction <strong>8/3</strong> to a mixed number (e.g., 1 1/2).</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 108" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Three circles split into thirds with 8 thirds shaded blue"><circle cx="48" cy="48" r="28" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/><circle cx="48" cy="48" r="28" fill="#60a5fa" stroke="none"/><line x1="48" y1="48" x2="48.00" y2="20.00" stroke="#1e293b" stroke-width="1.35"/><line x1="48" y1="48" x2="72.25" y2="62.00" stroke="#1e293b" stroke-width="1.35"/><line x1="48" y1="48" x2="23.75" y2="62.00" stroke="#1e293b" stroke-width="1.35"/><circle cx="48" cy="48" r="28" fill="none" stroke="#1e293b" stroke-width="1.8"/><circle cx="118" cy="48" r="28" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/><circle cx="118" cy="48" r="28" fill="#60a5fa" stroke="none"/><line x1="118" y1="48" x2="118.00" y2="20.00" stroke="#1e293b" stroke-width="1.35"/><line x1="118" y1="48" x2="142.25" y2="62.00" stroke="#1e293b" stroke-width="1.35"/><line x1="118" y1="48" x2="93.75" y2="62.00" stroke="#1e293b" stroke-width="1.35"/><circle cx="118" cy="48" r="28" fill="none" stroke="#1e293b" stroke-width="1.8"/><circle cx="188" cy="48" r="28" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/><path d="M188.00,48.00 L188.00,20.00 A28.00,28.00 0 0,1 212.25,62.00 Z" fill="#60a5fa" stroke="none"/><path d="M188.00,48.00 L212.25,62.00 A28.00,28.00 0 0,1 163.75,62.00 Z" fill="#60a5fa" stroke="none"/><line x1="188" y1="48" x2="188.00" y2="20.00" stroke="#1e293b" stroke-width="1.35"/><line x1="188" y1="48" x2="212.25" y2="62.00" stroke="#1e293b" stroke-width="1.35"/><line x1="188" y1="48" x2="163.75" y2="62.00" stroke="#1e293b" stroke-width="1.35"/><circle cx="188" cy="48" r="28" fill="none" stroke="#1e293b" stroke-width="1.8"/><text x="48" y="92" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10.5" font-weight="800" fill="#1e3a8a">1 whole</text><text x="118" y="92" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10.5" font-weight="800" fill="#1e3a8a">1 whole</text><text x="188" y="92" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10.5" font-weight="800" fill="#1e3a8a">2 thirds</text><g font-family="Fredoka, Nunito, sans-serif" font-weight="700" fill="#2563eb" text-anchor="middle"><text x="238" y="43.5" font-size="17">8</text><line x1="227.0" y1="48" x2="249.0" y2="48" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/><text x="238" y="64.3" font-size="17">3</text></g></svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field"><span>Mixed number =</span><input type="text" class="blank-input" style="width:72px;" data-expected="2 2/3" autocomplete="off"></label></div></div>
+  <div class="q-solution" id="sol-q2-4"><strong>Ans:</strong> 2 2/3 <span class="sol-sep">—</span> 8 ÷ 3 = 2 remainder 2 → 2 whole circles and 2/3 left over: 2 2/3.</div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-blue" id="card-q2-5" data-level="2" data-qid="q2-5">
+  <header class="q-head">
+    <span class="q-num">L2·Q5</span>
+    <span class="q-topic">Number Line &gt; 1</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-5" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Read the pin: write it as a decimal AND an improper fraction (/10).</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 110" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Number line from 1.0 to 2.0 with pin at 1.7"><line x1="26" y1="68" x2="234" y2="68" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/><line x1="26.0" y1="57" x2="26.0" y2="79" stroke="#1e293b" stroke-width="2.2"/><line x1="46.8" y1="61" x2="46.8" y2="75" stroke="#1e293b" stroke-width="1.4"/><line x1="67.6" y1="61" x2="67.6" y2="75" stroke="#1e293b" stroke-width="1.4"/><line x1="88.4" y1="61" x2="88.4" y2="75" stroke="#1e293b" stroke-width="1.4"/><line x1="109.2" y1="61" x2="109.2" y2="75" stroke="#1e293b" stroke-width="1.4"/><line x1="130.0" y1="57" x2="130.0" y2="79" stroke="#1e293b" stroke-width="2.2"/><line x1="150.8" y1="61" x2="150.8" y2="75" stroke="#1e293b" stroke-width="1.4"/><line x1="171.6" y1="61" x2="171.6" y2="75" stroke="#1e293b" stroke-width="1.4"/><line x1="192.4" y1="61" x2="192.4" y2="75" stroke="#1e293b" stroke-width="1.4"/><line x1="213.2" y1="61" x2="213.2" y2="75" stroke="#1e293b" stroke-width="1.4"/><line x1="234.0" y1="57" x2="234.0" y2="79" stroke="#1e293b" stroke-width="2.2"/><text x="26" y="95" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#1e293b">1.0</text><text x="130.0" y="95" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12" font-weight="600" fill="#64748b">1.5</text><text x="234" y="95" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#1e293b">2.0</text><line x1="171.6" y1="36" x2="171.6" y2="58" stroke="#2563eb" stroke-width="2" stroke-dasharray="3 2"/><circle cx="171.6" cy="68" r="5.8" fill="#2563eb" stroke="#ffffff" stroke-width="2"/><rect x="149.6" y="14" width="44" height="22" rx="11" fill="#2563eb"/><text x="171.6" y="30" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#ffffff">?</text></svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field"><span>Decimal:</span><input type="text" class="blank-input" style="width:54px;" data-expected="1.7|1.70" autocomplete="off"></label><label class="blank-field"><span>Fraction:</span><input type="text" class="blank-input" style="width:58px;" data-expected="17/10" autocomplete="off"></label></div></div>
+  <div class="q-solution" id="sol-q2-5"><strong>Ans:</strong> 1.7 and 17/10 <span class="sol-sep">—</span> 7 ticks past 1.0 = 1.7 = 1 7/10 = 17/10.</div>
+</article>
+    <article class="q-card theme-blue" id="card-q2-6" data-level="2" data-qid="q2-6">
+  <header class="q-head">
+    <span class="q-num">L2·Q6</span>
+    <span class="q-topic">Compare Mixed</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-6" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Compare <strong>3/5</strong> and <strong>0.65</strong>. Which statement is TRUE?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 114" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Comparison cards showing three fifths and 0.65 with a question mark between them"><rect x="18" y="25" width="84" height="64" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/><g font-family="Fredoka, Nunito, sans-serif" font-weight="700" fill="#1d4ed8" text-anchor="middle"><text x="60" y="52.5" font-size="18">3</text><line x1="48.0" y1="57" x2="72.0" y2="57" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/><text x="60" y="74.3" font-size="18">5</text></g><circle cx="130" cy="57" r="17" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="130" y="63" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#b45309">?</text><rect x="158" y="25" width="84" height="64" rx="11" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2"/><text x="200" y="64" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="23" font-weight="700" fill="#6d28d9">0.65</text></svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt"><input type="radio" name="q2-6" value="A" data-correct="C"><span class="opt-circle">A</span><span>3/5 &gt; 0.65</span></label><label class="mcq-opt"><input type="radio" name="q2-6" value="B" data-correct="C"><span class="opt-circle">B</span><span>3/5 = 0.65</span></label><label class="mcq-opt"><input type="radio" name="q2-6" value="C" data-correct="C"><span class="opt-circle">C</span><span>3/5 &lt; 0.65</span></label><label class="mcq-opt"><input type="radio" name="q2-6" value="D" data-correct="C"><span class="opt-circle">D</span><span>3/5 = 0.35</span></label></div></div>
+  <div class="q-solution" id="sol-q2-6"><strong>Ans:</strong> C) 3/5 &lt; 0.65 <span class="sol-sep">—</span> 3/5 = 6/10 = 0.60. Comparing 0.60 and 0.65 → 0.60 &lt; 0.65.</div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-blue" id="card-q2-7" data-level="2" data-qid="q2-7">
+  <header class="q-head">
+    <span class="q-num">L2·Q7</span>
+    <span class="q-topic">Order Numbers</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-7" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Order from <strong>smallest to largest</strong> (write decimals or fractions):</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 114" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Four number cards showing 0.7, three fourths, 0.68, and one half"><rect x="14" y="22" width="48" height="58" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="38" y="57" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16.5" font-weight="700" fill="#d97706">0.7</text><rect x="76" y="22" width="48" height="58" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/><g font-family="Fredoka, Nunito, sans-serif" font-weight="700" fill="#7c3aed" text-anchor="middle"><text x="100" y="46.5" font-size="16">3</text><line x1="90.0" y1="51" x2="110.0" y2="51" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/><text x="100" y="66.4" font-size="16">4</text></g><rect x="138" y="22" width="48" height="58" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="162" y="57" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16.5" font-weight="700" fill="#2563eb">0.68</text><rect x="200" y="22" width="48" height="58" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2"/><g font-family="Fredoka, Nunito, sans-serif" font-weight="700" fill="#059669" text-anchor="middle"><text x="224" y="46.5" font-size="16">1</text><line x1="214.0" y1="51" x2="234.0" y2="51" stroke="#059669" stroke-width="2" stroke-linecap="round"/><text x="224" y="66.4" font-size="16">2</text></g><path d="M22,95 L238,95 M233,90 L239,95 L233,100" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="22" y="108" font-family="Nunito, sans-serif" font-size="9.5" font-weight="800" fill="#475569">Smallest</text><text x="238" y="108" text-anchor="end" font-family="Nunito, sans-serif" font-size="9.5" font-weight="800" fill="#475569">Largest</text></svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field"><span>1st</span><input type="text" class="blank-input" style="width:48px;" data-expected="0.5|0.50|1/2|.5" autocomplete="off"><span class="unit-lbl">&lt;</span></label><label class="blank-field"><span>2nd</span><input type="text" class="blank-input" style="width:48px;" data-expected="0.68|.68" autocomplete="off"><span class="unit-lbl">&lt;</span></label><label class="blank-field"><span>3rd</span><input type="text" class="blank-input" style="width:48px;" data-expected="0.7|0.70|.7" autocomplete="off"><span class="unit-lbl">&lt;</span></label><label class="blank-field"><span>4th</span><input type="text" class="blank-input" style="width:48px;" data-expected="0.75|3/4|.75" autocomplete="off"></label></div></div>
+  <div class="q-solution" id="sol-q2-7"><strong>Ans:</strong> 0.5, 0.68, 0.7, 0.75 <span class="sol-sep">—</span> Convert all to hundredths: 1/2=0.50, 0.68, 0.7=0.70, 3/4=0.75.</div>
+</article>
+    <article class="q-card theme-blue" id="card-q2-8" data-level="2" data-qid="q2-8">
+  <header class="q-head">
+    <span class="q-num">L2·Q8</span>
+    <span class="q-topic">Add Decimals</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-8" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Line up the decimal points and add: <strong>3.4 + 2.85</strong></p>
+  <div class="q-diagram"><svg viewBox="0 0 260 114" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Column addition 3.40 plus 2.85 with aligned decimal points"><rect x="64" y="10" width="132" height="96" rx="10" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.8"/><line x1="126" y1="18" x2="126" y2="96" stroke="#fecaca" stroke-width="6" stroke-linecap="round" opacity="0.55"/><g font-family="Fredoka, sans-serif" font-size="23" font-weight="700" fill="#1e293b" text-anchor="middle"><text x="108" y="39">3</text><text x="126" y="39" fill="#dc2626">.</text><text x="144" y="39">4</text><text x="166" y="39" fill="#94a3b8">0</text><text x="86" y="65" fill="#2563eb">+</text><text x="108" y="65">2</text><text x="126" y="65" fill="#dc2626">.</text><text x="144" y="65">8</text><text x="166" y="65">5</text></g><line x1="78" y1="73" x2="182" y2="73" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/><text x="135" y="96" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#2563eb">? . ? ?</text></svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field"><span>Sum =</span><input type="text" class="blank-input" style="width:68px;" data-expected="6.25" autocomplete="off"></label></div></div>
+  <div class="q-solution" id="sol-q2-8"><strong>Ans:</strong> 6.25 <span class="sol-sep">—</span> Write 3.4 as 3.40. Then 3.40 + 2.85 = 6.25 (carry 1 from 0.4+0.8=1.2).</div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-blue" id="card-q2-9" data-level="2" data-qid="q2-9">
+  <header class="q-head">
+    <span class="q-num">L2·Q9</span>
+    <span class="q-topic">Subtract Decimals</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-9" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Line up the decimal points and subtract: <strong>5.2 − 1.65</strong></p>
+  <div class="q-diagram"><svg viewBox="0 0 260 114" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Column subtraction 5.20 minus 1.65 with aligned decimal points"><rect x="64" y="10" width="132" height="96" rx="10" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.8"/><line x1="126" y1="18" x2="126" y2="96" stroke="#fecaca" stroke-width="6" stroke-linecap="round" opacity="0.55"/><g font-family="Fredoka, sans-serif" font-size="23" font-weight="700" fill="#1e293b" text-anchor="middle"><text x="108" y="39">5</text><text x="126" y="39" fill="#dc2626">.</text><text x="144" y="39">2</text><text x="166" y="39" fill="#94a3b8">0</text><text x="86" y="65" fill="#dc2626">−</text><text x="108" y="65">1</text><text x="126" y="65" fill="#dc2626">.</text><text x="144" y="65">6</text><text x="166" y="65">5</text></g><line x1="78" y1="73" x2="182" y2="73" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/><text x="135" y="96" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#dc2626">? . ? ?</text></svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field"><span>Difference =</span><input type="text" class="blank-input" style="width:68px;" data-expected="3.55" autocomplete="off"></label></div></div>
+  <div class="q-solution" id="sol-q2-9"><strong>Ans:</strong> 3.55 <span class="sol-sep">—</span> Write 5.2 as 5.20. Regroup and subtract: 5.20 − 1.65 = 3.55.</div>
+</article>
+    <article class="q-card theme-blue" id="card-q2-10" data-level="2" data-qid="q2-10">
+  <header class="q-head">
+    <span class="q-num">L2·Q10</span>
+    <span class="q-topic">Equivalence</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-10" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Compare Grid A (0.60 shaded) and Grid B (3/5 shaded). Which statement is right?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 114" preserveAspectRatio="xMidYMid meet" role="img" aria-label="100-square grid showing 0.60 beside 5-strip square showing three fifths"><rect x="28" y="12" width="80" height="80" fill="#f8fafc" rx="2"/><rect x="28.00" y="12.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="28.00" y="20.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="28.00" y="28.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="28.00" y="36.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="28.00" y="44.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="28.00" y="52.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="28.00" y="60.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="28.00" y="68.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="28.00" y="76.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="28.00" y="84.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="36.00" y="12.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="36.00" y="20.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="36.00" y="28.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="36.00" y="36.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="36.00" y="44.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="36.00" y="52.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="36.00" y="60.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="36.00" y="68.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="36.00" y="76.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="36.00" y="84.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="44.00" y="12.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="44.00" y="20.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="44.00" y="28.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="44.00" y="36.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="44.00" y="44.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="44.00" y="52.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="44.00" y="60.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="44.00" y="68.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="44.00" y="76.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="44.00" y="84.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="52.00" y="12.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="52.00" y="20.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="52.00" y="28.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="52.00" y="36.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="52.00" y="44.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="52.00" y="52.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="52.00" y="60.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="52.00" y="68.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="52.00" y="76.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="52.00" y="84.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="60.00" y="12.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="60.00" y="20.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="60.00" y="28.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="60.00" y="36.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="60.00" y="44.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="60.00" y="52.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="60.00" y="60.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="60.00" y="68.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="60.00" y="76.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="60.00" y="84.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="68.00" y="12.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="68.00" y="20.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="68.00" y="28.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="68.00" y="36.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="68.00" y="44.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="68.00" y="52.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="68.00" y="60.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="68.00" y="68.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="68.00" y="76.00" width="8.00" height="8.00" fill="#3b82f6"/><rect x="68.00" y="84.00" width="8.00" height="8.00" fill="#3b82f6"/><line x1="36.00" y1="12" x2="36.00" y2="92" stroke="#94a3b8" stroke-width="0.7"/><line x1="28" y1="20.00" x2="108" y2="20.00" stroke="#94a3b8" stroke-width="0.7"/><line x1="44.00" y1="12" x2="44.00" y2="92" stroke="#94a3b8" stroke-width="0.7"/><line x1="28" y1="28.00" x2="108" y2="28.00" stroke="#94a3b8" stroke-width="0.7"/><line x1="52.00" y1="12" x2="52.00" y2="92" stroke="#94a3b8" stroke-width="0.7"/><line x1="28" y1="36.00" x2="108" y2="36.00" stroke="#94a3b8" stroke-width="0.7"/><line x1="60.00" y1="12" x2="60.00" y2="92" stroke="#94a3b8" stroke-width="0.7"/><line x1="28" y1="44.00" x2="108" y2="44.00" stroke="#94a3b8" stroke-width="0.7"/><line x1="68.00" y1="12" x2="68.00" y2="92" stroke="#64748b" stroke-width="1.0"/><line x1="28" y1="52.00" x2="108" y2="52.00" stroke="#64748b" stroke-width="1.0"/><line x1="76.00" y1="12" x2="76.00" y2="92" stroke="#94a3b8" stroke-width="0.7"/><line x1="28" y1="60.00" x2="108" y2="60.00" stroke="#94a3b8" stroke-width="0.7"/><line x1="84.00" y1="12" x2="84.00" y2="92" stroke="#94a3b8" stroke-width="0.7"/><line x1="28" y1="68.00" x2="108" y2="68.00" stroke="#94a3b8" stroke-width="0.7"/><line x1="92.00" y1="12" x2="92.00" y2="92" stroke="#94a3b8" stroke-width="0.7"/><line x1="28" y1="76.00" x2="108" y2="76.00" stroke="#94a3b8" stroke-width="0.7"/><line x1="100.00" y1="12" x2="100.00" y2="92" stroke="#94a3b8" stroke-width="0.7"/><line x1="28" y1="84.00" x2="108" y2="84.00" stroke="#94a3b8" stroke-width="0.7"/><rect x="28" y="12" width="80" height="80" fill="none" stroke="#1e293b" stroke-width="1.8" rx="2"/><text x="68.00" y="105.00" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-size="10.5" font-weight="600" fill="#334155">Grid A: 0.60</text><text x="130" y="57" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#64748b">vs</text><rect x="152.0" y="12" width="16.0" height="80" fill="#2563eb" stroke="#1e293b" stroke-width="1.3"/><rect x="168.0" y="12" width="16.0" height="80" fill="#2563eb" stroke="#1e293b" stroke-width="1.3"/><rect x="184.0" y="12" width="16.0" height="80" fill="#2563eb" stroke="#1e293b" stroke-width="1.3"/><rect x="200.0" y="12" width="16.0" height="80" fill="#f8fafc" stroke="#1e293b" stroke-width="1.3"/><rect x="216.0" y="12" width="16.0" height="80" fill="#f8fafc" stroke="#1e293b" stroke-width="1.3"/><rect x="152" y="12" width="80" height="80" fill="none" stroke="#1e293b" stroke-width="1.8" rx="2"/><text x="192" y="105" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="10.5" font-weight="600" fill="#334155">Grid B: 3/5</text></svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt"><input type="radio" name="q2-10" value="A" data-correct="A"><span class="opt-circle">A</span><span>0.60 = 3/5 = 6/10</span></label><label class="mcq-opt"><input type="radio" name="q2-10" value="B" data-correct="A"><span class="opt-circle">B</span><span>0.60 &lt; 3/5</span></label><label class="mcq-opt"><input type="radio" name="q2-10" value="C" data-correct="A"><span class="opt-circle">C</span><span>0.60 &gt; 3/5</span></label><label class="mcq-opt"><input type="radio" name="q2-10" value="D" data-correct="A"><span class="opt-circle">D</span><span>0.06 = 3/5</span></label></div></div>
+  <div class="q-solution" id="sol-q2-10"><strong>Ans:</strong> A) 0.60 = 3/5 = 6/10 <span class="sol-sep">—</span> Both shade the exact same area: 60/100 = 6/10 = 3/5 = 0.60.</div>
+</article>
+  </div>
+  </div>
+</section>
+
+    <section class="level-section theme-purple" id="level-3" data-level="3">
+  <div class="level-banner">
+    <div class="level-banner-left">
+      <div class="level-badge">
+        <span class="level-stars">★★★</span>
+        <h2>Level 3: Master</h2>
+      </div>
+      <p class="level-sub">Challenge &amp; Real-World — Division, thousandths, rounding, multi-step &amp; word problems</p>
+    </div>
+    <div class="level-score-box">
+      <span class="score-label">Score</span>
+      <span class="score-line"><span class="live-lvl-score" id="score-l3">___</span> / 10</span>
+    </div>
+  </div>
+  <div class="questions-grid">
+  <div class="q-pair">
+    <article class="q-card theme-purple" id="card-q3-1" data-level="3" data-qid="q3-1">
+  <header class="q-head">
+    <span class="q-num">L3·Q1</span>
+    <span class="q-topic">Long Division</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-1" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Divide top by bottom to convert <strong>3/8</strong> into an exact decimal.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 112" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Long division bracket showing 3.000 divided by 8"><rect x="28" y="14" width="204" height="84" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.8"/><text x="134" y="45" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="20" font-weight="700" fill="#7c3aed">0 . ? ? ?</text><path d="M84,51 L84,82 M84,51 L192,51" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/><text x="74" y="77" text-anchor="end" font-family="Fredoka, sans-serif" font-size="22" font-weight="700" fill="#6d28d9">8</text><text x="138" y="77" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="22" font-weight="700" fill="#1e293b">3 . 0 0 0</text></svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field"><span>3 ÷ 8 =</span><input type="text" class="blank-input" style="width:72px;" data-expected="0.375|.375" autocomplete="off"></label></div></div>
+  <div class="q-solution" id="sol-q3-1"><strong>Ans:</strong> 0.375 <span class="sol-sep">—</span> 30÷8=3 r6; 60÷8=7 r4; 40÷8=5 r0 → 0.375.</div>
+</article>
+    <article class="q-card theme-purple" id="card-q3-2" data-level="3" data-qid="q3-2">
+  <header class="q-head">
+    <span class="q-num">L3·Q2</span>
+    <span class="q-topic">Eighths Decimal</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-2" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Using the eighths bar below, what decimal equals <strong>5/8</strong>?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 112" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Bar split into eighths shaded to 5 eighths"><rect x="22" y="38" width="216" height="34" rx="4" fill="#f1f5f9" stroke="#1e293b" stroke-width="2"/><rect x="22" y="38" width="135" height="34" rx="3" fill="#8b5cf6"/><line x1="22.0" y1="38" x2="22.0" y2="72" stroke="#1e293b" stroke-width="2"/><text x="22.0" y="89" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10.5" font-weight="700" fill="#475569">0</text><line x1="49.0" y1="38" x2="49.0" y2="72" stroke="#1e293b" stroke-width="1.2"/><line x1="76.0" y1="38" x2="76.0" y2="72" stroke="#1e293b" stroke-width="1.2"/><text x="76.0" y="89" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10.5" font-weight="700" fill="#475569">2/8</text><line x1="103.0" y1="38" x2="103.0" y2="72" stroke="#1e293b" stroke-width="1.2"/><line x1="130.0" y1="38" x2="130.0" y2="72" stroke="#1e293b" stroke-width="2"/><text x="130.0" y="89" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10.5" font-weight="700" fill="#475569">1/2</text><line x1="157.0" y1="38" x2="157.0" y2="72" stroke="#1e293b" stroke-width="1.2"/><text x="157.0" y="89" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10.5" font-weight="800" fill="#6d28d9">5/8</text><line x1="184.0" y1="38" x2="184.0" y2="72" stroke="#1e293b" stroke-width="1.2"/><text x="184.0" y="89" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10.5" font-weight="700" fill="#475569">3/4</text><line x1="211.0" y1="38" x2="211.0" y2="72" stroke="#1e293b" stroke-width="1.2"/><line x1="238.0" y1="38" x2="238.0" y2="72" stroke="#1e293b" stroke-width="2"/><text x="238.0" y="89" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10.5" font-weight="700" fill="#475569">1</text><text x="157" y="27" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12.5" font-weight="700" fill="#6d28d9">5/8 = ?</text><path d="M157,30 L157,37" stroke="#6d28d9" stroke-width="1.8"/></svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt"><input type="radio" name="q3-2" value="A" data-correct="C"><span class="opt-circle">A</span><span>0.58</span></label><label class="mcq-opt"><input type="radio" name="q3-2" value="B" data-correct="C"><span class="opt-circle">B</span><span>0.605</span></label><label class="mcq-opt"><input type="radio" name="q3-2" value="C" data-correct="C"><span class="opt-circle">C</span><span>0.625</span></label><label class="mcq-opt"><input type="radio" name="q3-2" value="D" data-correct="C"><span class="opt-circle">D</span><span>0.75</span></label></div></div>
+  <div class="q-solution" id="sol-q3-2"><strong>Ans:</strong> C) 0.625 <span class="sol-sep">—</span> 5/8 = 4/8 + 1/8 = 0.500 + 0.125 = 0.625.</div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-purple" id="card-q3-3" data-level="3" data-qid="q3-3">
+  <header class="q-head">
+    <span class="q-num">L3·Q3</span>
+    <span class="q-topic">Mixed Simplify</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-3" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Convert <strong>2.35</strong> to a mixed number in simplest form (e.g., 1 1/4).</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 114" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Equation showing 2.35 equals unknown mixed number in simplest form"><rect x="34" y="31" width="76" height="50" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2"/><text x="72" y="63" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="22" font-weight="700" fill="#6d28d9">2.35</text><text x="130" y="62" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="22" font-weight="700" fill="#475569">=</text><rect x="150" y="26" width="76" height="60" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2.2" stroke-dasharray="4 2"/><text x="188" y="63" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="24" font-weight="700" fill="#059669">?</text><text x="188" y="102" text-anchor="middle" font-family="Nunito, sans-serif" font-size="9.8" font-weight="700" fill="#64748b">simplest mixed number</text></svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field"><span>Simplest form =</span><input type="text" class="blank-input" style="width:76px;" data-expected="2 7/20" autocomplete="off"></label></div></div>
+  <div class="q-solution" id="sol-q3-3"><strong>Ans:</strong> 2 7/20 <span class="sol-sep">—</span> 2.35 = 2 35/100. Divide 35 and 100 by 5 → 2 7/20.</div>
+</article>
+    <article class="q-card theme-purple" id="card-q3-4" data-level="3" data-qid="q3-4">
+  <header class="q-head">
+    <span class="q-num">L3·Q4</span>
+    <span class="q-topic">Eighths Twins</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-4" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Find the missing numbers in these two thousandths fraction-decimal twins.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 114" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Two fraction-decimal cards for 0.125 and 0.875"><rect x="14" y="22" width="108" height="72" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.8"/><text x="48" y="64" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#6d28d9">0.125</text><text x="80" y="64" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#64748b">=</text><g font-family="Fredoka, Nunito, sans-serif" font-weight="700" fill="#7c3aed" text-anchor="middle"><text x="102" y="53.5" font-size="15">1</text><line x1="92.0" y1="58" x2="112.0" y2="58" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/><text x="102" y="72.4" font-size="15">?</text></g><rect x="138" y="22" width="108" height="72" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8"/><text x="172" y="64" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#059669">0.875</text><text x="204" y="64" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#64748b">=</text><g font-family="Fredoka, Nunito, sans-serif" font-weight="700" fill="#059669" text-anchor="middle"><text x="226" y="53.5" font-size="15">?</text><line x1="216.0" y1="58" x2="236.0" y2="58" stroke="#059669" stroke-width="2" stroke-linecap="round"/><text x="226" y="72.4" font-size="15">8</text></g></svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field"><span>0.125 = 1 /</span><input type="text" class="blank-input" style="width:40px;" data-expected="8" autocomplete="off"></label><label class="blank-field"><span>0.875 =</span><input type="text" class="blank-input" style="width:40px;" data-expected="7" autocomplete="off"><span class="unit-lbl">/ 8</span></label></div></div>
+  <div class="q-solution" id="sol-q3-4"><strong>Ans:</strong> 8 and 7 <span class="sol-sep">—</span> 1 ÷ 8 = 0.125, and 1 − 1/8 = 7/8 = 1 − 0.125 = 0.875.</div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-purple" id="card-q3-5" data-level="3" data-qid="q3-5">
+  <header class="q-head">
+    <span class="q-num">L3·Q5</span>
+    <span class="q-topic">Rounding</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-5" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">What is <strong>4.647</strong> rounded to the nearest <strong>hundredth</strong>?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 108" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Zoomed number line from 4.64 to 4.65 showing 4.647"><line x1="28" y1="66" x2="232" y2="66" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/><line x1="28.0" y1="55" x2="28.0" y2="77" stroke="#1e293b" stroke-width="2"/><line x1="48.4" y1="60" x2="48.4" y2="72" stroke="#1e293b" stroke-width="1.2"/><line x1="68.8" y1="60" x2="68.8" y2="72" stroke="#1e293b" stroke-width="1.2"/><line x1="89.2" y1="60" x2="89.2" y2="72" stroke="#1e293b" stroke-width="1.2"/><line x1="109.6" y1="60" x2="109.6" y2="72" stroke="#1e293b" stroke-width="1.2"/><line x1="130.0" y1="55" x2="130.0" y2="77" stroke="#1e293b" stroke-width="2"/><line x1="150.4" y1="60" x2="150.4" y2="72" stroke="#1e293b" stroke-width="1.2"/><line x1="170.8" y1="60" x2="170.8" y2="72" stroke="#1e293b" stroke-width="1.2"/><line x1="191.2" y1="60" x2="191.2" y2="72" stroke="#1e293b" stroke-width="1.2"/><line x1="211.6" y1="60" x2="211.6" y2="72" stroke="#1e293b" stroke-width="1.2"/><line x1="232.0" y1="55" x2="232.0" y2="77" stroke="#1e293b" stroke-width="2"/><text x="28" y="92" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">4.64</text><text x="130.0" y="92" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="10.5" font-weight="600" fill="#64748b">4.645</text><text x="232" y="92" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">4.65</text><line x1="170.8" y1="34" x2="170.8" y2="58" stroke="#7c3aed" stroke-width="2" stroke-dasharray="3 2"/><circle cx="170.8" cy="66" r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.8"/><rect x="144.8" y="12" width="52" height="22" rx="11" fill="#7c3aed"/><text x="170.8" y="27" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">4.647</text></svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt"><input type="radio" name="q3-5" value="A" data-correct="D"><span class="opt-circle">A</span><span>4.6</span></label><label class="mcq-opt"><input type="radio" name="q3-5" value="B" data-correct="D"><span class="opt-circle">B</span><span>4.64</span></label><label class="mcq-opt"><input type="radio" name="q3-5" value="C" data-correct="D"><span class="opt-circle">C</span><span>4.7</span></label><label class="mcq-opt"><input type="radio" name="q3-5" value="D" data-correct="D"><span class="opt-circle">D</span><span>4.65</span></label></div></div>
+  <div class="q-solution" id="sol-q3-5"><strong>Ans:</strong> D) 4.65 <span class="sol-sep">—</span> On the line, 4.647 is closer to 4.65 (thousandths digit 7 ≥ 5 → round up).</div>
+</article>
+    <article class="q-card theme-purple" id="card-q3-6" data-level="3" data-qid="q3-6">
+  <header class="q-head">
+    <span class="q-num">L3·Q6</span>
+    <span class="q-topic">Ribbon Problem</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-6" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Join a <strong>3/4 m</strong> red ribbon and a <strong>0.6 m</strong> blue ribbon. Total length?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 108" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Red ribbon of three fourths meter and blue ribbon of 0.6 meter joined end to end"><rect x="24" y="26" width="105.0" height="28" rx="4" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/><text x="76.5" y="44" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3/4 m</text><rect x="129.0" y="26" width="84.0" height="28" rx="4" fill="#3b82f6" stroke="#1e40af" stroke-width="1.5"/><text x="171.0" y="44" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="#ffffff">0.6 m</text><line x1="24" y1="74" x2="234.0" y2="74" stroke="#1e293b" stroke-width="2"/><line x1="24" y1="68" x2="24" y2="80" stroke="#1e293b" stroke-width="2"/><text x="24" y="94" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10.5" font-weight="800" fill="#334155">0 m</text><line x1="164.0" y1="68" x2="164.0" y2="80" stroke="#1e293b" stroke-width="2"/><text x="164.0" y="94" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10.5" font-weight="800" fill="#334155">1 m</text><line x1="234.0" y1="68" x2="234.0" y2="80" stroke="#1e293b" stroke-width="2"/><text x="234.0" y="94" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10.5" font-weight="800" fill="#334155">1.5 m</text><path d="M24,21 L24,16 L213.0,16 L213.0,21" fill="none" stroke="#7c3aed" stroke-width="1.6"/><text x="118.5" y="12" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#7c3aed">Total = ? m</text></svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field"><span>Decimal:</span><input type="text" class="blank-input" style="width:54px;" data-expected="1.35" autocomplete="off"><span class="unit-lbl">m</span></label><label class="blank-field"><span>Mixed:</span><input type="text" class="blank-input" style="width:60px;" data-expected="1 7/20" autocomplete="off"><span class="unit-lbl">m</span></label></div></div>
+  <div class="q-solution" id="sol-q3-6"><strong>Ans:</strong> 1.35 m and 1 7/20 m <span class="sol-sep">—</span> 3/4 = 0.75 m. 0.75 + 0.60 = 1.35 m = 1 35/100 = 1 7/20 m.</div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-purple" id="card-q3-7" data-level="3" data-qid="q3-7">
+  <header class="q-head">
+    <span class="q-num">L3·Q7</span>
+    <span class="q-topic">Money Problem</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-7" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Find the <strong>Total</strong> bill on the receipt, and the <strong>Change</strong> from $10.00.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 114" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Receipt listing juice 2.45, muffin 1.80, notebook 3.25, paid 10.00"><rect x="50" y="6" width="160" height="102" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 2"/><text x="130" y="22" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#92400e">CLASS SHOP RECEIPT</text><line x1="62" y1="28" x2="198" y2="28" stroke="#fcd34d" stroke-width="1.4"/><g font-family="Nunito, sans-serif" font-size="11" font-weight="800" fill="#1e293b"><text x="64" y="44">Juice</text><text x="196" y="44" text-anchor="end">$2.45</text><text x="64" y="59">Muffin</text><text x="196" y="59" text-anchor="end">$1.80</text><text x="64" y="74">Notebook</text><text x="196" y="74" text-anchor="end">$3.25</text></g><line x1="62" y1="81" x2="198" y2="81" stroke="#1e293b" stroke-width="1.5"/><text x="64" y="96" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#b45309">Paid: $10.00</text><text x="196" y="96" text-anchor="end" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#7c3aed">Change: ?</text></svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field"><span>Total $</span><input type="text" class="blank-input" style="width:56px;" data-expected="7.50|7.5" autocomplete="off"></label><label class="blank-field"><span>Change $</span><input type="text" class="blank-input" style="width:56px;" data-expected="2.50|2.5" autocomplete="off"></label></div></div>
+  <div class="q-solution" id="sol-q3-7"><strong>Ans:</strong> Total $7.50, Change $2.50 <span class="sol-sep">—</span> 2.45 + 1.80 + 3.25 = $7.50. Change = $10.00 − $7.50 = $2.50.</div>
+</article>
+    <article class="q-card theme-purple" id="card-q3-8" data-level="3" data-qid="q3-8">
+  <header class="q-head">
+    <span class="q-num">L3·Q8</span>
+    <span class="q-topic">Number Pattern</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-8" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Find the two missing decimals in this equal-jump stepping-stone pattern.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 108" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Number pattern stepping stones 0.25, 0.5, 3/4, 1.0, blank, 1 and a half, blank"><line x1="22" y1="54" x2="238" y2="54" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="4 3"/><circle cx="22" cy="54" r="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="22" y="58" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a">0.25</text><circle cx="58" cy="54" r="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="58" y="58" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a">0.5</text><circle cx="94" cy="54" r="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/><g font-family="Fredoka, Nunito, sans-serif" font-weight="700" fill="#6d28d9" text-anchor="middle"><text x="94" y="49.5" font-size="10.5">3</text><line x1="87.5" y1="54" x2="100.5" y2="54" stroke="#6d28d9" stroke-width="2" stroke-linecap="round"/><text x="94" y="64.1" font-size="10.5">4</text></g><circle cx="130" cy="54" r="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="130" y="58" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a">1.0</text><circle cx="166" cy="54" r="16" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="3 2"/><text x="166" y="60" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#b45309">?</text><circle cx="202" cy="54" r="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="202" y="58" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a">1½</text><circle cx="238" cy="54" r="16" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="3 2"/><text x="238" y="60" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#b45309">?</text><path d="M28,36 Q40.0,24 52,36" fill="none" stroke="#7c3aed" stroke-width="1.3"/><path d="M64,36 Q76.0,24 88,36" fill="none" stroke="#7c3aed" stroke-width="1.3"/><path d="M100,36 Q112.0,24 124,36" fill="none" stroke="#7c3aed" stroke-width="1.3"/><path d="M136,36 Q148.0,24 160,36" fill="none" stroke="#7c3aed" stroke-width="1.3"/><path d="M172,36 Q184.0,24 196,36" fill="none" stroke="#7c3aed" stroke-width="1.3"/><path d="M208,36 Q220.0,24 232,36" fill="none" stroke="#7c3aed" stroke-width="1.3"/><text x="130" y="92" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10.5" font-weight="800" fill="#6d28d9">Each jump adds the exact same amount!</text></svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field"><span>After 1.0:</span><input type="text" class="blank-input" style="width:54px;" data-expected="1.25" autocomplete="off"></label><label class="blank-field"><span>After 1½:</span><input type="text" class="blank-input" style="width:54px;" data-expected="1.75" autocomplete="off"></label></div></div>
+  <div class="q-solution" id="sol-q3-8"><strong>Ans:</strong> 1.25 and 1.75 <span class="sol-sep">—</span> Each step adds +0.25 (1/4): 1.0 + 0.25 = 1.25; 1.5 + 0.25 = 1.75.</div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-purple" id="card-q3-9" data-level="3" data-qid="q3-9">
+  <header class="q-head">
+    <span class="q-num">L3·Q9</span>
+    <span class="q-topic">Track Difference</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-9" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Mia ran <strong>2 1/5 km</strong> and Leo ran <strong>1.85 km</strong>. How much farther did Mia run?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 114" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Bar comparison of Mia running 2 and one fifth km and Leo running 1.85 km"><text x="18" y="25" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="#7c3aed">Mia: 2 1/5 km</text><rect x="18" y="31" width="210" height="24" rx="5" fill="#7c3aed"/><text x="18" y="75" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="#0d9488">Leo: 1.85 km</text><rect x="18" y="81" width="176.6" height="24" rx="5" fill="#14b8a6"/><rect x="194.6" y="81" width="33.4" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" stroke-dasharray="3 2"/><line x1="194.6" y1="31" x2="194.6" y2="106" stroke="#d97706" stroke-width="1.3" stroke-dasharray="2 2"/><text x="211.3" y="97" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#b45309">?</text></svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt"><input type="radio" name="q3-9" value="A" data-correct="B"><span class="opt-circle">A</span><span>0.25 km</span></label><label class="mcq-opt"><input type="radio" name="q3-9" value="B" data-correct="B"><span class="opt-circle">B</span><span>0.35 km</span></label><label class="mcq-opt"><input type="radio" name="q3-9" value="C" data-correct="B"><span class="opt-circle">C</span><span>0.45 km</span></label><label class="mcq-opt"><input type="radio" name="q3-9" value="D" data-correct="B"><span class="opt-circle">D</span><span>0.65 km</span></label></div></div>
+  <div class="q-solution" id="sol-q3-9"><strong>Ans:</strong> B) 0.35 km <span class="sol-sep">—</span> 2 1/5 = 2.20 km. Subtract: 2.20 − 1.85 = 0.35 km.</div>
+</article>
+    <article class="q-card theme-purple" id="card-q3-10" data-level="3" data-qid="q3-10">
+  <header class="q-head">
+    <span class="q-num">L3·Q10</span>
+    <span class="q-topic">10×10 Art Budget</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-10" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Blue uses <strong>2/5</strong> and Amber uses <strong>0.35</strong>. What part is left for Green?</p>
+  <div class="q-diagram"><svg viewBox="0 0 274 108" preserveAspectRatio="xMidYMid meet" role="img" aria-label="100-square grid mosaic with 40 blue, 35 amber, and 25 light green boxes"><rect x="14" y="12" width="82" height="82" fill="#f8fafc" rx="2"/><rect x="14.00" y="12.00" width="8.20" height="8.20" fill="#3b82f6"/><rect x="14.00" y="20.20" width="8.20" height="8.20" fill="#3b82f6"/><rect x="14.00" y="28.40" width="8.20" height="8.20" fill="#3b82f6"/><rect x="14.00" y="36.60" width="8.20" height="8.20" fill="#3b82f6"/><rect x="14.00" y="44.80" width="8.20" height="8.20" fill="#3b82f6"/><rect x="14.00" y="53.00" width="8.20" height="8.20" fill="#3b82f6"/><rect x="14.00" y="61.20" width="8.20" height="8.20" fill="#3b82f6"/><rect x="14.00" y="69.40" width="8.20" height="8.20" fill="#3b82f6"/><rect x="14.00" y="77.60" width="8.20" height="8.20" fill="#3b82f6"/><rect x="14.00" y="85.80" width="8.20" height="8.20" fill="#3b82f6"/><rect x="22.20" y="12.00" width="8.20" height="8.20" fill="#3b82f6"/><rect x="22.20" y="20.20" width="8.20" height="8.20" fill="#3b82f6"/><rect x="22.20" y="28.40" width="8.20" height="8.20" fill="#3b82f6"/><rect x="22.20" y="36.60" width="8.20" height="8.20" fill="#3b82f6"/><rect x="22.20" y="44.80" width="8.20" height="8.20" fill="#3b82f6"/><rect x="22.20" y="53.00" width="8.20" height="8.20" fill="#3b82f6"/><rect x="22.20" y="61.20" width="8.20" height="8.20" fill="#3b82f6"/><rect x="22.20" y="69.40" width="8.20" height="8.20" fill="#3b82f6"/><rect x="22.20" y="77.60" width="8.20" height="8.20" fill="#3b82f6"/><rect x="22.20" y="85.80" width="8.20" height="8.20" fill="#3b82f6"/><rect x="30.40" y="12.00" width="8.20" height="8.20" fill="#3b82f6"/><rect x="30.40" y="20.20" width="8.20" height="8.20" fill="#3b82f6"/><rect x="30.40" y="28.40" width="8.20" height="8.20" fill="#3b82f6"/><rect x="30.40" y="36.60" width="8.20" height="8.20" fill="#3b82f6"/><rect x="30.40" y="44.80" width="8.20" height="8.20" fill="#3b82f6"/><rect x="30.40" y="53.00" width="8.20" height="8.20" fill="#3b82f6"/><rect x="30.40" y="61.20" width="8.20" height="8.20" fill="#3b82f6"/><rect x="30.40" y="69.40" width="8.20" height="8.20" fill="#3b82f6"/><rect x="30.40" y="77.60" width="8.20" height="8.20" fill="#3b82f6"/><rect x="30.40" y="85.80" width="8.20" height="8.20" fill="#3b82f6"/><rect x="38.60" y="12.00" width="8.20" height="8.20" fill="#3b82f6"/><rect x="38.60" y="20.20" width="8.20" height="8.20" fill="#3b82f6"/><rect x="38.60" y="28.40" width="8.20" height="8.20" fill="#3b82f6"/><rect x="38.60" y="36.60" width="8.20" height="8.20" fill="#3b82f6"/><rect x="38.60" y="44.80" width="8.20" height="8.20" fill="#3b82f6"/><rect x="38.60" y="53.00" width="8.20" height="8.20" fill="#3b82f6"/><rect x="38.60" y="61.20" width="8.20" height="8.20" fill="#3b82f6"/><rect x="38.60" y="69.40" width="8.20" height="8.20" fill="#3b82f6"/><rect x="38.60" y="77.60" width="8.20" height="8.20" fill="#3b82f6"/><rect x="38.60" y="85.80" width="8.20" height="8.20" fill="#3b82f6"/><rect x="46.80" y="12.00" width="8.20" height="8.20" fill="#f59e0b"/><rect x="46.80" y="20.20" width="8.20" height="8.20" fill="#f59e0b"/><rect x="46.80" y="28.40" width="8.20" height="8.20" fill="#f59e0b"/><rect x="46.80" y="36.60" width="8.20" height="8.20" fill="#f59e0b"/><rect x="46.80" y="44.80" width="8.20" height="8.20" fill="#f59e0b"/><rect x="46.80" y="53.00" width="8.20" height="8.20" fill="#f59e0b"/><rect x="46.80" y="61.20" width="8.20" height="8.20" fill="#f59e0b"/><rect x="46.80" y="69.40" width="8.20" height="8.20" fill="#f59e0b"/><rect x="46.80" y="77.60" width="8.20" height="8.20" fill="#f59e0b"/><rect x="46.80" y="85.80" width="8.20" height="8.20" fill="#f59e0b"/><rect x="55.00" y="12.00" width="8.20" height="8.20" fill="#f59e0b"/><rect x="55.00" y="20.20" width="8.20" height="8.20" fill="#f59e0b"/><rect x="55.00" y="28.40" width="8.20" height="8.20" fill="#f59e0b"/><rect x="55.00" y="36.60" width="8.20" height="8.20" fill="#f59e0b"/><rect x="55.00" y="44.80" width="8.20" height="8.20" fill="#f59e0b"/><rect x="55.00" y="53.00" width="8.20" height="8.20" fill="#f59e0b"/><rect x="55.00" y="61.20" width="8.20" height="8.20" fill="#f59e0b"/><rect x="55.00" y="69.40" width="8.20" height="8.20" fill="#f59e0b"/><rect x="55.00" y="77.60" width="8.20" height="8.20" fill="#f59e0b"/><rect x="55.00" y="85.80" width="8.20" height="8.20" fill="#f59e0b"/><rect x="63.20" y="12.00" width="8.20" height="8.20" fill="#f59e0b"/><rect x="63.20" y="20.20" width="8.20" height="8.20" fill="#f59e0b"/><rect x="63.20" y="28.40" width="8.20" height="8.20" fill="#f59e0b"/><rect x="63.20" y="36.60" width="8.20" height="8.20" fill="#f59e0b"/><rect x="63.20" y="44.80" width="8.20" height="8.20" fill="#f59e0b"/><rect x="63.20" y="53.00" width="8.20" height="8.20" fill="#f59e0b"/><rect x="63.20" y="61.20" width="8.20" height="8.20" fill="#f59e0b"/><rect x="63.20" y="69.40" width="8.20" height="8.20" fill="#f59e0b"/><rect x="63.20" y="77.60" width="8.20" height="8.20" fill="#f59e0b"/><rect x="63.20" y="85.80" width="8.20" height="8.20" fill="#f59e0b"/><rect x="71.40" y="12.00" width="8.20" height="8.20" fill="#f59e0b"/><rect x="71.40" y="20.20" width="8.20" height="8.20" fill="#f59e0b"/><rect x="71.40" y="28.40" width="8.20" height="8.20" fill="#f59e0b"/><rect x="71.40" y="36.60" width="8.20" height="8.20" fill="#f59e0b"/><rect x="71.40" y="44.80" width="8.20" height="8.20" fill="#f59e0b"/><rect x="71.40" y="53.00" width="8.20" height="8.20" fill="#dcfce7"/><rect x="71.40" y="61.20" width="8.20" height="8.20" fill="#dcfce7"/><rect x="71.40" y="69.40" width="8.20" height="8.20" fill="#dcfce7"/><rect x="71.40" y="77.60" width="8.20" height="8.20" fill="#dcfce7"/><rect x="71.40" y="85.80" width="8.20" height="8.20" fill="#dcfce7"/><rect x="79.60" y="12.00" width="8.20" height="8.20" fill="#dcfce7"/><rect x="79.60" y="20.20" width="8.20" height="8.20" fill="#dcfce7"/><rect x="79.60" y="28.40" width="8.20" height="8.20" fill="#dcfce7"/><rect x="79.60" y="36.60" width="8.20" height="8.20" fill="#dcfce7"/><rect x="79.60" y="44.80" width="8.20" height="8.20" fill="#dcfce7"/><rect x="79.60" y="53.00" width="8.20" height="8.20" fill="#dcfce7"/><rect x="79.60" y="61.20" width="8.20" height="8.20" fill="#dcfce7"/><rect x="79.60" y="69.40" width="8.20" height="8.20" fill="#dcfce7"/><rect x="79.60" y="77.60" width="8.20" height="8.20" fill="#dcfce7"/><rect x="79.60" y="85.80" width="8.20" height="8.20" fill="#dcfce7"/><rect x="87.80" y="12.00" width="8.20" height="8.20" fill="#dcfce7"/><rect x="87.80" y="20.20" width="8.20" height="8.20" fill="#dcfce7"/><rect x="87.80" y="28.40" width="8.20" height="8.20" fill="#dcfce7"/><rect x="87.80" y="36.60" width="8.20" height="8.20" fill="#dcfce7"/><rect x="87.80" y="44.80" width="8.20" height="8.20" fill="#dcfce7"/><rect x="87.80" y="53.00" width="8.20" height="8.20" fill="#dcfce7"/><rect x="87.80" y="61.20" width="8.20" height="8.20" fill="#dcfce7"/><rect x="87.80" y="69.40" width="8.20" height="8.20" fill="#dcfce7"/><rect x="87.80" y="77.60" width="8.20" height="8.20" fill="#dcfce7"/><rect x="87.80" y="85.80" width="8.20" height="8.20" fill="#dcfce7"/><line x1="22.20" y1="12" x2="22.20" y2="94" stroke="#94a3b8" stroke-width="0.7"/><line x1="14" y1="20.20" x2="96" y2="20.20" stroke="#94a3b8" stroke-width="0.7"/><line x1="30.40" y1="12" x2="30.40" y2="94" stroke="#94a3b8" stroke-width="0.7"/><line x1="14" y1="28.40" x2="96" y2="28.40" stroke="#94a3b8" stroke-width="0.7"/><line x1="38.60" y1="12" x2="38.60" y2="94" stroke="#94a3b8" stroke-width="0.7"/><line x1="14" y1="36.60" x2="96" y2="36.60" stroke="#94a3b8" stroke-width="0.7"/><line x1="46.80" y1="12" x2="46.80" y2="94" stroke="#94a3b8" stroke-width="0.7"/><line x1="14" y1="44.80" x2="96" y2="44.80" stroke="#94a3b8" stroke-width="0.7"/><line x1="55.00" y1="12" x2="55.00" y2="94" stroke="#64748b" stroke-width="1.0"/><line x1="14" y1="53.00" x2="96" y2="53.00" stroke="#64748b" stroke-width="1.0"/><line x1="63.20" y1="12" x2="63.20" y2="94" stroke="#94a3b8" stroke-width="0.7"/><line x1="14" y1="61.20" x2="96" y2="61.20" stroke="#94a3b8" stroke-width="0.7"/><line x1="71.40" y1="12" x2="71.40" y2="94" stroke="#94a3b8" stroke-width="0.7"/><line x1="14" y1="69.40" x2="96" y2="69.40" stroke="#94a3b8" stroke-width="0.7"/><line x1="79.60" y1="12" x2="79.60" y2="94" stroke="#94a3b8" stroke-width="0.7"/><line x1="14" y1="77.60" x2="96" y2="77.60" stroke="#94a3b8" stroke-width="0.7"/><line x1="87.80" y1="12" x2="87.80" y2="94" stroke="#94a3b8" stroke-width="0.7"/><line x1="14" y1="85.80" x2="96" y2="85.80" stroke="#94a3b8" stroke-width="0.7"/><rect x="14" y="12" width="82" height="82" fill="none" stroke="#1e293b" stroke-width="1.8" rx="2"/><rect x="112" y="18" width="13" height="13" rx="3" fill="#3b82f6" stroke="#1e293b" stroke-width="1"/><text x="131" y="28.5" font-family="Nunito, sans-serif" font-size="10.5" font-weight="800" fill="#1e293b">Blue: 2/5 (40 boxes)</text><rect x="112" y="42" width="13" height="13" rx="3" fill="#f59e0b" stroke="#1e293b" stroke-width="1"/><text x="131" y="52.5" font-family="Nunito, sans-serif" font-size="10.5" font-weight="800" fill="#1e293b">Amber: 0.35 (35 boxes)</text><rect x="112" y="66" width="13" height="13" rx="3" fill="#dcfce7" stroke="#059669" stroke-width="1.3"/><text x="131" y="76.5" font-family="Nunito, sans-serif" font-size="10.5" font-weight="800" fill="#065f46">Green: ? boxes left</text><text x="112" y="96" font-family="Nunito, sans-serif" font-size="9.5" font-weight="700" fill="#64748b">Total = 100 boxes (1 whole)</text></svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field"><span>Decimal:</span><input type="text" class="blank-input" style="width:54px;" data-expected="0.25|.25" autocomplete="off"></label><label class="blank-field"><span>Simplest:</span><input type="text" class="blank-input" style="width:50px;" data-expected="1/4" autocomplete="off"></label></div></div>
+  <div class="q-solution" id="sol-q3-10"><strong>Ans:</strong> 0.25 and 1/4 <span class="sol-sep">—</span> 2/5 = 0.40. Used: 0.40 + 0.35 = 0.75. Left: 1.00 − 0.75 = 0.25 = 25/100 = 1/4.</div>
+</article>
+  </div>
+  </div>
+</section>
+
+    <!-- Page 4: Detachable Answer Key -->
+    <section class="answer-key-section" id="answer-key">
+  <div class="ak-header">
+    <h2>Answer Key &amp; Step-by-Step Explanations</h2>
+    <p>Detachable teacher / parent guide — all 30 questions across Explorer, Builder, and Master levels.</p>
+  </div>
+  <div class="ak-grid">
+    <div class="ak-block theme-green"><h3 class="ak-title"><span class="ak-title-text">Level 1: Explorer</span><span class="ak-stars">★☆☆</span></h3><table class="ak-table"><thead><tr><th>#</th><th>Topic</th><th>Answer</th><th>Quick Working / Why</th></tr></thead><tbody><tr><td class="ak-q">Q1</td><td class="ak-topic">Tenths Bar</td><td class="ak-ans">A) 7/10 = 0.7</td><td class="ak-exp">7 out of 10 equal parts are shaded → 7 tenths = 7/10 = 0.7.</td></tr><tr><td class="ak-q">Q2</td><td class="ak-topic">Hundredths Grid</td><td class="ak-ans">34/100 and 0.34</td><td class="ak-exp">3 full columns (30) + 4 extra boxes = 34 out of 100 = 34/100 = 0.34.</td></tr><tr><td class="ak-q">Q3</td><td class="ak-topic">Fraction Types</td><td class="ak-ans">B) Improper fraction</td><td class="ak-exp">Because numerator 7 ≥ denominator 4 (it is more than 1 whole), 7/4 is improper.</td></tr><tr><td class="ak-q">Q4</td><td class="ak-topic">Place Value</td><td class="ak-ans">C) Tenths (0.6)</td><td class="ak-exp">The first digit right after the decimal point is the tenths place: 6/10 = 0.6.</td></tr><tr><td class="ak-q">Q5</td><td class="ak-topic">Number Line</td><td class="ak-ans">0.3</td><td class="ak-exp">There are 10 equal jumps between 0 and 1, so each tick is 0.1. The dot is at tick 3 → 0.3.</td></tr><tr><td class="ak-q">Q6</td><td class="ak-topic">Fraction Pie</td><td class="ak-ans">D) 0.75</td><td class="ak-exp">3 quarters = 75/100 = 0.75 (famous twin: 3/4 = 0.75).</td></tr><tr><td class="ak-q">Q7</td><td class="ak-topic">Famous Twins</td><td class="ak-ans">0.5 and 0.25</td><td class="ak-exp">1/2 = 5/10 = 0.5; 1/4 = 25/100 = 0.25.</td></tr><tr><td class="ak-q">Q8</td><td class="ak-topic">Compare Decimals</td><td class="ak-ans">B) &gt;</td><td class="ak-exp">Add a helper zero: 0.50 vs 0.48. 50 hundredths beats 48 hundredths, so 0.5 &gt; 0.48.</td></tr><tr><td class="ak-q">Q9</td><td class="ak-topic">Mixed Numbers</td><td class="ak-ans">1 1/2 and 1.5</td><td class="ak-exp">1 whole bar plus 1/2 bar = 1 1/2. Since 1/2 = 0.5, the decimal is 1.5.</td></tr><tr><td class="ak-q">Q10</td><td class="ak-topic">Decimal → Fraction</td><td class="ak-ans">A) 4/5</td><td class="ak-exp">0.8 = 8/10. Divide top and bottom by 2 → 4/5.</td></tr></tbody></table></div><div class="ak-block theme-blue"><h3 class="ak-title"><span class="ak-title-text">Level 2: Builder</span><span class="ak-stars">★★☆</span></h3><table class="ak-table"><thead><tr><th>#</th><th>Topic</th><th>Answer</th><th>Quick Working / Why</th></tr></thead><tbody><tr><td class="ak-q">Q1</td><td class="ak-topic">Base-10 Bridge</td><td class="ak-ans">6/10 and 0.6</td><td class="ak-exp">3×2 = 6 and 5×2 = 10 → 6/10 = 0.6.</td></tr><tr><td class="ak-q">Q2</td><td class="ak-topic">Fraction → Decimal</td><td class="ak-ans">28/100 and 0.28</td><td class="ak-exp">Multiply top &amp; bottom by 4: 7×4 = 28, 25×4 = 100 → 28/100 = 0.28.</td></tr><tr><td class="ak-q">Q3</td><td class="ak-topic">Simplify Fraction</td><td class="ak-ans">D) 9/20</td><td class="ak-exp">0.45 = 45/100. Divide top &amp; bottom by 5 → 9/20.</td></tr><tr><td class="ak-q">Q4</td><td class="ak-topic">Improper → Mixed</td><td class="ak-ans">2 2/3</td><td class="ak-exp">8 ÷ 3 = 2 remainder 2 → 2 whole circles and 2/3 left over: 2 2/3.</td></tr><tr><td class="ak-q">Q5</td><td class="ak-topic">Number Line &gt; 1</td><td class="ak-ans">1.7 and 17/10</td><td class="ak-exp">7 ticks past 1.0 = 1.7 = 1 7/10 = 17/10.</td></tr><tr><td class="ak-q">Q6</td><td class="ak-topic">Compare Mixed</td><td class="ak-ans">C) 3/5 &lt; 0.65</td><td class="ak-exp">3/5 = 6/10 = 0.60. Comparing 0.60 and 0.65 → 0.60 &lt; 0.65.</td></tr><tr><td class="ak-q">Q7</td><td class="ak-topic">Order Numbers</td><td class="ak-ans">0.5, 0.68, 0.7, 0.75</td><td class="ak-exp">Convert all to hundredths: 1/2=0.50, 0.68, 0.7=0.70, 3/4=0.75.</td></tr><tr><td class="ak-q">Q8</td><td class="ak-topic">Add Decimals</td><td class="ak-ans">6.25</td><td class="ak-exp">Write 3.4 as 3.40. Then 3.40 + 2.85 = 6.25 (carry 1 from 0.4+0.8=1.2).</td></tr><tr><td class="ak-q">Q9</td><td class="ak-topic">Subtract Decimals</td><td class="ak-ans">3.55</td><td class="ak-exp">Write 5.2 as 5.20. Regroup and subtract: 5.20 − 1.65 = 3.55.</td></tr><tr><td class="ak-q">Q10</td><td class="ak-topic">Equivalence</td><td class="ak-ans">A) 0.60 = 3/5 = 6/10</td><td class="ak-exp">Both shade the exact same area: 60/100 = 6/10 = 3/5 = 0.60.</td></tr></tbody></table></div><div class="ak-block theme-purple"><h3 class="ak-title"><span class="ak-title-text">Level 3: Master</span><span class="ak-stars">★★★</span></h3><table class="ak-table"><thead><tr><th>#</th><th>Topic</th><th>Answer</th><th>Quick Working / Why</th></tr></thead><tbody><tr><td class="ak-q">Q1</td><td class="ak-topic">Long Division</td><td class="ak-ans">0.375</td><td class="ak-exp">30÷8=3 r6; 60÷8=7 r4; 40÷8=5 r0 → 0.375.</td></tr><tr><td class="ak-q">Q2</td><td class="ak-topic">Eighths Decimal</td><td class="ak-ans">C) 0.625</td><td class="ak-exp">5/8 = 4/8 + 1/8 = 0.500 + 0.125 = 0.625.</td></tr><tr><td class="ak-q">Q3</td><td class="ak-topic">Mixed Simplify</td><td class="ak-ans">2 7/20</td><td class="ak-exp">2.35 = 2 35/100. Divide 35 and 100 by 5 → 2 7/20.</td></tr><tr><td class="ak-q">Q4</td><td class="ak-topic">Eighths Twins</td><td class="ak-ans">8 and 7</td><td class="ak-exp">1 ÷ 8 = 0.125, and 1 − 1/8 = 7/8 = 1 − 0.125 = 0.875.</td></tr><tr><td class="ak-q">Q5</td><td class="ak-topic">Rounding</td><td class="ak-ans">D) 4.65</td><td class="ak-exp">On the line, 4.647 is closer to 4.65 (thousandths digit 7 ≥ 5 → round up).</td></tr><tr><td class="ak-q">Q6</td><td class="ak-topic">Ribbon Problem</td><td class="ak-ans">1.35 m and 1 7/20 m</td><td class="ak-exp">3/4 = 0.75 m. 0.75 + 0.60 = 1.35 m = 1 35/100 = 1 7/20 m.</td></tr><tr><td class="ak-q">Q7</td><td class="ak-topic">Money Problem</td><td class="ak-ans">Total $7.50, Change $2.50</td><td class="ak-exp">2.45 + 1.80 + 3.25 = $7.50. Change = $10.00 − $7.50 = $2.50.</td></tr><tr><td class="ak-q">Q8</td><td class="ak-topic">Number Pattern</td><td class="ak-ans">1.25 and 1.75</td><td class="ak-exp">Each step adds +0.25 (1/4): 1.0 + 0.25 = 1.25; 1.5 + 0.25 = 1.75.</td></tr><tr><td class="ak-q">Q9</td><td class="ak-topic">Track Difference</td><td class="ak-ans">B) 0.35 km</td><td class="ak-exp">2 1/5 = 2.20 km. Subtract: 2.20 − 1.85 = 0.35 km.</td></tr><tr><td class="ak-q">Q10</td><td class="ak-topic">10×10 Art Budget</td><td class="ak-ans">0.25 and 1/4</td><td class="ak-exp">2/5 = 0.40. Used: 0.40 + 0.35 = 0.75. Left: 1.00 − 0.75 = 0.25 = 25/100 = 1/4.</td></tr></tbody></table></div>
+  </div>
+</section>
+
+    <p class="footer-note no-print">A4 Print / PDF Tip: Click <strong>Print / Save PDF (A4)</strong> → choose <strong>Save as PDF</strong> (or your printer), Paper size <strong>A4</strong>, and turn <strong>Background graphics ON</strong> for a crisp 4-page packet.</p>
+  </div>
+
+  <script>
+    (function () {
+      const filterBtns = document.querySelectorAll('[data-filter]');
+      const levelSections = document.querySelectorAll('.level-section');
+      const answerKey = document.getElementById('answer-key');
+      const btnToggleAns = document.getElementById('btn-toggle-ans');
+      const btnCheck = document.getElementById('btn-check');
+      const btnReset = document.getElementById('btn-reset');
+      const btnPrint = document.getElementById('btn-print');
+      const btnCheat = document.getElementById('btn-cheat');
+      const cheatStrip = document.getElementById('cheat-strip');
+      const controlsWidget = document.getElementById('controls-widget');
+      const btnControlsToggle = document.getElementById('btn-controls-toggle');
+      const controlsToggleLbl = document.getElementById('controls-toggle-lbl');
+      const controlsPanel = document.getElementById('controls-panel');
+      let allShown = false;
+
+      function setPanelOpen(open) {
+        controlsPanel.classList.toggle('hidden', !open);
+        btnControlsToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        controlsToggleLbl.textContent = open ? 'Close' : 'Controls';
+      }
+
+      btnControlsToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setPanelOpen(controlsPanel.classList.contains('hidden'));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!controlsWidget.contains(e.target)) setPanelOpen(false);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setPanelOpen(false);
+      });
+
+      // Filter tabs
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const target = btn.dataset.filter;
+          if (target === 'all') {
+            levelSections.forEach((s) => s.classList.remove('hidden'));
+            answerKey.classList.remove('hidden');
+          } else if (target === 'answer-key') {
+            levelSections.forEach((s) => s.classList.add('hidden'));
+            answerKey.classList.remove('hidden');
+          } else {
+            levelSections.forEach((s) => s.classList.toggle('hidden', s.id !== target));
+            answerKey.classList.add('hidden');
+          }
+        });
+      });
+
+      // Per-question Answer peek
+      document.querySelectorAll('.q-peek-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sol = document.getElementById('sol-' + btn.dataset.peek);
+          if (!sol) return;
+          const showing = sol.classList.toggle('visible');
+          btn.textContent = showing ? 'Hide' : 'Answer';
+        });
+      });
+
+      // Global Show/Hide Answers
+      btnToggleAns.addEventListener('click', () => {
+        allShown = !allShown;
+        document.querySelectorAll('.q-solution').forEach((s) => s.classList.toggle('visible', allShown));
+        document.querySelectorAll('.q-peek-btn').forEach((b) => (b.textContent = allShown ? 'Hide' : 'Answer'));
+        btnToggleAns.textContent = allShown ? 'Hide Answers' : 'Show Answers';
+      });
+
+      // Toggle reference cheat strip
+      btnCheat.addEventListener('click', () => {
+        cheatStrip.classList.toggle('hidden');
+      });
+
+      // Normalize user answers (trim, lowercase, collapse spaces, drop $/m/km)
+      function norm(v) {
+        return String(v || '')
+          .trim()
+          .toLowerCase()
+          .replace(/\s+/g, ' ')
+          .replace(/[$,]/g, '')
+          .replace(/\s*(km|m)$/g, '')
+          .replace(/\s*\/\s*/g, '/');
+      }
+
+      btnCheck.addEventListener('click', () => {
+        let totalCorrect = 0;
+        const levelTotals = { 1: 0, 2: 0, 3: 0 };
+
+        document.querySelectorAll('.q-card').forEach((card) => {
+          const lvl = card.dataset.level;
+          const radios = card.querySelectorAll('input[type="radio"]');
+          const blanks = card.querySelectorAll('input.blank-input');
+          let correct = false;
+
+          if (radios.length > 0) {
+            const checked = card.querySelector('input[type="radio"]:checked');
+            if (checked && checked.value === checked.dataset.correct) {
+              correct = true;
+            }
+          } else if (blanks.length > 0) {
+            correct = Array.from(blanks).every((inp) => {
+              const val = norm(inp.value);
+              const accepted = inp.dataset.expected.split('|').map(norm);
+              return val !== '' && accepted.includes(val);
+            });
+          }
+
+          card.classList.remove('is-correct', 'is-wrong');
+          if (correct) {
+            card.classList.add('is-correct');
+            totalCorrect++;
+            levelTotals[lvl]++;
+          } else {
+            const attempted =
+              card.querySelector('input[type="radio"]:checked') ||
+              Array.from(blanks).some((b) => b.value.trim() !== '');
+            if (attempted) card.classList.add('is-wrong');
+          }
+        });
+
+        [1, 2, 3].forEach((n) => {
+          document.getElementById('score-l' + n).textContent = levelTotals[n];
+        });
+        document.getElementById('total-score').textContent = totalCorrect;
+      });
+
+      // Reset
+      btnReset.addEventListener('click', () => {
+        document.querySelectorAll('input[type="radio"]').forEach((r) => (r.checked = false));
+        document.querySelectorAll('input.blank-input').forEach((i) => (i.value = ''));
+        document.querySelectorAll('.q-card').forEach((c) => c.classList.remove('is-correct', 'is-wrong'));
+        document.querySelectorAll('.q-solution').forEach((s) => s.classList.remove('visible'));
+        document.querySelectorAll('.q-peek-btn').forEach((b) => (b.textContent = 'Answer'));
+        allShown = false;
+        btnToggleAns.textContent = 'Show Answers';
+        [1, 2, 3].forEach((n) => (document.getElementById('score-l' + n).textContent = '___'));
+        document.getElementById('total-score').textContent = '___';
+      });
+
+      // Print
+      btnPrint.addEventListener('click', () => {
+        setPanelOpen(false);
+        setTimeout(() => window.print(), 80);
+      });
+    })();
+  </script>
+</body>
+</html>

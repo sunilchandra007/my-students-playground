@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Geometry Practice Worksheet — 3 Levels (30 Questions)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #f8fbff;
+      --grid-line: rgba(59, 130, 246, 0.08);
+      --ink: #1e293b;
+      --ink-soft: #475569;
+      --ink-muted: #64748b;
+      --border: #cbd5e1;
+
+      --green: #059669;
+      --green-dark: #065f46;
+      --green-soft: #ecfdf5;
+      --green-border: #6ee7b7;
+
+      --blue: #2563eb;
+      --blue-dark: #1e3a8a;
+      --blue-soft: #eff6ff;
+      --blue-border: #93c5fd;
+
+      --purple: #7c3aed;
+      --purple-dark: #5b21b6;
+      --purple-soft: #f5f3ff;
+      --purple-border: #c4b5fd;
+
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --coral: #dc2626;
+      --coral-soft: #fef2f2;
+      --shadow: 0 6px 18px rgba(30, 41, 59, 0.07), 0 1px 4px rgba(30, 41, 59, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      line-height: 1.4;
+      padding: 18px 14px 48px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Fredoka', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    .infographic {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* ---------- Collapsible Corner Controls (Interactive Only) ---------- */
+    .controls-widget {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .controls-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--ink);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 7px 13px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .controls-toggle:hover { background: #334155; transform: translateY(-1px); }
+    .controls-toggle[aria-expanded="true"] { background: var(--blue); }
+
+    .controls-panel {
+      width: 272px;
+      max-width: calc(100vw - 24px);
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .controls-panel.hidden { display: none; }
+
+    .cp-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .tab-group, .tool-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--ink-soft);
+      padding: 5.5px 9.5px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .btn:hover { background: #e2e8f0; color: var(--ink); }
+    .btn.active { background: var(--blue); border-color: var(--blue); color: #ffffff; }
+    .btn.btn-l1.active { background: var(--green); border-color: var(--green); }
+    .btn.btn-l3.active { background: var(--purple); border-color: var(--purple); }
+    .btn-primary { background: var(--ink); border-color: var(--ink); color: #ffffff; width: 100%; }
+    .btn-primary:hover { background: #334155; color: #ffffff; }
+    .btn-check { background: var(--green); border-color: var(--green); color: #ffffff; }
+    .btn-check:hover { background: #047857; color: #ffffff; }
+
+    /* ---------- Worksheet Masthead ---------- */
+    .masthead {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 55%, #ecfdf5 100%);
+      border: 2px solid #bfdbfe;
+      border-radius: 18px;
+      padding: 18px 22px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      background: #dbeafe;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .masthead h1 {
+      font-size: clamp(24px, 3.2vw, 32px);
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .masthead-sub {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-top: 3px;
+    }
+
+    .total-badge {
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      border-radius: 14px;
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 118px;
+    }
+    .total-badge span { display: block; }
+    .total-badge .tb-lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+    .total-badge .tb-val { font-family: 'Fredoka', sans-serif; font-size: 20px; color: var(--blue); }
+
+    .student-bar {
+      display: grid;
+      grid-template-columns: 2fr 1.1fr 1fr;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1.5px dashed #cbd5e1;
+    }
+
+    .stu-field {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+    .stu-line {
+      flex: 1;
+      border-bottom: 1.8px solid #64748b;
+      height: 16px;
+    }
+
+    /* ---------- Reference Cheat Strip ---------- */
+    .cheat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+    .cheat-strip.hidden { display: none; }
+    .cheat-item {
+      font-size: 11.5px;
+      line-height: 1.3;
+      color: var(--ink-soft);
+      padding-right: 6px;
+      border-right: 1px solid #e2e8f0;
+    }
+    .cheat-item:last-child { border-right: none; padding-right: 0; }
+    .cheat-item strong { color: var(--ink); display: block; font-size: 11.5px; margin-bottom: 1px; }
+
+    /* ---------- Level Banner & Grid ---------- */
+    .level-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .level-section.hidden { display: none; }
+
+    .level-banner {
+      border-radius: 16px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #ffffff;
+      box-shadow: var(--shadow);
+    }
+    .theme-green .level-banner { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
+    .theme-blue .level-banner { background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); }
+    .theme-purple .level-banner { background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%); }
+
+    .level-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .level-stars {
+      background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .level-banner h2 { font-size: 22px; color: #ffffff; }
+    .level-sub { font-size: 12.5px; font-weight: 600; opacity: 0.94; margin-top: 2px; }
+
+    .level-score-box {
+      background: rgba(255,255,255,0.96);
+      color: var(--ink);
+      border-radius: 11px;
+      padding: 5px 14px;
+      text-align: center;
+      min-width: 96px;
+      flex-shrink: 0;
+    }
+    .score-label { display: block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+    .score-line { font-family: 'Fredoka', sans-serif; font-size: 16px; color: var(--ink); }
+
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .q-pair { display: contents; }
+
+    /* ---------- Question Card ---------- */
+    .q-card {
+      background: #ffffff;
+      border: 1.8px solid #e2e8f0;
+      border-top: 4px solid var(--blue);
+      border-radius: 14px;
+      padding: 11px 13px 10px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .q-card.theme-green { border-top-color: var(--green); }
+    .q-card.theme-blue { border-top-color: var(--blue); }
+    .q-card.theme-purple { border-top-color: var(--purple); }
+
+    .q-card.is-correct {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+    .q-card.is-wrong {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .q-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .q-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--ink);
+      padding: 2px 8px;
+      border-radius: 7px;
+    }
+    .theme-green .q-num { background: var(--green); }
+    .theme-blue .q-num { background: var(--blue); }
+    .theme-purple .q-num { background: var(--purple); }
+
+    .q-topic {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .q-peek-btn {
+      margin-left: auto;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 2px 7px;
+      cursor: pointer;
+    }
+    .q-peek-btn:hover { background: #e2e8f0; color: var(--ink); }
+
+    .q-prompt {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.32;
+    }
+
+    .q-diagram {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 0;
+    }
+    .q-diagram svg {
+      width: 100%;
+      max-width: 265px;
+      height: 132px;
+      display: block;
+    }
+
+    /* ---------- Response Controls ---------- */
+    .q-response {
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .mcq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .mcq-opt {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+    .mcq-opt:hover { border-color: #64748b; background: #f1f5f9; }
+    .mcq-opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .opt-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.8px solid #64748b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .mcq-opt:has(input:checked) {
+      border-color: var(--blue);
+      background: #eff6ff;
+    }
+    .mcq-opt:has(input:checked) .opt-circle {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    .blank-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 9px;
+      padding: 6px 10px;
+    }
+    .blank-field {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+    .blank-input {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--blue-dark);
+      border: none;
+      border-bottom: 2px solid #475569;
+      background: transparent;
+      text-align: center;
+      padding: 1px 3px;
+      outline: none;
+    }
+    .blank-input:focus { border-bottom-color: var(--blue); background: rgba(37,99,235,0.06); }
+    .unit-lbl { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+
+    /* ---------- Inline Solution Drawer ---------- */
+    .q-solution {
+      display: none;
+      font-size: 11.2px;
+      line-height: 1.32;
+      color: #064e3b;
+      background: #d1fae5;
+      border: 1px solid #6ee7b7;
+      border-radius: 8px;
+      padding: 5px 8px;
+      margin-top: 2px;
+    }
+    .q-solution.visible { display: block; }
+    .sol-sep { opacity: 0.6; margin: 0 2px; }
+
+    /* ---------- Answer Key Section ---------- */
+    .answer-key-section {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .answer-key-section.hidden { display: none; }
+
+    .ak-header {
+      border-bottom: 2px dashed #cbd5e1;
+      padding-bottom: 8px;
+    }
+    .ak-header h2 { font-size: 22px; color: var(--ink); }
+    .ak-header p { font-size: 12.5px; color: var(--ink-soft); font-weight: 600; }
+
+    .ak-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ak-block {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      break-inside: avoid;
+    }
+    .ak-title {
+      font-size: 14.5px;
+      color: #ffffff;
+      padding: 6px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ak-block.theme-green .ak-title { background: var(--green); }
+    .ak-block.theme-blue .ak-title { background: var(--blue); }
+    .ak-block.theme-purple .ak-title { background: var(--purple); }
+    .ak-stars { font-size: 12px; opacity: 0.92; }
+
+    .ak-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    .ak-table th, .ak-table td {
+      text-align: left;
+      padding: 4px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    .ak-table th {
+      background: #f8fafc;
+      font-weight: 800;
+      color: var(--ink-soft);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .ak-table tr:last-child td { border-bottom: none; }
+    .ak-q { font-weight: 800; width: 36px; white-space: nowrap; }
+    .ak-topic { font-weight: 700; color: var(--ink-muted); width: 106px; }
+    .ak-ans { font-weight: 800; color: var(--ink); width: 175px; }
+    .ak-exp { color: var(--ink-soft); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      padding-top: 4px;
+    }
+
+    /* ---------- Responsive (Screen Only) ---------- */
+    @media screen and (max-width: 760px) {
+      .questions-grid { grid-template-columns: 1fr; }
+      .cheat-strip { grid-template-columns: repeat(2, 1fr); }
+      .cheat-item:nth-child(2) { border-right: none; }
+      .student-bar { grid-template-columns: 1fr; }
+      .controls-widget { top: 8px; right: 8px; }
+    }
+
+    /* ---------- Print: Bulletproof 4-Page A4/Letter Packet ---------- */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+      html, body {
+        width: 100%;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print, .controls-widget, .q-peek-btn, .q-solution:not(.print-keep), .footer-note {
+        display: none !important;
+      }
+      .infographic {
+        display: block !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+      }
+
+      /* Masthead: table layout (zero flex/grid fragmentation) */
+      .masthead {
+        display: block !important;
+        padding: 5.5px 10px 4.5px !important;
+        border-radius: 8px !important;
+        box-shadow: none !important;
+        border-width: 1.3px !important;
+        margin-bottom: 5px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .masthead-top {
+        display: table !important;
+        width: 100% !important;
+        table-layout: fixed !important;
+        margin-bottom: 3px !important;
+      }
+      .masthead-top > div:first-child {
+        display: table-cell !important;
+        vertical-align: middle !important;
+      }
+      .masthead-top > .total-badge {
+        display: table-cell !important;
+        width: 78px !important;
+        vertical-align: middle !important;
+      }
+      .brand-eyebrow { font-size: 7px !important; padding: 1px 6px !important; margin-bottom: 1.5px !important; }
+      .masthead h1 { font-size: 15.5px !important; line-height: 1.08 !important; }
+      .masthead-sub { font-size: 8px !important; margin-top: 1px !important; }
+      .total-badge { padding: 2.5px 7px !important; min-width: 0 !important; border-width: 1.2px !important; border-radius: 6px !important; }
+      .total-badge .tb-lbl { font-size: 6.5px !important; }
+      .total-badge .tb-val { font-size: 11.5px !important; white-space: nowrap !important; }
+
+      .student-bar {
+        display: table !important;
+        width: 100% !important;
+        table-layout: fixed !important;
+        padding-top: 3px !important;
+        border-top: 1px dashed #cbd5e1 !important;
+        margin-bottom: 3px !important;
+      }
+      .stu-field {
+        display: table-cell !important;
+        font-size: 8.5px !important;
+        padding-right: 10px !important;
+        white-space: nowrap !important;
+      }
+      .stu-field:first-child { width: 48% !important; }
+      .stu-field:nth-child(2) { width: 28% !important; }
+      .stu-field:last-child { width: 24% !important; padding-right: 0 !important; }
+      .stu-line {
+        display: inline-block !important;
+        width: 78% !important;
+        height: 9px !important;
+        border-bottom: 1px solid #64748b !important;
+        margin-left: 4px !important;
+        vertical-align: baseline !important;
+      }
+      .stu-field:nth-child(2) .stu-line { width: 52% !important; }
+      .stu-field:last-child .stu-line { width: 74% !important; }
+
+      .cheat-strip {
+        display: table !important;
+        width: 100% !important;
+        table-layout: fixed !important;
+        padding: 3px 6px !important;
+        border-radius: 5px !important;
+        border-width: 1px !important;
+      }
+      .cheat-item {
+        display: table-cell !important;
+        width: 25% !important;
+        font-size: 7px !important;
+        line-height: 1.18 !important;
+        padding: 0 5px !important;
+        vertical-align: top !important;
+      }
+      .cheat-item:first-child { padding-left: 0 !important; }
+      .cheat-item:last-child { padding-right: 0 !important; border-right: none !important; }
+      .cheat-item strong { font-size: 7.4px !important; }
+
+      /* Level sections: pure block flow for guaranteed page breaks */
+      .level-section {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #level-2, #level-3, .answer-key-section {
+        page-break-before: always !important;
+        break-before: page !important;
+      }
+      .level-banner {
+        display: table !important;
+        width: 100% !important;
+        table-layout: fixed !important;
+        padding: 5.5px 11px !important;
+        border-radius: 8px !important;
+        box-shadow: none !important;
+        margin-bottom: 5px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .level-banner-left {
+        display: table-cell !important;
+        vertical-align: middle !important;
+      }
+      .level-badge { display: block !important; }
+      .level-stars { display: inline-block !important; font-size: 8.5px !important; padding: 1px 6px !important; vertical-align: middle !important; margin-right: 6px !important; }
+      .level-banner h2 { display: inline-block !important; font-size: 13.5px !important; vertical-align: middle !important; }
+      .level-sub { font-size: 8px !important; margin-top: 1px !important; }
+      .level-score-box {
+        display: table-cell !important;
+        width: 68px !important;
+        padding: 2px 7px !important;
+        border-radius: 6px !important;
+        vertical-align: middle !important;
+        text-align: center !important;
+      }
+      .score-label { font-size: 6.5px !important; }
+      .score-line { font-size: 11px !important; white-space: nowrap !important; }
+
+      /* Question rows: CSS table rows NEVER split mid-card in any browser! */
+      .questions-grid {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .q-pair {
+        display: table !important;
+        table-layout: fixed !important;
+        width: calc(100% + 10px) !important;
+        border-collapse: separate !important;
+        border-spacing: 5px 0 !important;
+        margin: 0 -5px 4.5px -5px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      #level-2 .q-pair, #level-3 .q-pair {
+        margin-bottom: 4.5px !important;
+      }
+      .q-card {
+        display: table-cell !important;
+        width: 50% !important;
+        vertical-align: top !important;
+        padding: 4px 7.5px 4px !important;
+        border-radius: 7px !important;
+        border-width: 1px !important;
+        border-top-width: 2.4px !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .q-head {
+        display: block !important;
+        margin-bottom: 2px !important;
+      }
+      .q-num { display: inline-block !important; font-size: 7.5px !important; padding: 1px 4.5px !important; border-radius: 3.5px !important; margin-right: 4px !important; }
+      .q-topic { display: inline-block !important; font-size: 6.8px !important; padding: 1px 4.5px !important; }
+      .q-prompt { font-size: 8.2px !important; line-height: 1.18 !important; margin-bottom: 2px !important; }
+      #level-2 .q-prompt, #level-3 .q-prompt { font-size: 8.3px !important; line-height: 1.18 !important; }
+      .q-diagram { display: block !important; text-align: center !important; padding: 0 !important; margin: 1px 0 2px !important; }
+      .q-diagram svg { display: inline-block !important; margin: 0 auto !important; }
+      #level-1 .q-diagram svg { height: 50px !important; max-width: 205px !important; }
+      #level-2 .q-diagram svg, #level-3 .q-diagram svg { height: 74px !important; max-width: 225px !important; }
+
+      .q-response { display: block !important; margin-top: 2px !important; padding-top: 1px !important; }
+      .mcq-grid { display: block !important; font-size: 0 !important; }
+      .mcq-opt {
+        display: inline-block !important;
+        width: 48.8% !important;
+        box-sizing: border-box !important;
+        padding: 2px 5px !important;
+        margin: 0 2.4% 2.5px 0 !important;
+        font-size: 7.8px !important;
+        line-height: 1.2 !important;
+        border-radius: 4px !important;
+        border-width: 1px !important;
+        background: #ffffff !important;
+        vertical-align: top !important;
+      }
+      .mcq-opt:nth-child(2n) { margin-right: 0 !important; }
+      #level-2 .mcq-opt, #level-3 .mcq-opt {
+        font-size: 8.1px !important;
+        padding: 2.5px 5.5px !important;
+        margin-bottom: 3px !important;
+      }
+      .opt-circle {
+        display: inline-block !important;
+        width: 12px !important;
+        height: 12px !important;
+        line-height: 10px !important;
+        text-align: center !important;
+        font-size: 6.8px !important;
+        border-width: 1px !important;
+        margin-right: 3.5px !important;
+        vertical-align: middle !important;
+      }
+      .blank-row {
+        display: block !important;
+        padding: 2.5px 6px !important;
+        border-radius: 4px !important;
+        background: #ffffff !important;
+        border-width: 1px !important;
+      }
+      .blank-field {
+        display: inline-block !important;
+        font-size: 8px !important;
+        margin-right: 8px !important;
+        white-space: nowrap !important;
+      }
+      .blank-field:last-child { margin-right: 0 !important; }
+      .blank-input { font-size: 8.2px !important; border-bottom-width: 1px !important; }
+      .unit-lbl { font-size: 7.8px !important; margin-left: 2px !important; }
+
+      /* Answer Key: pure block flow, fits easily on 1 page */
+      .answer-key-section {
+        display: block !important;
+        border: 1.3px solid #94a3b8 !important;
+        box-shadow: none !important;
+        padding: 10px 12px !important;
+        border-radius: 9px !important;
+      }
+      .ak-header { padding-bottom: 5px !important; margin-bottom: 8px !important; }
+      .ak-header h2 { font-size: 16px !important; }
+      .ak-header p { font-size: 8.8px !important; }
+      .ak-grid { display: block !important; }
+      .ak-block { display: block !important; margin-bottom: 8px !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+      .ak-block:last-child { margin-bottom: 0 !important; }
+      .ak-title { display: table !important; width: 100% !important; font-size: 10.8px !important; padding: 3.5px 9px !important; box-sizing: border-box !important; }
+      .ak-title-text { display: table-cell !important; text-align: left !important; vertical-align: middle !important; }
+      .ak-stars { display: table-cell !important; text-align: right !important; vertical-align: middle !important; font-size: 9.5px !important; white-space: nowrap !important; }
+      .ak-table { font-size: 8.2px !important; }
+      .ak-table th, .ak-table td { padding: 3.2px 6px !important; }
+      .ak-table th { font-size: 7.4px !important; }
+      .ak-topic { width: 106px !important; }
+      .ak-ans { width: 148px !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="infographic">
+
+    <!-- Collapsible Floating Controls Toggle (hidden on print) -->
+    <div class="controls-widget no-print" id="controls-widget">
+      <button type="button" class="controls-toggle" id="btn-controls-toggle" aria-expanded="false" aria-controls="controls-panel" title="Show worksheet controls">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="18" x2="20" y2="18"></line>
+        </svg>
+        <span id="controls-toggle-lbl">Controls</span>
+      </button>
+      <nav class="controls-panel hidden" id="controls-panel" aria-label="Worksheet controls">
+        <div>
+          <div class="cp-label">View Section</div>
+          <div class="tab-group">
+            <button type="button" class="btn active" data-filter="all">All (30)</button>
+            <button type="button" class="btn btn-l1" data-filter="level-1">L1</button>
+            <button type="button" class="btn" data-filter="level-2">L2</button>
+            <button type="button" class="btn btn-l3" data-filter="level-3">L3</button>
+            <button type="button" class="btn" data-filter="answer-key">Key</button>
+          </div>
+        </div>
+        <div>
+          <div class="cp-label">Tools</div>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-check" id="btn-check">Check Score</button>
+            <button type="button" class="btn" id="btn-toggle-ans">Show Answers</button>
+            <button type="button" class="btn" id="btn-cheat">Ref Strip</button>
+            <button type="button" class="btn" id="btn-reset">Reset</button>
+            <button type="button" class="btn btn-primary" id="btn-print" title="Print to A4 paper or choose 'Save as PDF'">Print / Save PDF (A4)</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Printable Worksheet Masthead -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <div>
+          <span class="brand-eyebrow">Practice Worksheet Packet · Grades 4–5</span>
+          <h1>Basic Geometry Practice Worksheet</h1>
+          <p class="masthead-sub">3 progressive levels · 10 visual questions per level · Includes detachable Answer Key</p>
+        </div>
+        <div class="total-badge">
+          <span class="tb-lbl">Total Score</span>
+          <span class="tb-val"><span id="total-score">___</span> / 30</span>
+        </div>
+      </div>
+      <div class="student-bar">
+        <div class="stu-field">Name:<span class="stu-line"></span></div>
+        <div class="stu-field">Class / Grade:<span class="stu-line"></span></div>
+        <div class="stu-field">Date:<span class="stu-line"></span></div>
+      </div>
+      <div class="cheat-strip" id="cheat-strip">
+        <div class="cheat-item"><strong>Angles</strong>Acute &lt; 90° · Right = 90°<br>Obtuse 91°–179° · Line = 180°</div>
+        <div class="cheat-item"><strong>Triangles</strong>Angles sum to 180°<br>Equilateral (3=) · Isosceles (2=)</div>
+        <div class="cheat-item"><strong>Perimeter &amp; Area</strong>P = sum of outer sides<br>Rect. Area = length × width</div>
+        <div class="cheat-item"><strong>Circles &amp; 3D</strong>Diameter = 2 × radius<br>Faces + Vertices − Edges = 2</div>
+      </div>
+    </header>
+
+    <!-- 3 Levels × 10 Questions -->
+    <section class="level-section theme-green" id="level-1" data-level="1">
+  <div class="level-banner">
+    <div class="level-banner-left">
+      <div class="level-badge">
+        <span class="level-stars">★☆☆</span>
+        <h2>Level 1: Explorer</h2>
+      </div>
+      <p class="level-sub">Warm-Up & Foundations — Identify lines, angles, shapes, symmetry & 3D solids</p>
+    </div>
+    <div class="level-score-box">
+      <span class="score-label">Score</span>
+      <span class="score-line"><span class="live-lvl-score" id="score-l1">___</span> / 10</span>
+    </div>
+  </div>
+  <div class="questions-grid">
+  <div class="q-pair">
+    <article class="q-card theme-green" id="card-q1-1" data-level="1" data-qid="q1-1">
+  <header class="q-head">
+    <span class="q-num">L1·Q1</span>
+    <span class="q-topic">Lines & Rays</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-1" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Look at the figure below. What geometric object is shown?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 120" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ray starting at endpoint B passing through A with an arrow pointing left">
+  <defs><marker id="arr-q1-1" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 11 6 L 1 11 L 3.4 6 Z" fill="#2563eb"/></marker></defs>
+  <rect x="20" y="20" width="220" height="80" rx="10" fill="#f8fbff" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="205" y1="62" x2="45" y2="62" stroke="#2563eb" stroke-width="4" stroke-linecap="round" marker-end="url(#arr-q1-1)"/>
+  <circle cx="95" cy="62" r="5.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="205" cy="62" r="6.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="95" y="47" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">A</text>
+  <text x="205" y="47" text-anchor="middle" font-size="14" font-weight="800" fill="#b91c1c">B</text>
+  <text x="130" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Continues forever ← | Stops at B</text>
+</svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt" data-qid="q1-1" data-val="A">
+              <input type="radio" name="q1-1" value="A" data-correct="A">
+              <span class="opt-circle">A</span>
+              <span class="opt-text">Ray</span>
+            </label><label class="mcq-opt" data-qid="q1-1" data-val="B">
+              <input type="radio" name="q1-1" value="B" data-correct="A">
+              <span class="opt-circle">B</span>
+              <span class="opt-text">Line Segment</span>
+            </label><label class="mcq-opt" data-qid="q1-1" data-val="C">
+              <input type="radio" name="q1-1" value="C" data-correct="A">
+              <span class="opt-circle">C</span>
+              <span class="opt-text">Line</span>
+            </label><label class="mcq-opt" data-qid="q1-1" data-val="D">
+              <input type="radio" name="q1-1" value="D" data-correct="A">
+              <span class="opt-circle">D</span>
+              <span class="opt-text">Point</span>
+            </label></div></div>
+  <div class="q-solution" id="sol-q1-1">
+    <strong>Answer:</strong> A) Ray <span class="sol-sep">—</span> <span class="sol-exp">It has one fixed endpoint (B) and goes forever in one direction past A.</span>
+  </div>
+</article>
+    <article class="q-card theme-green" id="card-q1-2" data-level="1" data-qid="q1-2">
+  <header class="q-head">
+    <span class="q-num">L1·Q2</span>
+    <span class="q-topic">Lines & Rays</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-2" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Points P and Q are both solid endpoints. What is this figure called?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 120" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Line segment with endpoints P and Q">
+  <defs>
+    <linearGradient id="seg-q1-2" gradientUnits="userSpaceOnUse" x1="60" y1="62" x2="200" y2="62">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="20" width="220" height="80" rx="10" fill="#f0fdfa" stroke="#ccfbf1" stroke-width="1"/>
+  <line x1="60" y1="62" x2="200" y2="62" stroke="url(#seg-q1-2)" stroke-width="5" stroke-linecap="round"/>
+  <line x1="60" y1="74" x2="60" y2="82" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="200" y1="74" x2="200" y2="82" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="60" y1="78" x2="200" y2="78" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <circle cx="60" cy="62" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.8"/>
+  <circle cx="200" cy="62" r="6.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="60" y="47" text-anchor="middle" font-size="14" font-weight="800" fill="#065f46">P</text>
+  <text x="200" y="47" text-anchor="middle" font-size="14" font-weight="800" fill="#115e59">Q</text>
+  <text x="130" y="93" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Fixed start &amp; end</text>
+</svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt" data-qid="q1-2" data-val="A">
+              <input type="radio" name="q1-2" value="A" data-correct="B">
+              <span class="opt-circle">A</span>
+              <span class="opt-text">Line PQ</span>
+            </label><label class="mcq-opt" data-qid="q1-2" data-val="B">
+              <input type="radio" name="q1-2" value="B" data-correct="B">
+              <span class="opt-circle">B</span>
+              <span class="opt-text">Line Segment PQ</span>
+            </label><label class="mcq-opt" data-qid="q1-2" data-val="C">
+              <input type="radio" name="q1-2" value="C" data-correct="B">
+              <span class="opt-circle">C</span>
+              <span class="opt-text">Ray PQ</span>
+            </label><label class="mcq-opt" data-qid="q1-2" data-val="D">
+              <input type="radio" name="q1-2" value="D" data-correct="B">
+              <span class="opt-circle">D</span>
+              <span class="opt-text">Angle PQ</span>
+            </label></div></div>
+  <div class="q-solution" id="sol-q1-2">
+    <strong>Answer:</strong> B) Line Segment PQ <span class="sol-sep">—</span> <span class="sol-exp">Two endpoints mean it has a fixed start, end, and measurable length.</span>
+  </div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-green" id="card-q1-3" data-level="1" data-qid="q1-3">
+  <header class="q-head">
+    <span class="q-num">L1·Q3</span>
+    <span class="q-topic">Pairs of Lines</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-3" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Lines <i>m</i> and <i>n</i> never cross and stay the exact same distance apart. They are:</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 124" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Two parallel slanted lines m and n">
+  <defs><marker id="arr-q1-3" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 11 6 L 1 11 L 3.4 6 Z" fill="#059669"/></marker></defs>
+  <rect x="20" y="20" width="220" height="84" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+  <line x1="48" y1="55" x2="212" y2="33" stroke="#059669" stroke-width="3.2" marker-start="url(#arr-q1-3)" marker-end="url(#arr-q1-3)"/>
+  <line x1="48" y1="89" x2="212" y2="67" stroke="#059669" stroke-width="3.2" marker-start="url(#arr-q1-3)" marker-end="url(#arr-q1-3)"/>
+  <polyline points="126.4,51.0 133.9,43.5 124.6,38.2" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="126.4,85.0 133.9,77.5 124.6,72.2" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="54" text-anchor="end" font-size="13" font-weight="800" font-style="italic" fill="#065f46">m</text>
+  <text x="36" y="92" text-anchor="end" font-size="13" font-weight="800" font-style="italic" fill="#065f46">n</text>
+</svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt" data-qid="q1-3" data-val="A">
+              <input type="radio" name="q1-3" value="A" data-correct="C">
+              <span class="opt-circle">A</span>
+              <span class="opt-text">Perpendicular</span>
+            </label><label class="mcq-opt" data-qid="q1-3" data-val="B">
+              <input type="radio" name="q1-3" value="B" data-correct="C">
+              <span class="opt-circle">B</span>
+              <span class="opt-text">Intersecting</span>
+            </label><label class="mcq-opt" data-qid="q1-3" data-val="C">
+              <input type="radio" name="q1-3" value="C" data-correct="C">
+              <span class="opt-circle">C</span>
+              <span class="opt-text">Parallel</span>
+            </label><label class="mcq-opt" data-qid="q1-3" data-val="D">
+              <input type="radio" name="q1-3" value="D" data-correct="C">
+              <span class="opt-circle">D</span>
+              <span class="opt-text">Curved</span>
+            </label></div></div>
+  <div class="q-solution" id="sol-q1-3">
+    <strong>Answer:</strong> C) Parallel lines <span class="sol-sep">—</span> <span class="sol-exp">Parallel lines run in the same direction (shown by matching chevrons) and never meet.</span>
+  </div>
+</article>
+    <article class="q-card theme-green" id="card-q1-4" data-level="1" data-qid="q1-4">
+  <header class="q-head">
+    <span class="q-num">L1·Q4</span>
+    <span class="q-topic">Pairs of Lines</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-4" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Lines <i>r</i> and <i>s</i> cross to make a square corner (90°). What kind of lines are they?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 132" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Two perpendicular lines r and s intersecting at 90 degrees">
+  <defs>
+    <marker id="arr-q1-4b" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 11 6 L 1 11 L 3.4 6 Z" fill="#2563eb"/></marker>
+    <marker id="arr-q1-4r" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 11 6 L 1 11 L 3.4 6 Z" fill="#dc2626"/></marker>
+  </defs>
+  <rect x="20" y="20" width="220" height="92" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+  <line x1="46" y1="68" x2="214" y2="68" stroke="#2563eb" stroke-width="3.2" marker-start="url(#arr-q1-4b)" marker-end="url(#arr-q1-4b)"/>
+  <line x1="130" y1="28" x2="130" y2="104" stroke="#dc2626" stroke-width="3.2" marker-start="url(#arr-q1-4r)" marker-end="url(#arr-q1-4r)"/>
+  <path d="M 130 52 L 146 52 L 146 68" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-width="2.2"/>
+  <circle cx="130" cy="68" r="3.5" fill="#1e293b"/>
+  <text x="196" y="56" font-size="13" font-weight="800" font-style="italic" fill="#1d4ed8">r</text>
+  <text x="142" y="38" font-size="13" font-weight="800" font-style="italic" fill="#b91c1c">s</text>
+  <text x="163" y="56" font-size="10.5" font-weight="800" fill="#b91c1c">90°</text>
+</svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt" data-qid="q1-4" data-val="A">
+              <input type="radio" name="q1-4" value="A" data-correct="D">
+              <span class="opt-circle">A</span>
+              <span class="opt-text">Parallel</span>
+            </label><label class="mcq-opt" data-qid="q1-4" data-val="B">
+              <input type="radio" name="q1-4" value="B" data-correct="D">
+              <span class="opt-circle">B</span>
+              <span class="opt-text">Rays</span>
+            </label><label class="mcq-opt" data-qid="q1-4" data-val="C">
+              <input type="radio" name="q1-4" value="C" data-correct="D">
+              <span class="opt-circle">C</span>
+              <span class="opt-text">Opposite</span>
+            </label><label class="mcq-opt" data-qid="q1-4" data-val="D">
+              <input type="radio" name="q1-4" value="D" data-correct="D">
+              <span class="opt-circle">D</span>
+              <span class="opt-text">Perpendicular</span>
+            </label></div></div>
+  <div class="q-solution" id="sol-q1-4">
+    <strong>Answer:</strong> D) Perpendicular lines <span class="sol-sep">—</span> <span class="sol-exp">Lines that intersect at a right angle (90°) are called perpendicular.</span>
+  </div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-green" id="card-q1-5" data-level="1" data-qid="q1-5">
+  <header class="q-head">
+    <span class="q-num">L1·Q5</span>
+    <span class="q-topic">Angles</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-5" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">This angle measures 50°. What type of angle is it?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 132" preserveAspectRatio="xMidYMid meet" role="img" aria-label="An acute angle of 50 degrees">
+  <defs><marker id="arr-q1-5" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 11 6 L 1 11 L 3.4 6 Z" fill="#d97706"/></marker></defs>
+  <rect x="20" y="20" width="220" height="92" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <path d="M 66.0 98.0 L 100.0 98.0 A 34.0 34.0 0 0 0 87.9 72.0 Z" fill="rgba(245,158,11,0.25)"/>
+  <path d="M 100.0 98.0 A 34.0 34.0 0 0 0 87.9 72.0" fill="none" stroke="#d97706" stroke-width="2.4"/>
+  <line x1="66" y1="98" x2="206" y2="98" stroke="#d97706" stroke-width="3.2" marker-end="url(#arr-q1-5)"/>
+  <line x1="66" y1="98" x2="148.3" y2="-0.1" stroke="#d97706" stroke-width="3.2" marker-end="url(#arr-q1-5)"/>
+  <circle cx="66" cy="98" r="5" fill="#b45309" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="107.7" y="82.6" font-size="11.5" font-weight="800" fill="#92400e">50°</text>
+</svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt" data-qid="q1-5" data-val="A">
+              <input type="radio" name="q1-5" value="A" data-correct="A">
+              <span class="opt-circle">A</span>
+              <span class="opt-text">Acute</span>
+            </label><label class="mcq-opt" data-qid="q1-5" data-val="B">
+              <input type="radio" name="q1-5" value="B" data-correct="A">
+              <span class="opt-circle">B</span>
+              <span class="opt-text">Right</span>
+            </label><label class="mcq-opt" data-qid="q1-5" data-val="C">
+              <input type="radio" name="q1-5" value="C" data-correct="A">
+              <span class="opt-circle">C</span>
+              <span class="opt-text">Obtuse</span>
+            </label><label class="mcq-opt" data-qid="q1-5" data-val="D">
+              <input type="radio" name="q1-5" value="D" data-correct="A">
+              <span class="opt-circle">D</span>
+              <span class="opt-text">Straight</span>
+            </label></div></div>
+  <div class="q-solution" id="sol-q1-5">
+    <strong>Answer:</strong> A) Acute angle <span class="sol-sep">—</span> <span class="sol-exp">Any angle smaller than 90° is an acute angle.</span>
+  </div>
+</article>
+    <article class="q-card theme-green" id="card-q1-6" data-level="1" data-qid="q1-6">
+  <header class="q-head">
+    <span class="q-num">L1·Q6</span>
+    <span class="q-topic">Angles</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-6" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">This wide angle measures 130°. How do you classify it?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 132" preserveAspectRatio="xMidYMid meet" role="img" aria-label="An obtuse angle of 130 degrees">
+  <defs><marker id="arr-q1-6" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 11 6 L 1 11 L 3.4 6 Z" fill="#7c3aed"/></marker></defs>
+  <rect x="20" y="20" width="220" height="92" rx="10" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
+  <path d="M 128.0 98.0 L 157.0 98.0 A 29.0 29.0 0 0 0 109.4 75.8 Z" fill="rgba(124,58,237,0.20)"/>
+  <path d="M 157.0 98.0 A 29.0 29.0 0 0 0 109.4 75.8" fill="none" stroke="#7c3aed" stroke-width="2.4"/>
+  <line x1="128" y1="98" x2="224" y2="98" stroke="#7c3aed" stroke-width="3.2" marker-end="url(#arr-q1-6)"/>
+  <line x1="128" y1="98" x2="65.0" y2="22.9" stroke="#7c3aed" stroke-width="3.2" marker-end="url(#arr-q1-6)"/>
+  <circle cx="128" cy="98" r="5" fill="#5b21b6" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="145.7" y="62.9" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">130°</text>
+</svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt" data-qid="q1-6" data-val="A">
+              <input type="radio" name="q1-6" value="A" data-correct="D">
+              <span class="opt-circle">A</span>
+              <span class="opt-text">Acute</span>
+            </label><label class="mcq-opt" data-qid="q1-6" data-val="B">
+              <input type="radio" name="q1-6" value="B" data-correct="D">
+              <span class="opt-circle">B</span>
+              <span class="opt-text">Right</span>
+            </label><label class="mcq-opt" data-qid="q1-6" data-val="C">
+              <input type="radio" name="q1-6" value="C" data-correct="D">
+              <span class="opt-circle">C</span>
+              <span class="opt-text">Straight</span>
+            </label><label class="mcq-opt" data-qid="q1-6" data-val="D">
+              <input type="radio" name="q1-6" value="D" data-correct="D">
+              <span class="opt-circle">D</span>
+              <span class="opt-text">Obtuse</span>
+            </label></div></div>
+  <div class="q-solution" id="sol-q1-6">
+    <strong>Answer:</strong> D) Obtuse angle <span class="sol-sep">—</span> <span class="sol-exp">An angle greater than 90° and less than 180° is obtuse.</span>
+  </div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-green" id="card-q1-7" data-level="1" data-qid="q1-7">
+  <header class="q-head">
+    <span class="q-num">L1·Q7</span>
+    <span class="q-topic">2D Polygons</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-7" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Count the sides and vertices of this flat shape, then write its name.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 144" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Regular hexagon with 6 sides and 6 vertices">
+  <defs>
+    <linearGradient id="hex-q1-7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ccfbf1"/>
+      <stop offset="100%" stop-color="#99f6e4"/>
+    </linearGradient>
+  </defs>
+  <polygon points="176.0,72.0 153.0,111.8 107.0,111.8 84.0,72.0 107.0,32.2 153.0,32.2" fill="url(#hex-q1-7)" stroke="#0d9488" stroke-width="3.2" stroke-linejoin="round"/>
+  <circle cx="176.0" cy="72.0" r="4.8" fill="#0d9488" stroke="#ffffff" stroke-width="1.6"/><circle cx="153.0" cy="111.8" r="4.8" fill="#0d9488" stroke="#ffffff" stroke-width="1.6"/><circle cx="107.0" cy="111.8" r="4.8" fill="#0d9488" stroke="#ffffff" stroke-width="1.6"/><circle cx="84.0" cy="72.0" r="4.8" fill="#0d9488" stroke="#ffffff" stroke-width="1.6"/><circle cx="107.0" cy="32.2" r="4.8" fill="#0d9488" stroke="#ffffff" stroke-width="1.6"/><circle cx="153.0" cy="32.2" r="4.8" fill="#0d9488" stroke="#ffffff" stroke-width="1.6"/>
+  <text x="130" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">? sides</text>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">Sides:</span>
+                  <input type="text" class="blank-input" data-qid="q1-7" data-expected="6" style="width:48px" autocomplete="off" aria-label="2D Polygons Sides:">
+                  
+                </label><label class="blank-field">
+                  <span class="blank-lbl">Vertices:</span>
+                  <input type="text" class="blank-input" data-qid="q1-7" data-expected="6" style="width:48px" autocomplete="off" aria-label="2D Polygons Vertices:">
+                  
+                </label><label class="blank-field">
+                  <span class="blank-lbl">Name:</span>
+                  <input type="text" class="blank-input" data-qid="q1-7" data-expected="hexagon" style="width:96px" autocomplete="off" aria-label="2D Polygons Name:">
+                  
+                </label></div></div>
+  <div class="q-solution" id="sol-q1-7">
+    <strong>Answer:</strong> 6 sides, 6 vertices, Hexagon <span class="sol-sep">—</span> <span class="sol-exp">A 6-sided polygon with 6 corners (vertices) is a hexagon.</span>
+  </div>
+</article>
+    <article class="q-card theme-green" id="card-q1-8" data-level="1" data-qid="q1-8">
+  <header class="q-head">
+    <span class="q-num">L1·Q8</span>
+    <span class="q-topic">Triangles</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-8" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">All 3 sides of this triangle are equal (5 cm each). What type of triangle is it?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 144" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Equilateral triangle with all three sides 5 cm">
+  <defs>
+    <linearGradient id="tri-q1-8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#bfdbfe"/>
+    </linearGradient>
+  </defs>
+  <polygon points="84.0,114.0 176.0,114.0 130.0,34.3" fill="url(#tri-q1-8)" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="130.0" y1="110.0" x2="130.0" y2="118.0" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><line x1="103.5" y1="72.2" x2="110.5" y2="76.2" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><line x1="149.5" y1="76.2" x2="156.5" y2="72.2" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="130" y="131" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">5 cm</text>
+  <text x="86" y="70" text-anchor="end" font-size="12" font-weight="800" fill="#1e3a8a">5 cm</text>
+  <text x="174" y="70" text-anchor="start" font-size="12" font-weight="800" fill="#1e3a8a">5 cm</text>
+</svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt" data-qid="q1-8" data-val="A">
+              <input type="radio" name="q1-8" value="A" data-correct="C">
+              <span class="opt-circle">A</span>
+              <span class="opt-text">Scalene</span>
+            </label><label class="mcq-opt" data-qid="q1-8" data-val="B">
+              <input type="radio" name="q1-8" value="B" data-correct="C">
+              <span class="opt-circle">B</span>
+              <span class="opt-text">Isosceles</span>
+            </label><label class="mcq-opt" data-qid="q1-8" data-val="C">
+              <input type="radio" name="q1-8" value="C" data-correct="C">
+              <span class="opt-circle">C</span>
+              <span class="opt-text">Equilateral</span>
+            </label><label class="mcq-opt" data-qid="q1-8" data-val="D">
+              <input type="radio" name="q1-8" value="D" data-correct="C">
+              <span class="opt-circle">D</span>
+              <span class="opt-text">Right</span>
+            </label></div></div>
+  <div class="q-solution" id="sol-q1-8">
+    <strong>Answer:</strong> C) Equilateral triangle <span class="sol-sep">—</span> <span class="sol-exp">Equi = equal, lateral = side. All 3 sides match!</span>
+  </div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-green" id="card-q1-9" data-level="1" data-qid="q1-9">
+  <header class="q-head">
+    <span class="q-num">L1·Q9</span>
+    <span class="q-topic">Symmetry</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-9" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">How many <b>lines of symmetry</b> does a rectangle (not a square) have?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 132" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Rectangle for drawing lines of symmetry">
+  <defs>
+    <linearGradient id="rect-q1-9" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef2f2"/>
+      <stop offset="100%" stop-color="#fee2e2"/>
+    </linearGradient>
+  </defs>
+  <rect x="46" y="28" width="168" height="78" rx="3" fill="url(#rect-q1-9)" stroke="#ef4444" stroke-width="3"/>
+  <path d="M 46 40 L 58 40 L 58 28 M 214 40 L 202 40 L 202 28 M 46 94 L 58 94 L 58 106 M 214 94 L 202 94 L 202 106" fill="none" stroke="#b91c1c" stroke-width="1.6"/>
+  <text x="130" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Sketch the fold lines</text>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">Lines of symmetry:</span>
+                  <input type="text" class="blank-input" data-qid="q1-9" data-expected="2" style="width:58px" autocomplete="off" aria-label="Symmetry Lines of symmetry:">
+                  
+                </label></div></div>
+  <div class="q-solution" id="sol-q1-9">
+    <strong>Answer:</strong> 2 lines of symmetry <span class="sol-sep">—</span> <span class="sol-exp">1 vertical and 1 horizontal fold line. (Diagonals do not match evenly.)</span>
+  </div>
+</article>
+    <article class="q-card theme-green" id="card-q1-10" data-level="1" data-qid="q1-10">
+  <header class="q-head">
+    <span class="q-num">L1·Q10</span>
+    <span class="q-topic">3D Solids</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q1-10" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Name this 3D solid shape and count its <b>flat faces</b>.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 144" preserveAspectRatio="xMidYMid meet" role="img" aria-label="3D cylinder with top and bottom circular faces">
+  <defs>
+    <linearGradient id="cyl-body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="35%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="cyl-top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+  </defs>
+  <path d="M 86 42 L 86 106 A 44 14 0 0 0 174 106 L 174 42 Z" fill="url(#cyl-body)" stroke="#1d4ed8" stroke-width="2.5"/>
+  <path d="M 86 106 A 44 14 0 0 1 174 106" fill="none" stroke="#1e40af" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <ellipse cx="130" cy="42" rx="44" ry="14" fill="url(#cyl-top)" stroke="#1d4ed8" stroke-width="2.5"/>
+  <circle cx="130" cy="42" r="2.2" fill="#1e40af"/>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">Name:</span>
+                  <input type="text" class="blank-input" data-qid="q1-10" data-expected="cylinder" style="width:96px" autocomplete="off" aria-label="3D Solids Name:">
+                  
+                </label><label class="blank-field">
+                  <span class="blank-lbl">Flat faces:</span>
+                  <input type="text" class="blank-input" data-qid="q1-10" data-expected="2" style="width:48px" autocomplete="off" aria-label="3D Solids Flat faces:">
+                  
+                </label></div></div>
+  <div class="q-solution" id="sol-q1-10">
+    <strong>Answer:</strong> Cylinder, 2 flat faces <span class="sol-sep">—</span> <span class="sol-exp">A cylinder has 2 flat circular faces (top & bottom) and 1 curved surface.</span>
+  </div>
+</article>
+  </div>
+  </div>
+</section>
+<section class="level-section theme-blue" id="level-2" data-level="2">
+  <div class="level-banner">
+    <div class="level-banner-left">
+      <div class="level-badge">
+        <span class="level-stars">★★☆</span>
+        <h2>Level 2: Builder</h2>
+      </div>
+      <p class="level-sub">Core Practice — Measure with tools, calculate perimeter, area & missing angles</p>
+    </div>
+    <div class="level-score-box">
+      <span class="score-label">Score</span>
+      <span class="score-line"><span class="live-lvl-score" id="score-l2">___</span> / 10</span>
+    </div>
+  </div>
+  <div class="questions-grid">
+  <div class="q-pair">
+    <article class="q-card theme-blue" id="card-q2-1" data-level="2" data-qid="q2-1">
+  <header class="q-head">
+    <span class="q-num">L2·Q1</span>
+    <span class="q-topic">Ruler</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-1" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Look carefully at where the crayon <b>starts and ends</b>. Find its exact length.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 132" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Crayon aligned on a centimeter ruler from 2 cm to 8.5 cm">
+  <defs>
+    <linearGradient id="crayon-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="50%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+    <linearGradient id="ruler-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+  </defs>
+  <!-- Alignment guides -->
+  <line x1="60.0" y1="40" x2="60.0" y2="74" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <line x1="177.0" y1="40" x2="177.0" y2="74" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <!-- Crayon -->
+  <rect x="60.0" y="34" width="103.0" height="20" rx="3" fill="url(#crayon-body)" stroke="#991b1b" stroke-width="1.6"/>
+  <polygon points="163.0,34 177.0,44 163.0,54" fill="#fca5a5" stroke="#991b1b" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="72.0" y="34" width="10" height="20" fill="#1e293b" opacity="0.22"/>
+  <rect x="151.0" y="34" width="8" height="20" fill="#1e293b" opacity="0.22"/>
+  <!-- Ruler -->
+  <rect x="14" y="74" width="232" height="40" rx="4" fill="url(#ruler-bg)" stroke="#b45309" stroke-width="1.8"/>
+  <line x1="24.0" y1="74" x2="24.0" y2="92" stroke="#1e293b" stroke-width="1.8"/><text x="24.0" y="106" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e293b">0</text><line x1="33.0" y1="74" x2="33.0" y2="85" stroke="#64748b" stroke-width="1.2"/><line x1="42.0" y1="74" x2="42.0" y2="92" stroke="#1e293b" stroke-width="1.8"/><text x="42.0" y="106" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e293b">1</text><line x1="51.0" y1="74" x2="51.0" y2="85" stroke="#64748b" stroke-width="1.2"/><line x1="60.0" y1="74" x2="60.0" y2="92" stroke="#1e293b" stroke-width="1.8"/><text x="60.0" y="106" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e293b">2</text><line x1="69.0" y1="74" x2="69.0" y2="85" stroke="#64748b" stroke-width="1.2"/><line x1="78.0" y1="74" x2="78.0" y2="92" stroke="#1e293b" stroke-width="1.8"/><text x="78.0" y="106" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e293b">3</text><line x1="87.0" y1="74" x2="87.0" y2="85" stroke="#64748b" stroke-width="1.2"/><line x1="96.0" y1="74" x2="96.0" y2="92" stroke="#1e293b" stroke-width="1.8"/><text x="96.0" y="106" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e293b">4</text><line x1="105.0" y1="74" x2="105.0" y2="85" stroke="#64748b" stroke-width="1.2"/><line x1="114.0" y1="74" x2="114.0" y2="92" stroke="#1e293b" stroke-width="1.8"/><text x="114.0" y="106" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e293b">5</text><line x1="123.0" y1="74" x2="123.0" y2="85" stroke="#64748b" stroke-width="1.2"/><line x1="132.0" y1="74" x2="132.0" y2="92" stroke="#1e293b" stroke-width="1.8"/><text x="132.0" y="106" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e293b">6</text><line x1="141.0" y1="74" x2="141.0" y2="85" stroke="#64748b" stroke-width="1.2"/><line x1="150.0" y1="74" x2="150.0" y2="92" stroke="#1e293b" stroke-width="1.8"/><text x="150.0" y="106" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e293b">7</text><line x1="159.0" y1="74" x2="159.0" y2="85" stroke="#64748b" stroke-width="1.2"/><line x1="168.0" y1="74" x2="168.0" y2="92" stroke="#1e293b" stroke-width="1.8"/><text x="168.0" y="106" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e293b">8</text><line x1="177.0" y1="74" x2="177.0" y2="85" stroke="#64748b" stroke-width="1.2"/><line x1="186.0" y1="74" x2="186.0" y2="92" stroke="#1e293b" stroke-width="1.8"/><text x="186.0" y="106" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e293b">9</text><line x1="195.0" y1="74" x2="195.0" y2="85" stroke="#64748b" stroke-width="1.2"/><line x1="204.0" y1="74" x2="204.0" y2="92" stroke="#1e293b" stroke-width="1.8"/><text x="204.0" y="106" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e293b">10</text>
+  <text x="239" y="106" text-anchor="end" font-size="9.5" font-weight="800" fill="#92400e">cm</text>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">Length =</span>
+                  <input type="text" class="blank-input" data-qid="q2-1" data-expected="6.5|6.5 cm" style="width:64px" autocomplete="off" aria-label="Ruler Length =">
+                  <span class="unit-lbl">cm</span>
+                </label></div></div>
+  <div class="q-solution" id="sol-q2-1">
+    <strong>Answer:</strong> 6.5 cm <span class="sol-sep">—</span> <span class="sol-exp">It starts at 2 cm and ends at 8.5 cm, so 8.5 − 2 = 6.5 cm.</span>
+  </div>
+</article>
+    <article class="q-card theme-blue" id="card-q2-2" data-level="2" data-qid="q2-2">
+  <header class="q-head">
+    <span class="q-num">L2·Q2</span>
+    <span class="q-topic">Protractor</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-2" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Read the protractor from 0° on the right. Find the measure and type of angle.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 148" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Protractor with ray pointing halfway between 110 and 120 degrees from the right baseline">
+  <defs>
+    <marker id="arr-q2-2" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 11 6 L 1 11 L 3.4 6 Z" fill="#dc2626"/></marker>
+    <linearGradient id="prot-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(219,234,254,0.72)"/>
+      <stop offset="100%" stop-color="rgba(239,246,255,0.52)"/>
+    </linearGradient>
+  </defs>
+  <path d="M 36 124 A 94 94 0 0 1 224 124 Z" fill="url(#prot-bg)" stroke="#2563eb" stroke-width="2"/>
+  <path d="M 74 124 A 56 56 0 0 1 186 124" fill="none" stroke="#93c5fd" stroke-width="1"/>
+  <line x1="224.0" y1="124.0" x2="215.0" y2="124.0" stroke="#334155" stroke-width="1.1"/><line x1="223.6" y1="115.8" x2="218.7" y2="116.2" stroke="#64748b" stroke-width="0.8"/><line x1="222.6" y1="107.7" x2="213.7" y2="109.2" stroke="#334155" stroke-width="1.1"/><line x1="220.8" y1="99.7" x2="216.0" y2="101.0" stroke="#64748b" stroke-width="0.8"/><line x1="218.3" y1="91.9" x2="209.9" y2="94.9" stroke="#334155" stroke-width="1.1"/><line x1="215.2" y1="84.3" x2="210.7" y2="86.4" stroke="#64748b" stroke-width="0.8"/><line x1="211.4" y1="77.0" x2="203.6" y2="81.5" stroke="#334155" stroke-width="1.1"/><line x1="207.0" y1="70.1" x2="202.9" y2="73.0" stroke="#64748b" stroke-width="0.8"/><line x1="202.0" y1="63.6" x2="195.1" y2="69.4" stroke="#334155" stroke-width="1.1"/><line x1="196.5" y1="57.5" x2="192.9" y2="61.1" stroke="#64748b" stroke-width="0.8"/><line x1="190.4" y1="52.0" x2="184.6" y2="58.9" stroke="#334155" stroke-width="1.1"/><line x1="183.9" y1="47.0" x2="181.0" y2="51.1" stroke="#64748b" stroke-width="0.8"/><line x1="177.0" y1="42.6" x2="172.5" y2="50.4" stroke="#334155" stroke-width="1.1"/><line x1="169.7" y1="38.8" x2="167.6" y2="43.3" stroke="#64748b" stroke-width="0.8"/><line x1="162.1" y1="35.7" x2="159.1" y2="44.1" stroke="#334155" stroke-width="1.1"/><line x1="154.3" y1="33.2" x2="153.0" y2="38.0" stroke="#64748b" stroke-width="0.8"/><line x1="146.3" y1="31.4" x2="144.8" y2="40.3" stroke="#334155" stroke-width="1.1"/><line x1="138.2" y1="30.4" x2="137.8" y2="35.3" stroke="#64748b" stroke-width="0.8"/><line x1="130.0" y1="30.0" x2="130.0" y2="39.0" stroke="#334155" stroke-width="1.1"/><line x1="121.8" y1="30.4" x2="122.2" y2="35.3" stroke="#64748b" stroke-width="0.8"/><line x1="113.7" y1="31.4" x2="115.2" y2="40.3" stroke="#334155" stroke-width="1.1"/><line x1="105.7" y1="33.2" x2="107.0" y2="38.0" stroke="#64748b" stroke-width="0.8"/><line x1="97.9" y1="35.7" x2="100.9" y2="44.1" stroke="#334155" stroke-width="1.1"/><line x1="90.3" y1="38.8" x2="92.4" y2="43.3" stroke="#64748b" stroke-width="0.8"/><line x1="83.0" y1="42.6" x2="87.5" y2="50.4" stroke="#334155" stroke-width="1.1"/><line x1="76.1" y1="47.0" x2="79.0" y2="51.1" stroke="#64748b" stroke-width="0.8"/><line x1="69.6" y1="52.0" x2="75.4" y2="58.9" stroke="#334155" stroke-width="1.1"/><line x1="63.5" y1="57.5" x2="67.1" y2="61.1" stroke="#64748b" stroke-width="0.8"/><line x1="58.0" y1="63.6" x2="64.9" y2="69.4" stroke="#334155" stroke-width="1.1"/><line x1="53.0" y1="70.1" x2="57.1" y2="73.0" stroke="#64748b" stroke-width="0.8"/><line x1="48.6" y1="77.0" x2="56.4" y2="81.5" stroke="#334155" stroke-width="1.1"/><line x1="44.8" y1="84.3" x2="49.3" y2="86.4" stroke="#64748b" stroke-width="0.8"/><line x1="41.7" y1="91.9" x2="50.1" y2="94.9" stroke="#334155" stroke-width="1.1"/><line x1="39.2" y1="99.7" x2="44.0" y2="101.0" stroke="#64748b" stroke-width="0.8"/><line x1="37.4" y1="107.7" x2="46.3" y2="109.2" stroke="#334155" stroke-width="1.1"/><line x1="36.4" y1="115.8" x2="41.3" y2="116.2" stroke="#64748b" stroke-width="0.8"/><line x1="36.0" y1="124.0" x2="45.0" y2="124.0" stroke="#334155" stroke-width="1.1"/>
+  <path d="M 130.0 124.0 L 166.0 124.0 A 36.0 36.0 0 0 0 114.8 91.4 Z" fill="rgba(239,68,68,0.20)"/>
+  <path d="M 166.0 124.0 A 36.0 36.0 0 0 0 114.8 91.4" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <line x1="130" y1="124" x2="227.0" y2="124.0" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-q2-2)"/>
+  <line x1="130" y1="124" x2="88.2" y2="34.3" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-q2-2)"/>
+  <text x="202.0" y="119.0" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e40af" paint-order="stroke" stroke="#eff6ff" stroke-width="3" stroke-linejoin="round">0</text><text x="192.4" y="91.0" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e40af" paint-order="stroke" stroke="#eff6ff" stroke-width="3" stroke-linejoin="round">30</text><text x="166.0" y="64.6" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e40af" paint-order="stroke" stroke="#eff6ff" stroke-width="3" stroke-linejoin="round">60</text><text x="130.0" y="55.0" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e40af" paint-order="stroke" stroke="#eff6ff" stroke-width="3" stroke-linejoin="round">90</text><text x="105.4" y="59.3" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1e40af" paint-order="stroke" stroke="#eff6ff" stroke-width="3" stroke-linejoin="round">110</text><text x="94.0" y="64.6" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1e40af" paint-order="stroke" stroke="#eff6ff" stroke-width="3" stroke-linejoin="round">120</text><text x="67.6" y="91.0" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e40af" paint-order="stroke" stroke="#eff6ff" stroke-width="3" stroke-linejoin="round">150</text><text x="58.0" y="119.0" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e40af" paint-order="stroke" stroke="#eff6ff" stroke-width="3" stroke-linejoin="round">180</text>
+  <circle cx="130" cy="124" r="4" fill="#991b1b" stroke="#ffffff" stroke-width="1.2"/>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">Measure:</span>
+                  <input type="text" class="blank-input" data-qid="q2-2" data-expected="115|115°" style="width:58px" autocomplete="off" aria-label="Protractor Measure:">
+                  <span class="unit-lbl">°</span>
+                </label><label class="blank-field">
+                  <span class="blank-lbl">Type:</span>
+                  <input type="text" class="blank-input" data-qid="q2-2" data-expected="obtuse|obtuse angle" style="width:86px" autocomplete="off" aria-label="Protractor Type:">
+                  
+                </label></div></div>
+  <div class="q-solution" id="sol-q2-2">
+    <strong>Answer:</strong> 115°, Obtuse <span class="sol-sep">—</span> <span class="sol-exp">The ray lands halfway between 110° and 120° = 115° (greater than 90° → obtuse).</span>
+  </div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-blue" id="card-q2-3" data-level="2" data-qid="q2-3">
+  <header class="q-head">
+    <span class="q-num">L2·Q3</span>
+    <span class="q-topic">Quadrilaterals</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-3" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">This shape has 4 equal sides, opposite sides parallel, and NO 90° corners. What is it?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 132" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Rhombus with four equal sides and opposite sides parallel">
+  <defs>
+    <linearGradient id="rhom-q2-3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ede9fe"/>
+      <stop offset="100%" stop-color="#ddd6fe"/>
+    </linearGradient>
+  </defs>
+  <polygon points="76.0,108.0 152.0,108.0 187.7,40.9 111.7,40.9" fill="url(#rhom-q2-3)" stroke="#7c3aed" stroke-width="2.8" stroke-linejoin="round"/>
+  <line x1="114.0" y1="104.0" x2="114.0" y2="112.0" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><line x1="166.3" y1="72.6" x2="173.4" y2="76.3" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><line x1="149.7" y1="44.9" x2="149.7" y2="36.9" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><line x1="97.4" y1="76.3" x2="90.3" y2="72.6" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><polyline points="93.4,113.5 100.6,108.0 93.4,102.5" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="129.1,46.4 136.3,40.9 129.1,35.4" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="87.8,96.5 86.4,88.4 79.0,91.8" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="89.7,92.8 88.4,84.7 80.9,88.1" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="163.8,96.5 162.4,88.4 155.0,91.8" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="165.7,92.8 164.4,84.7 156.9,88.1" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+  <div class="q-response"><div class="mcq-grid"><label class="mcq-opt" data-qid="q2-3" data-val="A">
+              <input type="radio" name="q2-3" value="A" data-correct="B">
+              <span class="opt-circle">A</span>
+              <span class="opt-text">Rectangle</span>
+            </label><label class="mcq-opt" data-qid="q2-3" data-val="B">
+              <input type="radio" name="q2-3" value="B" data-correct="B">
+              <span class="opt-circle">B</span>
+              <span class="opt-text">Rhombus</span>
+            </label><label class="mcq-opt" data-qid="q2-3" data-val="C">
+              <input type="radio" name="q2-3" value="C" data-correct="B">
+              <span class="opt-circle">C</span>
+              <span class="opt-text">Trapezoid</span>
+            </label><label class="mcq-opt" data-qid="q2-3" data-val="D">
+              <input type="radio" name="q2-3" value="D" data-correct="B">
+              <span class="opt-circle">D</span>
+              <span class="opt-text">Square</span>
+            </label></div></div>
+  <div class="q-solution" id="sol-q2-3">
+    <strong>Answer:</strong> B) Rhombus <span class="sol-sep">—</span> <span class="sol-exp">A rhombus has 4 equal sides like a square, but its angles don’t have to be 90°.</span>
+  </div>
+</article>
+    <article class="q-card theme-blue" id="card-q2-4" data-level="2" data-qid="q2-4">
+  <header class="q-head">
+    <span class="q-num">L2·Q4</span>
+    <span class="q-topic">Triangles & Perimeter</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-4" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Classify this triangle by its <b>sides</b>, then calculate its <b>perimeter</b>.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 144" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Isosceles triangle with sides 7 cm, 7 cm, and 4 cm">
+  <defs>
+    <linearGradient id="iso-q2-4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+  </defs>
+  <polygon points="103.0,118.0 157.0,118.0 130.0,27.4" fill="url(#iso-q2-4)" stroke="#d97706" stroke-width="2.8" stroke-linejoin="round"/>
+  <line x1="112.7" y1="71.6" x2="120.3" y2="73.9" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><line x1="139.7" y1="73.9" x2="147.3" y2="71.6" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="130" y="134" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">4 cm</text>
+  <text x="103" y="68" text-anchor="end" font-size="11.5" font-weight="800" fill="#92400e">7 cm</text>
+  <text x="157" y="68" text-anchor="start" font-size="11.5" font-weight="800" fill="#92400e">7 cm</text>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">Type:</span>
+                  <input type="text" class="blank-input" data-qid="q2-4" data-expected="isosceles|isosceles triangle" style="width:92px" autocomplete="off" aria-label="Triangles & Perimeter Type:">
+                  
+                </label><label class="blank-field">
+                  <span class="blank-lbl">Perimeter =</span>
+                  <input type="text" class="blank-input" data-qid="q2-4" data-expected="18" style="width:54px" autocomplete="off" aria-label="Triangles & Perimeter Perimeter =">
+                  <span class="unit-lbl">cm</span>
+                </label></div></div>
+  <div class="q-solution" id="sol-q2-4">
+    <strong>Answer:</strong> Isosceles, 18 cm <span class="sol-sep">—</span> <span class="sol-exp">Two equal sides (7 cm, 7 cm) → isosceles. Perimeter = 7 + 7 + 4 = 18 cm.</span>
+  </div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-blue" id="card-q2-5" data-level="2" data-qid="q2-5">
+  <header class="q-head">
+    <span class="q-num">L2·Q5</span>
+    <span class="q-topic">Circles</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-5" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Center is O and diameter AB = 14 cm. Find the <b>radius</b> and name segment <b>CD</b>.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 148" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Circle with center O, diameter AB of 14 cm, and chord CD">
+  <defs>
+    <radialGradient id="cir-q2-5" cx="40%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </radialGradient>
+  </defs>
+  <circle cx="130" cy="74" r="50" fill="url(#cir-q2-5)" stroke="#2563eb" stroke-width="2.8"/>
+  <!-- Diameter AB -->
+  <line x1="80" y1="74" x2="180" y2="74" stroke="#dc2626" stroke-width="3"/>
+  <!-- Chord CD -->
+  <line x1="88.6" y1="46.0" x2="171.4" y2="46.0" stroke="#059669" stroke-width="3"/>
+  <!-- Dots -->
+  <circle cx="130" cy="74" r="4.2" fill="#1e293b"/>
+  <circle cx="80" cy="74" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="180" cy="74" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="88.6" cy="46.0" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="171.4" cy="46.0" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+  <!-- Labels -->
+  <text x="130" y="89" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">O</text>
+  <text x="68" y="78" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">A</text>
+  <text x="192" y="78" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">B</text>
+  <text x="78.6" y="48.0" text-anchor="end" font-size="11.5" font-weight="800" fill="#047857">C</text>
+  <text x="181.4" y="48.0" text-anchor="start" font-size="11.5" font-weight="800" fill="#047857">D</text>
+  <text x="130" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">AB = 14 cm</text>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">Radius =</span>
+                  <input type="text" class="blank-input" data-qid="q2-5" data-expected="7" style="width:52px" autocomplete="off" aria-label="Circles Radius =">
+                  <span class="unit-lbl">cm</span>
+                </label><label class="blank-field">
+                  <span class="blank-lbl">CD is a:</span>
+                  <input type="text" class="blank-input" data-qid="q2-5" data-expected="chord" style="width:82px" autocomplete="off" aria-label="Circles CD is a:">
+                  
+                </label></div></div>
+  <div class="q-solution" id="sol-q2-5">
+    <strong>Answer:</strong> Radius = 7 cm, Chord <span class="sol-sep">—</span> <span class="sol-exp">Radius = diameter ÷ 2 = 14 ÷ 2 = 7 cm. CD connects two points without passing through O.</span>
+  </div>
+</article>
+    <article class="q-card theme-blue" id="card-q2-6" data-level="2" data-qid="q2-6">
+  <header class="q-head">
+    <span class="q-num">L2·Q6</span>
+    <span class="q-topic">Perimeter</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-6" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">A rectangular garden is 12 m long and 7 m wide. How much fencing goes all around it?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 132" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Rectangular garden 12 m by 7 m">
+  <defs>
+    <pattern id="grass-q2-6" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#ecfdf5"/>
+      <circle cx="3" cy="4" r="1" fill="#6ee7b7"/>
+      <circle cx="9" cy="9" r="1" fill="#34d399"/>
+    </pattern>
+  </defs>
+  <rect x="64" y="28" width="136" height="78" rx="3" fill="url(#grass-q2-6)" stroke="#059669" stroke-width="3.2"/>
+  <path d="M 64 40 L 76 40 L 76 28 M 200 40 L 188 40 L 188 28 M 64 94 L 76 94 L 76 106 M 200 94 L 188 94 L 188 106" fill="none" stroke="#047857" stroke-width="1.5"/>
+  <text x="132" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">12 m</text>
+  <text x="54" y="71" text-anchor="end" font-size="12" font-weight="800" fill="#065f46">7 m</text>
+  <text x="132" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">Garden</text>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">Perimeter =</span>
+                  <input type="text" class="blank-input" data-qid="q2-6" data-expected="38" style="width:60px" autocomplete="off" aria-label="Perimeter Perimeter =">
+                  <span class="unit-lbl">m</span>
+                </label></div></div>
+  <div class="q-solution" id="sol-q2-6">
+    <strong>Answer:</strong> 38 m <span class="sol-sep">—</span> <span class="sol-exp">P = 2 × (12 + 7) = 2 × 19 = 38 m.</span>
+  </div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-blue" id="card-q2-7" data-level="2" data-qid="q2-7">
+  <header class="q-head">
+    <span class="q-num">L2·Q7</span>
+    <span class="q-topic">Area</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-7" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">A tiled floor measures 9 ft by 6 ft. Find the total <b>area</b> inside.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 132" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tiled rectangular floor 9 ft wide by 6 ft tall showing exact 9 by 6 grid">
+  <defs>
+    <linearGradient id="tile-q2-7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+  <rect x="74" y="28" width="126" height="84" fill="url(#tile-q2-7)" stroke="#2563eb" stroke-width="2.6"/>
+  <line x1="88" y1="28" x2="88" y2="112" stroke="#93c5fd" stroke-width="1"/><line x1="102" y1="28" x2="102" y2="112" stroke="#93c5fd" stroke-width="1"/><line x1="116" y1="28" x2="116" y2="112" stroke="#93c5fd" stroke-width="1"/><line x1="130" y1="28" x2="130" y2="112" stroke="#93c5fd" stroke-width="1"/><line x1="144" y1="28" x2="144" y2="112" stroke="#93c5fd" stroke-width="1"/><line x1="158" y1="28" x2="158" y2="112" stroke="#93c5fd" stroke-width="1"/><line x1="172" y1="28" x2="172" y2="112" stroke="#93c5fd" stroke-width="1"/><line x1="186" y1="28" x2="186" y2="112" stroke="#93c5fd" stroke-width="1"/><line x1="74" y1="42" x2="200" y2="42" stroke="#93c5fd" stroke-width="1"/><line x1="74" y1="56" x2="200" y2="56" stroke="#93c5fd" stroke-width="1"/><line x1="74" y1="70" x2="200" y2="70" stroke="#93c5fd" stroke-width="1"/><line x1="74" y1="84" x2="200" y2="84" stroke="#93c5fd" stroke-width="1"/><line x1="74" y1="98" x2="200" y2="98" stroke="#93c5fd" stroke-width="1"/>
+  <text x="137.0" y="21" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">9 ft</text>
+  <text x="66" y="74.0" text-anchor="end" font-size="11.5" font-weight="800" fill="#1e3a8a">6 ft</text>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">Area =</span>
+                  <input type="text" class="blank-input" data-qid="q2-7" data-expected="54" style="width:60px" autocomplete="off" aria-label="Area Area =">
+                  <span class="unit-lbl">sq ft</span>
+                </label></div></div>
+  <div class="q-solution" id="sol-q2-7">
+    <strong>Answer:</strong> 54 sq ft <span class="sol-sep">—</span> <span class="sol-exp">Area = length × width = 9 × 6 = 54 square feet (54 unit tiles).</span>
+  </div>
+</article>
+    <article class="q-card theme-blue" id="card-q2-8" data-level="2" data-qid="q2-8">
+  <header class="q-head">
+    <span class="q-num">L2·Q8</span>
+    <span class="q-topic">Missing Angles</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-8" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Points A, O, and B form a straight line (180°). If ∠AOC = 65°, find ∠COB.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 136" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Straight line A O B with ray OC creating 65 degrees on the left and unknown angle on the right">
+  <defs>
+    <marker id="arr-q2-8" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 11 6 L 1 11 L 3.4 6 Z" fill="#1e293b"/></marker>
+    <marker id="arr-q2-8c" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 11 6 L 1 11 L 3.4 6 Z" fill="#2563eb"/></marker>
+  </defs>
+  <path d="M 130.0 102.0 L 117.3 74.8 A 30.0 30.0 0 0 0 100.0 102.0 Z" fill="rgba(245,158,11,0.28)"/>
+  <path d="M 117.3 74.8 A 30.0 30.0 0 0 0 100.0 102.0" fill="none" stroke="#d97706" stroke-width="2.2"/>
+  <path d="M 130.0 102.0 L 164.0 102.0 A 34.0 34.0 0 0 0 115.6 71.2 Z" fill="rgba(37,99,235,0.16)"/>
+  <path d="M 164.0 102.0 A 34.0 34.0 0 0 0 115.6 71.2" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <line x1="36" y1="102" x2="224" y2="102" stroke="#1e293b" stroke-width="3" marker-start="url(#arr-q2-8)" marker-end="url(#arr-q2-8)"/>
+  <line x1="130" y1="102" x2="97.9" y2="33.1" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-q2-8c)"/>
+  <circle cx="130" cy="102" r="4.5" fill="#1e293b"/>
+  <text x="48" y="120" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">A</text>
+  <text x="130" y="120" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">O</text>
+  <text x="212" y="120" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">B</text>
+  <text x="87.9" y="36.1" text-anchor="end" font-size="11.5" font-weight="800" fill="#1d4ed8">C</text>
+  <text x="87.2" y="80.3" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">65°</text>
+  <text x="154.7" y="66.2" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">?</text>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">∠COB =</span>
+                  <input type="text" class="blank-input" data-qid="q2-8" data-expected="115" style="width:60px" autocomplete="off" aria-label="Missing Angles ∠COB =">
+                  <span class="unit-lbl">°</span>
+                </label></div></div>
+  <div class="q-solution" id="sol-q2-8">
+    <strong>Answer:</strong> 115° <span class="sol-sep">—</span> <span class="sol-exp">Angles on a straight line add to 180°: 180° − 65° = 115°.</span>
+  </div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-blue" id="card-q2-9" data-level="2" data-qid="q2-9">
+  <header class="q-head">
+    <span class="q-num">L2·Q9</span>
+    <span class="q-topic">Triangle Angles</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-9" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">All angles inside a triangle add up to 180°. Find the missing angle <b><i>x</i></b>.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 144" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Triangle with angles 55 degrees, 75 degrees, and unknown angle x">
+  <defs>
+    <linearGradient id="tri-q2-9" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="100%" stop-color="#ede9fe"/>
+    </linearGradient>
+  </defs>
+  <polygon points="84.1,120.0 175.9,120.0 150.5,25.1" fill="url(#tri-q2-9)" stroke="#7c3aed" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M 106.1 120.0 A 22.0 22.0 0 0 0 96.7 102.0" fill="none" stroke="#059669" stroke-width="2"/>
+  <path d="M 170.2 98.7 A 22.0 22.0 0 0 0 153.9 120.0" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <path d="M 137.9 43.2 A 22.0 22.0 0 0 0 156.2 46.4" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <text x="117.1" y="113.0" text-anchor="middle" font-size="10.2" font-weight="800" fill="#047857" paint-order="stroke" stroke="#f5f3ff" stroke-width="3">55°</text>
+  <text x="144.9" y="113.0" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1d4ed8" paint-order="stroke" stroke="#f5f3ff" stroke-width="3">75°</text>
+  <text x="147.5" y="62.1" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626" paint-order="stroke" stroke="#f5f3ff" stroke-width="3">x°</text>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">x =</span>
+                  <input type="text" class="blank-input" data-qid="q2-9" data-expected="50" style="width:60px" autocomplete="off" aria-label="Triangle Angles x =">
+                  <span class="unit-lbl">°</span>
+                </label></div></div>
+  <div class="q-solution" id="sol-q2-9">
+    <strong>Answer:</strong> 50° <span class="sol-sep">—</span> <span class="sol-exp">55° + 75° = 130°. Then 180° − 130° = 50°.</span>
+  </div>
+</article>
+    <article class="q-card theme-blue" id="card-q2-10" data-level="2" data-qid="q2-10">
+  <header class="q-head">
+    <span class="q-num">L2·Q10</span>
+    <span class="q-topic">3D Attributes</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q2-10" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Count the <b>faces</b>, <b>edges</b>, and <b>vertices</b> of this rectangular prism.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 140" preserveAspectRatio="xMidYMid meet" role="img" aria-label="3D rectangular prism showing faces, edges, and vertices">
+  <defs>
+    <linearGradient id="rp-front" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+    <linearGradient id="rp-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#bfdbfe"/>
+    </linearGradient>
+    <linearGradient id="rp-side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+  <!-- Hidden back edges -->
+  <line x1="100" y1="36" x2="100" y2="92" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="68" y1="114" x2="100" y2="92" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="100" y1="92" x2="194" y2="92" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Visible faces -->
+  <polygon points="68,114 162,114 162,58 68,58" fill="url(#rp-front)" fill-opacity="0.78" stroke="#1d4ed8" stroke-width="2.4" stroke-linejoin="round"/>
+  <polygon points="68,58 100,36 194,36 162,58" fill="url(#rp-top)" fill-opacity="0.82" stroke="#1d4ed8" stroke-width="2.4" stroke-linejoin="round"/>
+  <polygon points="162,58 194,36 194,92 162,114" fill="url(#rp-side)" fill-opacity="0.82" stroke="#1d4ed8" stroke-width="2.4" stroke-linejoin="round"/>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">Faces:</span>
+                  <input type="text" class="blank-input" data-qid="q2-10" data-expected="6" style="width:44px" autocomplete="off" aria-label="3D Attributes Faces:">
+                  
+                </label><label class="blank-field">
+                  <span class="blank-lbl">Edges:</span>
+                  <input type="text" class="blank-input" data-qid="q2-10" data-expected="12" style="width:44px" autocomplete="off" aria-label="3D Attributes Edges:">
+                  
+                </label><label class="blank-field">
+                  <span class="blank-lbl">Vertices:</span>
+                  <input type="text" class="blank-input" data-qid="q2-10" data-expected="8" style="width:44px" autocomplete="off" aria-label="3D Attributes Vertices:">
+                  
+                </label></div></div>
+  <div class="q-solution" id="sol-q2-10">
+    <strong>Answer:</strong> 6 faces, 12 edges, 8 vertices <span class="sol-sep">—</span> <span class="sol-exp">Like a cereal box: 6 flat rectangles, 12 straight edges, 8 corners. (F+V−E = 2)</span>
+  </div>
+</article>
+  </div>
+  </div>
+</section>
+<section class="level-section theme-purple" id="level-3" data-level="3">
+  <div class="level-banner">
+    <div class="level-banner-left">
+      <div class="level-badge">
+        <span class="level-stars">★★★</span>
+        <h2>Level 3: Master</h2>
+      </div>
+      <p class="level-sub">Challenge & Reasoning — Multi-step shapes, angles, algebra-light & 3D nets</p>
+    </div>
+    <div class="level-score-box">
+      <span class="score-label">Score</span>
+      <span class="score-line"><span class="live-lvl-score" id="score-l3">___</span> / 10</span>
+    </div>
+  </div>
+  <div class="questions-grid">
+  <div class="q-pair">
+    <article class="q-card theme-purple" id="card-q3-1" data-level="3" data-qid="q3-1">
+  <header class="q-head">
+    <span class="q-num">L3·Q1</span>
+    <span class="q-topic">Composite Shape</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-1" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Find the <b>perimeter</b> and <b>area</b> of this L-shaped playground. First find the two <b>?</b> sides!</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 156" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Composite L-shape with bottom 10 m, left 8 m, top 4 m, and right 3 m">
+  <defs>
+    <linearGradient id="lsh-q3-1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ede9fe"/>
+      <stop offset="100%" stop-color="#ddd6fe"/>
+    </linearGradient>
+  </defs>
+  <polygon points="66.0,26.0 118.0,26.0 118.0,91.0 196.0,91.0 196.0,130.0 66.0,130.0" fill="url(#lsh-q3-1)" stroke="#7c3aed" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Optional split guide hint -->
+  <line x1="118" y1="91" x2="118" y2="130" stroke="#a78bfa" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="92" y="19" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">4 m</text>
+  <text x="58" y="82" text-anchor="end" font-size="11" font-weight="800" fill="#5b21b6">8 m</text>
+  <text x="131" y="146" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">10 m</text>
+  <text x="204" y="114.5" text-anchor="start" font-size="11" font-weight="800" fill="#5b21b6">3 m</text>
+  <text x="125" y="59.800000000000004" text-anchor="start" font-size="10.5" font-weight="800" fill="#b91c1c">?</text>
+  <text x="157" y="85" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b91c1c">?</text>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">Perimeter =</span>
+                  <input type="text" class="blank-input" data-qid="q3-1" data-expected="36" style="width:54px" autocomplete="off" aria-label="Composite Shape Perimeter =">
+                  <span class="unit-lbl">m</span>
+                </label><label class="blank-field">
+                  <span class="blank-lbl">Area =</span>
+                  <input type="text" class="blank-input" data-qid="q3-1" data-expected="50" style="width:54px" autocomplete="off" aria-label="Composite Shape Area =">
+                  <span class="unit-lbl">m²</span>
+                </label></div></div>
+  <div class="q-solution" id="sol-q3-1">
+    <strong>Answer:</strong> P = 36 m, A = 50 m² <span class="sol-sep">—</span> <span class="sol-exp">Missing sides: 8−3 = 5 m and 10−4 = 6 m. P = 10+8+4+5+6+3 = 36 m; A = (4×8)+(6×3) = 32+18 = 50 m².</span>
+  </div>
+</article>
+    <article class="q-card theme-purple" id="card-q3-2" data-level="3" data-qid="q3-2">
+  <header class="q-head">
+    <span class="q-num">L3·Q2</span>
+    <span class="q-topic">Reverse Perimeter</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-2" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">This rectangle has a perimeter of 46 cm and length 15 cm. Find width <b><i>w</i></b> and its <b>area</b>.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 132" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Rectangle with length 15 cm, unknown width w, and perimeter 46 cm">
+  <defs>
+    <linearGradient id="rect-q3-2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#bfdbfe"/>
+    </linearGradient>
+  </defs>
+  <rect x="58" y="30" width="144" height="72" rx="3" fill="url(#rect-q3-2)" stroke="#2563eb" stroke-width="2.8"/>
+  <path d="M 58 41 L 69 41 L 69 30 M 202 41 L 191 41 L 191 30 M 58 91 L 69 91 L 69 102 M 202 91 L 191 91 L 191 102" fill="none" stroke="#1e40af" stroke-width="1.4"/>
+  <rect x="89" y="54" width="82" height="24" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="130" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">P = 46 cm</text>
+  <text x="130" y="119" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">15 cm</text>
+  <text x="210" y="70" text-anchor="start" font-size="11.5" font-weight="800" fill="#dc2626">w = ?</text>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">w =</span>
+                  <input type="text" class="blank-input" data-qid="q3-2" data-expected="8" style="width:50px" autocomplete="off" aria-label="Reverse Perimeter w =">
+                  <span class="unit-lbl">cm</span>
+                </label><label class="blank-field">
+                  <span class="blank-lbl">Area =</span>
+                  <input type="text" class="blank-input" data-qid="q3-2" data-expected="120" style="width:58px" autocomplete="off" aria-label="Reverse Perimeter Area =">
+                  <span class="unit-lbl">cm²</span>
+                </label></div></div>
+  <div class="q-solution" id="sol-q3-2">
+    <strong>Answer:</strong> w = 8 cm, Area = 120 cm² <span class="sol-sep">—</span> <span class="sol-exp">Half perimeter = 46÷2 = 23 cm. Width w = 23−15 = 8 cm. Area = 15×8 = 120 cm².</span>
+  </div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-purple" id="card-q3-3" data-level="3" data-qid="q3-3">
+  <header class="q-head">
+    <span class="q-num">L3·Q3</span>
+    <span class="q-topic">Split Right Angle</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-3" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">∠PQR is a right angle (90°) split into 35°, <i>x</i>°, and 28°. Find <b><i>x</i></b>.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 144" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Right angle PQR split into 35 degrees, x degrees, and 28 degrees">
+  <defs>
+    <marker id="arr-q3-3" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 11 6 L 1 11 L 3.4 6 Z" fill="#1e293b"/></marker>
+    <marker id="arr-q3-3p" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 11 6 L 1 11 L 3.4 6 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <path d="M 86 100 L 104 100 L 104 118" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="1.8"/>
+  <path d="M 86.0 118.0 L 128.0 118.0 A 42.0 42.0 0 0 0 120.4 93.9 Z" fill="rgba(16,185,129,0.20)"/>
+  <path d="M 86.0 118.0 L 120.4 93.9 A 42.0 42.0 0 0 0 105.7 80.9 Z" fill="rgba(239,68,68,0.18)"/>
+  <path d="M 86.0 118.0 L 105.7 80.9 A 42.0 42.0 0 0 0 86.0 76.0 Z" fill="rgba(37,99,235,0.18)"/>
+  <line x1="86" y1="118" x2="86.0" y2="26.0" stroke="#1e293b" stroke-width="2.8" marker-end="url(#arr-q3-3)"/>
+  <line x1="86" y1="118" x2="178.0" y2="118.0" stroke="#1e293b" stroke-width="2.8" marker-end="url(#arr-q3-3)"/>
+  <line x1="86" y1="118" x2="129.2" y2="36.8" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arr-q3-3p)"/>
+  <line x1="86" y1="118" x2="161.4" y2="65.2" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arr-q3-3p)"/>
+  <circle cx="86" cy="118" r="4" fill="#1e293b"/>
+  <text x="76" y="32.0" text-anchor="end" font-size="10.5" font-weight="800" fill="#1e293b">P</text>
+  <text x="76" y="123" text-anchor="end" font-size="10.5" font-weight="800" fill="#1e293b">Q</text>
+  <text x="188.0" y="122" text-anchor="start" font-size="10.5" font-weight="800" fill="#1e293b">R</text>
+  <text x="147.1" y="103.4" font-size="10.5" font-weight="800" fill="#047857" paint-order="stroke" stroke="#ffffff" stroke-width="3">35°</text>
+  <text x="126.8" y="75.1" font-size="11.5" font-weight="800" fill="#b91c1c" paint-order="stroke" stroke="#ffffff" stroke-width="3">x°</text>
+  <text x="99.4" y="50.1" font-size="10.5" font-weight="800" fill="#1d4ed8" paint-order="stroke" stroke="#ffffff" stroke-width="3">28°</text>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">x =</span>
+                  <input type="text" class="blank-input" data-qid="q3-3" data-expected="27" style="width:60px" autocomplete="off" aria-label="Split Right Angle x =">
+                  <span class="unit-lbl">°</span>
+                </label></div></div>
+  <div class="q-solution" id="sol-q3-3">
+    <strong>Answer:</strong> 27° <span class="sol-sep">—</span> <span class="sol-exp">35° + 28° = 63°. Then 90° − 63° = 27°.</span>
+  </div>
+</article>
+    <article class="q-card theme-purple" id="card-q3-4" data-level="3" data-qid="q3-4">
+  <header class="q-head">
+    <span class="q-num">L3·Q4</span>
+    <span class="q-topic">Transversal</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-4" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Lines <i>p</i> and <i>q</i> are parallel, crossed by line <i>t</i>. Using the 62° angle, find <b><i>a</i></b> and <b><i>b</i></b>.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 144" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Parallel lines p and q crossed by transversal t with given angle 62 degrees, unknown adjacent angle a, and corresponding angle b">
+  <defs>
+    <marker id="arr-q3-4b" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 11 6 L 1 11 L 3.4 6 Z" fill="#2563eb"/></marker>
+    <marker id="arr-q3-4r" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 11 6 L 1 11 L 3.4 6 Z" fill="#dc2626"/></marker>
+  </defs>
+  <!-- Angle arcs -->
+  <path d="M 144.0 52.0 L 164.0 52.0 A 20.0 20.0 0 0 0 153.4 34.3 Z" fill="rgba(245,158,11,0.32)"/>
+  <path d="M 144.0 52.0 L 153.4 34.3 A 20.0 20.0 0 0 0 124.0 52.0 Z" fill="rgba(124,58,237,0.22)"/>
+  <path d="M 119.5 98.0 L 139.5 98.0 A 20.0 20.0 0 0 0 128.9 80.3 Z" fill="rgba(16,185,129,0.28)"/>
+  <!-- Lines -->
+  <line x1="36" y1="52" x2="224" y2="52" stroke="#2563eb" stroke-width="2.6" marker-start="url(#arr-q3-4b)" marker-end="url(#arr-q3-4b)"/>
+  <line x1="36" y1="98" x2="224" y2="98" stroke="#2563eb" stroke-width="2.6" marker-start="url(#arr-q3-4b)" marker-end="url(#arr-q3-4b)"/>
+  <line x1="106.8" y1="122.0" x2="160.0" y2="22.0" stroke="#dc2626" stroke-width="2.6" marker-start="url(#arr-q3-4r)" marker-end="url(#arr-q3-4r)"/>
+  <polyline points="59.9,57.5 67.1,52.0 59.9,46.5" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="59.9,103.5 67.1,98.0 59.9,92.5" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="230" y="56" font-size="11.5" font-weight="800" font-style="italic" fill="#1d4ed8">p</text>
+  <text x="230" y="102" font-size="11.5" font-weight="800" font-style="italic" fill="#1d4ed8">q</text>
+  <text x="167.0" y="26.0" font-size="11.5" font-weight="800" font-style="italic" fill="#b91c1c">t</text>
+  <text x="167" y="45" font-size="10.5" font-weight="800" fill="#b45309">62°</text>
+  <text x="120" y="44" font-size="11.5" font-weight="800" fill="#5b21b6">a</text>
+  <text x="141.5" y="91" font-size="11.5" font-weight="800" fill="#047857">b</text>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">a =</span>
+                  <input type="text" class="blank-input" data-qid="q3-4" data-expected="118" style="width:54px" autocomplete="off" aria-label="Transversal a =">
+                  <span class="unit-lbl">°</span>
+                </label><label class="blank-field">
+                  <span class="blank-lbl">b =</span>
+                  <input type="text" class="blank-input" data-qid="q3-4" data-expected="62" style="width:54px" autocomplete="off" aria-label="Transversal b =">
+                  <span class="unit-lbl">°</span>
+                </label></div></div>
+  <div class="q-solution" id="sol-q3-4">
+    <strong>Answer:</strong> a = 118°, b = 62° <span class="sol-sep">—</span> <span class="sol-exp">a + 62° = 180° (straight line) → a = 118°. b matches 62° (corresponding angle).</span>
+  </div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-purple" id="card-q3-5" data-level="3" data-qid="q3-5">
+  <header class="q-head">
+    <span class="q-num">L3·Q5</span>
+    <span class="q-topic">Isosceles Angles</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-5" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">This isosceles triangle has a top angle of 40° and two <b>equal</b> base angles (<i>y</i>°). Find <b><i>y</i></b>.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 144" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Isosceles triangle with top vertex angle 40 degrees and two equal base angles y degrees">
+  <defs>
+    <linearGradient id="iso-q3-5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef2f2"/>
+      <stop offset="100%" stop-color="#fecaca"/>
+    </linearGradient>
+  </defs>
+  <polygon points="94.3,122.0 165.7,122.0 130.0,24.0" fill="url(#iso-q3-5)" stroke="#dc2626" stroke-width="2.8" stroke-linejoin="round"/>
+  <line x1="107.6" y1="74.0" x2="115.1" y2="76.7" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><line x1="109.3" y1="69.3" x2="116.8" y2="72.0" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><line x1="144.9" y1="76.7" x2="152.4" y2="74.0" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><line x1="143.2" y1="72.0" x2="150.7" y2="69.3" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M 121.8 46.6 A 24.0 24.0 0 0 0 138.2 46.6" fill="none" stroke="#991b1b" stroke-width="1.8"/>
+  <path d="M 112.3 122.0 A 18.0 18.0 0 0 0 100.5 105.1" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+  <path d="M 159.5 105.1 A 18.0 18.0 0 0 0 147.7 122.0" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="130" y="66" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b" paint-order="stroke" stroke="#fef2f2" stroke-width="3">40°</text>
+  <text x="117.3" y="115.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8" paint-order="stroke" stroke="#fecaca" stroke-width="3">y°</text>
+  <text x="142.7" y="115.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8" paint-order="stroke" stroke="#fecaca" stroke-width="3">y°</text>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">y =</span>
+                  <input type="text" class="blank-input" data-qid="q3-5" data-expected="70" style="width:60px" autocomplete="off" aria-label="Isosceles Angles y =">
+                  <span class="unit-lbl">°</span>
+                </label></div></div>
+  <div class="q-solution" id="sol-q3-5">
+    <strong>Answer:</strong> 70° <span class="sol-sep">—</span> <span class="sol-exp">180° − 40° = 140°. Split equally: 140° ÷ 2 = 70°.</span>
+  </div>
+</article>
+    <article class="q-card theme-purple" id="card-q3-6" data-level="3" data-qid="q3-6">
+  <header class="q-head">
+    <span class="q-num">L3·Q6</span>
+    <span class="q-topic">Circle in Square</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-6" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">A circle with radius 5 cm fits tightly inside a square. Find the <b>square’s</b> perimeter and area.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 144" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Circle of radius 5 cm tightly inscribed inside a square">
+  <defs>
+    <radialGradient id="in-cir" cx="40%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#f0fdfa"/>
+      <stop offset="100%" stop-color="#99f6e4"/>
+    </radialGradient>
+  </defs>
+  <rect x="82" y="24" width="96" height="96" fill="#fffbeb" stroke="#d97706" stroke-width="3"/>
+  <circle cx="130" cy="72" r="48" fill="url(#in-cir)" stroke="#0d9488" stroke-width="2.6"/>
+  <line x1="130" y1="72" x2="178" y2="72" stroke="#dc2626" stroke-width="2.6"/>
+  <circle cx="130" cy="72" r="3.8" fill="#1e293b"/>
+  <text x="154.0" y="66" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b91c1c">r = 5 cm</text>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">Perimeter =</span>
+                  <input type="text" class="blank-input" data-qid="q3-6" data-expected="40" style="width:54px" autocomplete="off" aria-label="Circle in Square Perimeter =">
+                  <span class="unit-lbl">cm</span>
+                </label><label class="blank-field">
+                  <span class="blank-lbl">Area =</span>
+                  <input type="text" class="blank-input" data-qid="q3-6" data-expected="100" style="width:56px" autocomplete="off" aria-label="Circle in Square Area =">
+                  <span class="unit-lbl">cm²</span>
+                </label></div></div>
+  <div class="q-solution" id="sol-q3-6">
+    <strong>Answer:</strong> P = 40 cm, A = 100 cm² <span class="sol-sep">—</span> <span class="sol-exp">Diameter = 2×5 = 10 cm = square side. P = 4×10 = 40 cm; A = 10×10 = 100 cm².</span>
+  </div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-purple" id="card-q3-7" data-level="3" data-qid="q3-7">
+  <header class="q-head">
+    <span class="q-num">L3·Q7</span>
+    <span class="q-topic">Shaded Frame</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-7" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">A 6 cm × 4 cm photo sits inside a 10 cm × 7 cm frame. Find the <b>shaded frame area</b>.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 148" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Rectangular shaded frame 10 cm by 7 cm with inner photo cutout 6 cm by 4 cm">
+  <defs>
+    <pattern id="hatch-q3-7" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#ede9fe"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#c4b5fd" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+  <rect x="65.0" y="28.5" width="130" height="91" fill="url(#hatch-q3-7)" stroke="#7c3aed" stroke-width="2.8"/>
+  <rect x="91.0" y="48.0" width="78" height="52" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="130" y="21.5" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">10 cm</text>
+  <text x="58.0" y="78" text-anchor="end" font-size="11" font-weight="800" fill="#5b21b6">7 cm</text>
+  <text x="130" y="71" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">Photo</text>
+  <text x="130" y="85" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">6 cm × 4 cm</text>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">Shaded area =</span>
+                  <input type="text" class="blank-input" data-qid="q3-7" data-expected="46" style="width:60px" autocomplete="off" aria-label="Shaded Frame Shaded area =">
+                  <span class="unit-lbl">cm²</span>
+                </label></div></div>
+  <div class="q-solution" id="sol-q3-7">
+    <strong>Answer:</strong> 46 cm² <span class="sol-sep">—</span> <span class="sol-exp">Outer area (10×7 = 70) − inner photo (6×4 = 24) = 46 cm².</span>
+  </div>
+</article>
+    <article class="q-card theme-purple" id="card-q3-8" data-level="3" data-qid="q3-8">
+  <header class="q-head">
+    <span class="q-num">L3·Q8</span>
+    <span class="q-topic">Regular Polygons</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-8" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">This regular pentagon has 5 equal sides and perimeter 45 cm. Find symmetry lines &amp; 1 side.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 144" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Regular pentagon with 5 equal sides and perimeter 45 cm">
+  <defs>
+    <linearGradient id="pent-q3-8" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dcfce7"/>
+      <stop offset="100%" stop-color="#a7f3d0"/>
+    </linearGradient>
+  </defs>
+  <polygon points="130.0,26.0 175.7,59.2 158.2,112.8 101.8,112.8 84.3,59.2" fill="url(#pent-q3-8)" stroke="#059669" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="154.9" y1="39.8" x2="150.8" y2="45.4" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><line x1="170.3" y1="87.1" x2="163.6" y2="84.9" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><line x1="130.0" y1="116.3" x2="130.0" y2="109.3" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><line x1="89.7" y1="87.1" x2="96.4" y2="84.9" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><line x1="105.1" y1="39.8" x2="109.2" y2="45.4" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="92" y="64" width="76" height="22" rx="11" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+  <text x="130" y="79" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">P = 45 cm</text>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">Symmetry:</span>
+                  <input type="text" class="blank-input" data-qid="q3-8" data-expected="5" style="width:48px" autocomplete="off" aria-label="Regular Polygons Symmetry:">
+                  
+                </label><label class="blank-field">
+                  <span class="blank-lbl">One side =</span>
+                  <input type="text" class="blank-input" data-qid="q3-8" data-expected="9" style="width:50px" autocomplete="off" aria-label="Regular Polygons One side =">
+                  <span class="unit-lbl">cm</span>
+                </label></div></div>
+  <div class="q-solution" id="sol-q3-8">
+    <strong>Answer:</strong> 5 lines, 9 cm per side <span class="sol-sep">—</span> <span class="sol-exp">A regular 5-gon has 5 lines of symmetry. Side = 45 ÷ 5 = 9 cm.</span>
+  </div>
+</article>
+  </div>
+  <div class="q-pair">
+    <article class="q-card theme-purple" id="card-q3-9" data-level="3" data-qid="q3-9">
+  <header class="q-head">
+    <span class="q-num">L3·Q9</span>
+    <span class="q-topic">Word Problem</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-9" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">Maya covers an 8 m × 8 m patio with grass ($5/m²) and adds a wood border ($4/m). Find the costs.</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 140" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Square patio 8 m by 8 m with turf grass inside and wooden border">
+  <defs>
+    <pattern id="turf-q3-9" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#d1fae5"/>
+      <path d="M 2 8 L 4 3 M 7 9 L 8 4" stroke="#10b981" stroke-width="1.2" stroke-linecap="round"/>
+    </pattern>
+  </defs>
+  <rect x="52" y="28" width="82" height="82" rx="2" fill="url(#turf-q3-9)" stroke="#92400e" stroke-width="5"/>
+  <text x="93" y="126" text-anchor="middle" font-size="11.5" font-weight="800" fill="#78350f">8 m</text>
+  <text x="43" y="73" text-anchor="end" font-size="11.5" font-weight="800" fill="#78350f">8 m</text>
+  <text x="93" y="73" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">Patio</text>
+  <!-- Price tags -->
+  <rect x="150" y="34" width="90" height="30" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="195" y="47" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">Grass</text>
+  <text x="195" y="59" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">$5 per m²</text>
+  <rect x="150" y="74" width="90" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <text x="195" y="87" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">Border</text>
+  <text x="195" y="99" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">$4 per m</text>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">Grass: $</span>
+                  <input type="text" class="blank-input" data-qid="q3-9" data-expected="320" style="width:50px" autocomplete="off" aria-label="Word Problem Grass: $">
+                  
+                </label><label class="blank-field">
+                  <span class="blank-lbl">Border: $</span>
+                  <input type="text" class="blank-input" data-qid="q3-9" data-expected="128" style="width:50px" autocomplete="off" aria-label="Word Problem Border: $">
+                  
+                </label><label class="blank-field">
+                  <span class="blank-lbl">Total: $</span>
+                  <input type="text" class="blank-input" data-qid="q3-9" data-expected="448" style="width:54px" autocomplete="off" aria-label="Word Problem Total: $">
+                  
+                </label></div></div>
+  <div class="q-solution" id="sol-q3-9">
+    <strong>Answer:</strong> Grass $320, Border $128, Total $448 <span class="sol-sep">—</span> <span class="sol-exp">A = 64 m² × $5 = $320. P = 32 m × $4 = $128. Total = $320 + $128 = $448.</span>
+  </div>
+</article>
+    <article class="q-card theme-purple" id="card-q3-10" data-level="3" data-qid="q3-10">
+  <header class="q-head">
+    <span class="q-num">L3·Q10</span>
+    <span class="q-topic">3D Nets</span>
+    <button type="button" class="q-peek-btn no-print" data-peek="q3-10" title="Show/hide answer">Answer</button>
+  </header>
+  <p class="q-prompt">When folded along the dashed lines, what <b>3D shape</b> does this net make? Which letter is <b>opposite C</b>?</p>
+  <div class="q-diagram"><svg viewBox="0 0 260 156" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cross-shaped cube net with squares labeled A, B, C, D, E, and F">
+  <defs></defs>
+  <rect x="116" y="22" width="28" height="28" fill="#dbeafe" stroke="#334155" stroke-width="2"/><text x="130.0" y="41.0" text-anchor="middle" font-size="13" font-weight="900" fill="#1d4ed8">A</text><rect x="88" y="50" width="28" height="28" fill="#fce7f3" stroke="#334155" stroke-width="2"/><text x="102.0" y="69.0" text-anchor="middle" font-size="13" font-weight="900" fill="#be185d">B</text><rect x="116" y="50" width="28" height="28" fill="#fef3c7" stroke="#334155" stroke-width="2"/><text x="130.0" y="69.0" text-anchor="middle" font-size="13" font-weight="900" fill="#b45309">C</text><rect x="144" y="50" width="28" height="28" fill="#dcfce7" stroke="#334155" stroke-width="2"/><text x="158.0" y="69.0" text-anchor="middle" font-size="13" font-weight="900" fill="#047857">D</text><rect x="116" y="78" width="28" height="28" fill="#ede9fe" stroke="#334155" stroke-width="2"/><text x="130.0" y="97.0" text-anchor="middle" font-size="13" font-weight="900" fill="#6d28d9">E</text><rect x="116" y="106" width="28" height="28" fill="#fee2e2" stroke="#334155" stroke-width="2"/><text x="130.0" y="125.0" text-anchor="middle" font-size="13" font-weight="900" fill="#b91c1c">F</text>
+  <line x1="116" y1="50" x2="144" y2="50" stroke="#475569" stroke-width="1.6" stroke-dasharray="3 2"/><line x1="116" y1="78" x2="144" y2="78" stroke="#475569" stroke-width="1.6" stroke-dasharray="3 2"/><line x1="116" y1="106" x2="144" y2="106" stroke="#475569" stroke-width="1.6" stroke-dasharray="3 2"/><line x1="116" y1="50" x2="116" y2="78" stroke="#475569" stroke-width="1.6" stroke-dasharray="3 2"/><line x1="144" y1="50" x2="144" y2="78" stroke="#475569" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <text x="198" y="106" text-anchor="start" font-size="9.5" font-weight="700" fill="#64748b">Fold on</text>
+  <text x="198" y="118" text-anchor="start" font-size="9.5" font-weight="700" fill="#64748b">the edges!</text>
+</svg></div>
+  <div class="q-response"><div class="blank-row"><label class="blank-field">
+                  <span class="blank-lbl">3D Shape:</span>
+                  <input type="text" class="blank-input" data-qid="q3-10" data-expected="cube" style="width:72px" autocomplete="off" aria-label="3D Nets 3D Shape:">
+                  
+                </label><label class="blank-field">
+                  <span class="blank-lbl">Opposite C:</span>
+                  <input type="text" class="blank-input" data-qid="q3-10" data-expected="f" style="width:44px" autocomplete="off" aria-label="3D Nets Opposite C:">
+                  
+                </label></div></div>
+  <div class="q-solution" id="sol-q3-10">
+    <strong>Answer:</strong> Cube, Opposite C is F <span class="sol-sep">—</span> <span class="sol-exp">Keep C on the bottom: A=back, B=left, D=right, E=front, and F folds over the top opposite C.</span>
+  </div>
+</article>
+  </div>
+  </div>
+</section>
+
+    <!-- Detachable Answer Key -->
+    <section class="answer-key-section" id="answer-key">
+  <div class="ak-header">
+    <h2>Answer Key &amp; Quick Explanations</h2>
+    <p>Tear or print this page separately for self-checking, parents, or teachers (30 questions total).</p>
+  </div>
+  <div class="ak-grid">
+    <div class="ak-block theme-green">
+          <h3 class="ak-title"><span class="ak-title-text">Level 1: Explorer</span><span class="ak-stars">★☆☆</span></h3>
+          <table class="ak-table">
+            <thead>
+              <tr><th>#</th><th>Topic</th><th>Answer</th><th>Quick Working / Why</th></tr>
+            </thead>
+            <tbody><tr>
+              <td class="ak-q">Q1</td>
+              <td class="ak-topic">Lines & Rays</td>
+              <td class="ak-ans">A) Ray</td>
+              <td class="ak-exp">It has one fixed endpoint (B) and goes forever in one direction past A.</td>
+            </tr><tr>
+              <td class="ak-q">Q2</td>
+              <td class="ak-topic">Lines & Rays</td>
+              <td class="ak-ans">B) Line Segment PQ</td>
+              <td class="ak-exp">Two endpoints mean it has a fixed start, end, and measurable length.</td>
+            </tr><tr>
+              <td class="ak-q">Q3</td>
+              <td class="ak-topic">Pairs of Lines</td>
+              <td class="ak-ans">C) Parallel lines</td>
+              <td class="ak-exp">Parallel lines run in the same direction (shown by matching chevrons) and never meet.</td>
+            </tr><tr>
+              <td class="ak-q">Q4</td>
+              <td class="ak-topic">Pairs of Lines</td>
+              <td class="ak-ans">D) Perpendicular lines</td>
+              <td class="ak-exp">Lines that intersect at a right angle (90°) are called perpendicular.</td>
+            </tr><tr>
+              <td class="ak-q">Q5</td>
+              <td class="ak-topic">Angles</td>
+              <td class="ak-ans">A) Acute angle</td>
+              <td class="ak-exp">Any angle smaller than 90° is an acute angle.</td>
+            </tr><tr>
+              <td class="ak-q">Q6</td>
+              <td class="ak-topic">Angles</td>
+              <td class="ak-ans">D) Obtuse angle</td>
+              <td class="ak-exp">An angle greater than 90° and less than 180° is obtuse.</td>
+            </tr><tr>
+              <td class="ak-q">Q7</td>
+              <td class="ak-topic">2D Polygons</td>
+              <td class="ak-ans">6 sides, 6 vertices, Hexagon</td>
+              <td class="ak-exp">A 6-sided polygon with 6 corners (vertices) is a hexagon.</td>
+            </tr><tr>
+              <td class="ak-q">Q8</td>
+              <td class="ak-topic">Triangles</td>
+              <td class="ak-ans">C) Equilateral triangle</td>
+              <td class="ak-exp">Equi = equal, lateral = side. All 3 sides match!</td>
+            </tr><tr>
+              <td class="ak-q">Q9</td>
+              <td class="ak-topic">Symmetry</td>
+              <td class="ak-ans">2 lines of symmetry</td>
+              <td class="ak-exp">1 vertical and 1 horizontal fold line. (Diagonals do not match evenly.)</td>
+            </tr><tr>
+              <td class="ak-q">Q10</td>
+              <td class="ak-topic">3D Solids</td>
+              <td class="ak-ans">Cylinder, 2 flat faces</td>
+              <td class="ak-exp">A cylinder has 2 flat circular faces (top & bottom) and 1 curved surface.</td>
+            </tr></tbody>
+          </table>
+        </div><div class="ak-block theme-blue">
+          <h3 class="ak-title"><span class="ak-title-text">Level 2: Builder</span><span class="ak-stars">★★☆</span></h3>
+          <table class="ak-table">
+            <thead>
+              <tr><th>#</th><th>Topic</th><th>Answer</th><th>Quick Working / Why</th></tr>
+            </thead>
+            <tbody><tr>
+              <td class="ak-q">Q1</td>
+              <td class="ak-topic">Ruler</td>
+              <td class="ak-ans">6.5 cm</td>
+              <td class="ak-exp">It starts at 2 cm and ends at 8.5 cm, so 8.5 − 2 = 6.5 cm.</td>
+            </tr><tr>
+              <td class="ak-q">Q2</td>
+              <td class="ak-topic">Protractor</td>
+              <td class="ak-ans">115°, Obtuse</td>
+              <td class="ak-exp">The ray lands halfway between 110° and 120° = 115° (greater than 90° → obtuse).</td>
+            </tr><tr>
+              <td class="ak-q">Q3</td>
+              <td class="ak-topic">Quadrilaterals</td>
+              <td class="ak-ans">B) Rhombus</td>
+              <td class="ak-exp">A rhombus has 4 equal sides like a square, but its angles don’t have to be 90°.</td>
+            </tr><tr>
+              <td class="ak-q">Q4</td>
+              <td class="ak-topic">Triangles & Perimeter</td>
+              <td class="ak-ans">Isosceles, 18 cm</td>
+              <td class="ak-exp">Two equal sides (7 cm, 7 cm) → isosceles. Perimeter = 7 + 7 + 4 = 18 cm.</td>
+            </tr><tr>
+              <td class="ak-q">Q5</td>
+              <td class="ak-topic">Circles</td>
+              <td class="ak-ans">Radius = 7 cm, Chord</td>
+              <td class="ak-exp">Radius = diameter ÷ 2 = 14 ÷ 2 = 7 cm. CD connects two points without passing through O.</td>
+            </tr><tr>
+              <td class="ak-q">Q6</td>
+              <td class="ak-topic">Perimeter</td>
+              <td class="ak-ans">38 m</td>
+              <td class="ak-exp">P = 2 × (12 + 7) = 2 × 19 = 38 m.</td>
+            </tr><tr>
+              <td class="ak-q">Q7</td>
+              <td class="ak-topic">Area</td>
+              <td class="ak-ans">54 sq ft</td>
+              <td class="ak-exp">Area = length × width = 9 × 6 = 54 square feet (54 unit tiles).</td>
+            </tr><tr>
+              <td class="ak-q">Q8</td>
+              <td class="ak-topic">Missing Angles</td>
+              <td class="ak-ans">115°</td>
+              <td class="ak-exp">Angles on a straight line add to 180°: 180° − 65° = 115°.</td>
+            </tr><tr>
+              <td class="ak-q">Q9</td>
+              <td class="ak-topic">Triangle Angles</td>
+              <td class="ak-ans">50°</td>
+              <td class="ak-exp">55° + 75° = 130°. Then 180° − 130° = 50°.</td>
+            </tr><tr>
+              <td class="ak-q">Q10</td>
+              <td class="ak-topic">3D Attributes</td>
+              <td class="ak-ans">6 faces, 12 edges, 8 vertices</td>
+              <td class="ak-exp">Like a cereal box: 6 flat rectangles, 12 straight edges, 8 corners. (F+V−E = 2)</td>
+            </tr></tbody>
+          </table>
+        </div><div class="ak-block theme-purple">
+          <h3 class="ak-title"><span class="ak-title-text">Level 3: Master</span><span class="ak-stars">★★★</span></h3>
+          <table class="ak-table">
+            <thead>
+              <tr><th>#</th><th>Topic</th><th>Answer</th><th>Quick Working / Why</th></tr>
+            </thead>
+            <tbody><tr>
+              <td class="ak-q">Q1</td>
+              <td class="ak-topic">Composite Shape</td>
+              <td class="ak-ans">P = 36 m, A = 50 m²</td>
+              <td class="ak-exp">Missing sides: 8−3 = 5 m and 10−4 = 6 m. P = 10+8+4+5+6+3 = 36 m; A = (4×8)+(6×3) = 32+18 = 50 m².</td>
+            </tr><tr>
+              <td class="ak-q">Q2</td>
+              <td class="ak-topic">Reverse Perimeter</td>
+              <td class="ak-ans">w = 8 cm, Area = 120 cm²</td>
+              <td class="ak-exp">Half perimeter = 46÷2 = 23 cm. Width w = 23−15 = 8 cm. Area = 15×8 = 120 cm².</td>
+            </tr><tr>
+              <td class="ak-q">Q3</td>
+              <td class="ak-topic">Split Right Angle</td>
+              <td class="ak-ans">27°</td>
+              <td class="ak-exp">35° + 28° = 63°. Then 90° − 63° = 27°.</td>
+            </tr><tr>
+              <td class="ak-q">Q4</td>
+              <td class="ak-topic">Transversal</td>
+              <td class="ak-ans">a = 118°, b = 62°</td>
+              <td class="ak-exp">a + 62° = 180° (straight line) → a = 118°. b matches 62° (corresponding angle).</td>
+            </tr><tr>
+              <td class="ak-q">Q5</td>
+              <td class="ak-topic">Isosceles Angles</td>
+              <td class="ak-ans">70°</td>
+              <td class="ak-exp">180° − 40° = 140°. Split equally: 140° ÷ 2 = 70°.</td>
+            </tr><tr>
+              <td class="ak-q">Q6</td>
+              <td class="ak-topic">Circle in Square</td>
+              <td class="ak-ans">P = 40 cm, A = 100 cm²</td>
+              <td class="ak-exp">Diameter = 2×5 = 10 cm = square side. P = 4×10 = 40 cm; A = 10×10 = 100 cm².</td>
+            </tr><tr>
+              <td class="ak-q">Q7</td>
+              <td class="ak-topic">Shaded Frame</td>
+              <td class="ak-ans">46 cm²</td>
+              <td class="ak-exp">Outer area (10×7 = 70) − inner photo (6×4 = 24) = 46 cm².</td>
+            </tr><tr>
+              <td class="ak-q">Q8</td>
+              <td class="ak-topic">Regular Polygons</td>
+              <td class="ak-ans">5 lines, 9 cm per side</td>
+              <td class="ak-exp">A regular 5-gon has 5 lines of symmetry. Side = 45 ÷ 5 = 9 cm.</td>
+            </tr><tr>
+              <td class="ak-q">Q9</td>
+              <td class="ak-topic">Word Problem</td>
+              <td class="ak-ans">Grass $320, Border $128, Total $448</td>
+              <td class="ak-exp">A = 64 m² × $5 = $320. P = 32 m × $4 = $128. Total = $320 + $128 = $448.</td>
+            </tr><tr>
+              <td class="ak-q">Q10</td>
+              <td class="ak-topic">3D Nets</td>
+              <td class="ak-ans">Cube, Opposite C is F</td>
+              <td class="ak-exp">Keep C on the bottom: A=back, B=left, D=right, E=front, and F folds over the top opposite C.</td>
+            </tr></tbody>
+          </table>
+        </div>
+  </div>
+</section>
+
+    <p class="footer-note no-print">A4 Print / PDF Tip: Click <strong>Print / Save PDF (A4)</strong> → choose <strong>Save as PDF</strong> (or your printer), Paper size <strong>A4</strong>, and turn <strong>Background graphics ON</strong> for a crisp 4-page packet.</p>
+  </div>
+
+  <script>
+    (function () {
+      const filterBtns = document.querySelectorAll('[data-filter]');
+      const levelSections = document.querySelectorAll('.level-section');
+      const answerKey = document.getElementById('answer-key');
+      const btnToggleAns = document.getElementById('btn-toggle-ans');
+      const btnCheck = document.getElementById('btn-check');
+      const btnReset = document.getElementById('btn-reset');
+      const btnPrint = document.getElementById('btn-print');
+      const btnCheat = document.getElementById('btn-cheat');
+      const cheatStrip = document.getElementById('cheat-strip');
+      const controlsWidget = document.getElementById('controls-widget');
+      const btnControlsToggle = document.getElementById('btn-controls-toggle');
+      const controlsToggleLbl = document.getElementById('controls-toggle-lbl');
+      const controlsPanel = document.getElementById('controls-panel');
+      let allShown = false;
+
+      function setPanelOpen(open) {
+        controlsPanel.classList.toggle('hidden', !open);
+        btnControlsToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        controlsToggleLbl.textContent = open ? 'Close' : 'Controls';
+      }
+
+      btnControlsToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setPanelOpen(controlsPanel.classList.contains('hidden'));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!controlsWidget.contains(e.target)) setPanelOpen(false);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setPanelOpen(false);
+      });
+
+      // Filter tabs
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const target = btn.dataset.filter;
+          if (target === 'all') {
+            levelSections.forEach((s) => s.classList.remove('hidden'));
+            answerKey.classList.remove('hidden');
+          } else if (target === 'answer-key') {
+            levelSections.forEach((s) => s.classList.add('hidden'));
+            answerKey.classList.remove('hidden');
+          } else {
+            levelSections.forEach((s) => s.classList.toggle('hidden', s.id !== target));
+            answerKey.classList.add('hidden');
+          }
+        });
+      });
+
+      // Per-question Answer peek
+      document.querySelectorAll('.q-peek-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sol = document.getElementById('sol-' + btn.dataset.peek);
+          if (!sol) return;
+          const showing = sol.classList.toggle('visible');
+          btn.textContent = showing ? 'Hide' : 'Answer';
+        });
+      });
+
+      // Global Show/Hide Answers
+      btnToggleAns.addEventListener('click', () => {
+        allShown = !allShown;
+        document.querySelectorAll('.q-solution').forEach((s) => s.classList.toggle('visible', allShown));
+        document.querySelectorAll('.q-peek-btn').forEach((b) => (b.textContent = allShown ? 'Hide' : 'Answer'));
+        btnToggleAns.textContent = allShown ? 'Hide Answers' : 'Show Answers';
+      });
+
+      // Toggle reference cheat strip
+      btnCheat.addEventListener('click', () => {
+        cheatStrip.classList.toggle('hidden');
+      });
+
+      // Check Score
+      function norm(v) {
+        return String(v || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[°$]/g, '');
+      }
+
+      btnCheck.addEventListener('click', () => {
+        let totalCorrect = 0;
+        const levelTotals = { 1: 0, 2: 0, 3: 0 };
+
+        document.querySelectorAll('.q-card').forEach((card) => {
+          const lvl = card.dataset.level;
+          const radios = card.querySelectorAll('input[type="radio"]');
+          const blanks = card.querySelectorAll('input.blank-input');
+          let correct = false;
+
+          if (radios.length > 0) {
+            const checked = card.querySelector('input[type="radio"]:checked');
+            if (checked && checked.value === checked.dataset.correct) {
+              correct = true;
+            }
+          } else if (blanks.length > 0) {
+            correct = Array.from(blanks).every((inp) => {
+              const val = norm(inp.value);
+              const accepted = inp.dataset.expected.split('|').map(norm);
+              return val !== '' && accepted.includes(val);
+            });
+          }
+
+          card.classList.remove('is-correct', 'is-wrong');
+          if (correct) {
+            card.classList.add('is-correct');
+            totalCorrect++;
+            levelTotals[lvl]++;
+          } else {
+            const attempted =
+              card.querySelector('input[type="radio"]:checked') ||
+              Array.from(blanks).some((b) => b.value.trim() !== '');
+            if (attempted) card.classList.add('is-wrong');
+          }
+        });
+
+        [1, 2, 3].forEach((n) => {
+          document.getElementById('score-l' + n).textContent = levelTotals[n];
+        });
+        document.getElementById('total-score').textContent = totalCorrect;
+      });
+
+      // Reset
+      btnReset.addEventListener('click', () => {
+        document.querySelectorAll('input[type="radio"]').forEach((r) => (r.checked = false));
+        document.querySelectorAll('input.blank-input').forEach((i) => (i.value = ''));
+        document.querySelectorAll('.q-card').forEach((c) => c.classList.remove('is-correct', 'is-wrong'));
+        document.querySelectorAll('.q-solution').forEach((s) => s.classList.remove('visible'));
+        document.querySelectorAll('.q-peek-btn').forEach((b) => (b.textContent = 'Answer'));
+        allShown = false;
+        btnToggleAns.textContent = 'Show Answers';
+        [1, 2, 3].forEach((n) => (document.getElementById('score-l' + n).textContent = '___'));
+        document.getElementById('total-score').textContent = '___';
+      });
+
+      // Print
+      btnPrint.addEventListener('click', () => {
+        setPanelOpen(false);
+        setTimeout(() => window.print(), 80);
+      });
+    })();
+  </script>
+</body>
+</html>
